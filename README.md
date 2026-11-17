@@ -5,7 +5,6 @@ Singularity AI 原生开发平台的 Agent 插件仓库。当前已迁入需求�
 | 入口 | 职责 |
 |---|---|
 | [prd](skills/prd/SKILL.md) | 澄清需求、业务模型、PRD/BDD、Storybook 原型与需求包 |
-| [prd-setup](skills/prd-setup/SKILL.md) | 检查/配置技能、本地构建与浏览器环境，定位平台接入条件 |
 | [prototype-publish](skills/prototype-publish/SKILL.md) | 经既有平台核验预览或固定候选的完整包交付 |
 
 Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料、源码与技术证据；独立原型服务负责构建、预览、归档、发布和恢复。当前仓库没有实现 Singularity MCP Gateway 或 ChatGPT 插件宿主包装，迁入技能不等于这些能力已经上线。
@@ -19,7 +18,7 @@ Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料�
 ./scripts/install-skill.ps1 -CodexHome 'D:/my-codex'
 ```
 
-默认选择 CODEX_HOME，未设置时使用用户目录下 `.codex`。三个技能相互引用，因此指定任意 `-SkillName` 仍会补齐整个工具组；已有同名技能保留备份，无关技能不变。不自动修改用户当前安装，不自动配置 MCP、账号或平台。远程安装器要求显式 `-RepoUrl` 与 `-Branch`，仅在目标版本已推送后使用；每次使用独立检出目录，不重置已有仓库。
+默认选择 CODEX_HOME，未设置时使用用户目录下 `.codex`。prd 与 prototype-publish 相互引用，因此指定任意 `-SkillName` 仍会补齐这两个技能；已有同名技能保留备份，无关技能不变。不自动修改用户当前安装，不自动配置 MCP、账号或平台。远程安装器要求显式 `-RepoUrl` 与 `-Branch`，仅在目标版本已推送后使用；每次使用独立检出目录，不重置已有仓库。
 
 ## 工作约定
 

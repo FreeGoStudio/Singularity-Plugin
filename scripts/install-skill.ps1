@@ -1,6 +1,6 @@
 param(
-  [ValidateSet('prd', 'prd-setup', 'prototype-publish')]
-  [string[]]$SkillName = @('prd', 'prd-setup', 'prototype-publish'),
+  [ValidateSet('prd', 'prototype-publish')]
+  [string[]]$SkillName = @('prd', 'prototype-publish'),
   [string]$CodexHome = $env:CODEX_HOME
 )
 $ErrorActionPreference = 'Stop'
@@ -11,8 +11,8 @@ if ($skillsRoot.Equals($repoRoot, [StringComparison]::OrdinalIgnoreCase) -or
     $skillsRoot.StartsWith($repoRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
   throw 'Install destination must be outside the plugin source repository.'
 }
-# The three entrypoints reference each other and are delivered as one local bundle.
-$selected = @('prd', 'prd-setup', 'prototype-publish')
+# Both entrypoints reference each other and are delivered as one local bundle.
+$selected = @('prd', 'prototype-publish')
 foreach ($name in $selected) {
   if (-not (Test-Path -LiteralPath (Join-Path $repoRoot "skills/$name/SKILL.md") -PathType Leaf)) {
     throw "Missing bundled skill: $name"

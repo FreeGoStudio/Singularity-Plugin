@@ -11,8 +11,10 @@ function Expect-Failure([scriptblock]$action, [string]$message) {
 $installer = Join-Path $repoRoot 'scripts/install-skill.ps1'
 $installHome = Join-Path $testRoot 'codex'
 $first = @(& $installer -SkillName prd -CodexHome $installHome)
-Assert ($first.Count -eq 3) 'Dependency bundle was not installed.'
-foreach ($name in @('prd','prd-setup','prototype-publish')) {
+Assert ($first.Count -eq 2) 'Dependency bundle was not installed.'
+Assert (-not (Test-Path "$installHome/skills/prd-setup")) 'Retired setup skill must not be installed.'
+Expect-Failure { & $installer -SkillName 'prd-setup' -CodexHome $installHome } 'Retired setup skill must not be accepted.'
+foreach ($name in @('prd','prototype-publish')) {
   Assert (Test-Path "$installHome/skills/$name/SKILL.md") "Missing installed $name"
 }
 Set-Content "$installHome/skills/prd/user-marker.txt" 'preserve old version'
@@ -63,6 +65,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Fixture git commit failed.' }
 Assert (Test-Path "$testRoot/from-git/skills/prd/SKILL.md") 'Git installer did not install bundle.'
 Expect-Failure { & (Join-Path $repoRoot 'scripts/install-from-git.ps1') -RepoUrl $fixture -Branch nonexistent -CodexHome "$testRoot/failed" -InstallRoot "$testRoot/checkouts" } 'Failed clone did not stop installation.'
 Assert (-not (Test-Path "$testRoot/failed/skills")) 'Failed clone created installed skills.'
-& (Join-Path $repoRoot 'scripts/install-prd-setup.ps1') -CodexHome "$testRoot/setup-entry" | Out-Null
-Assert (Test-Path "$testRoot/setup-entry/skills/prd-setup/SKILL.md") 'Setup wrapper failed.'
-Write-Host "PASS: install/dependencies/backup/isolation, screenshot metadata, Git installer and setup wrapper. Evidence root: $testRoot"
+Assert (-not (Test-Path "$testRoot/from-git/skills/prd-setup")) 'Git installer installed retired setup skill.'
+Write-Host "PASS: install/dependencies/backup/isolation, retired setup exclusion, screenshot metadata and Git installer. Evidence root: $testRoot"

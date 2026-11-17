@@ -21,7 +21,7 @@ description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD
 
 参考和视觉规范优先复用已有资产。无参考的业务产品先明确方向；技术验收样例沿用平台现有样式，不新增品牌设计审批。页面中的用户输入安全渲染，不调用真实支付、短信或生产系统。
 
-用户提供截图或项目采用截图知识库时，读取 [截图参考与设计复用](references/screenshot-knowledge-workflow.md)，实际查看参考并记录适用范围。环境配置问题交给同包 `prd-setup`；已有固定包的独立交付请求使用同包 `prototype-publish`，两者不扩展业务范围。
+用户提供截图或项目采用截图知识库时，读取 [截图参考与设计复用](references/screenshot-knowledge-workflow.md)，实际查看参考并记录适用范围。构建、浏览器或平台连接缺项按下方 workflow 检查；已有固定包的独立交付请求使用同包 `prototype-publish`，不扩展业务范围。
 
 ## 生成与验证
 

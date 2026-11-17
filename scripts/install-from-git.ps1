@@ -3,7 +3,7 @@ param(
   [Parameter(Mandatory = $true)][string]$Branch,
   [string]$CodexHome = $env:CODEX_HOME,
   [string]$InstallRoot = (Join-Path $env:TEMP 'Singularity-Plugin-install'),
-  [ValidateSet('prd', 'prd-setup', 'prototype-publish')][string[]]$SkillName = @('prd', 'prd-setup', 'prototype-publish')
+  [ValidateSet('prd', 'prototype-publish')][string[]]$SkillName = @('prd', 'prototype-publish')
 )
 $ErrorActionPreference = 'Stop'
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is required.' }

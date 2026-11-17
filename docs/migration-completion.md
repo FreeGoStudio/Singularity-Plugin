@@ -2,6 +2,8 @@
 
 日期：2026-11-17（Asia/Shanghai）。用户原始要求：分析并迁入需求原型逻辑；随后确认“Markdown 需求文档 + Storybook 交互原型 + 平台完整包交付”，并要求完成迁移。
 
+后续调整：用户确认 prd-setup 原为 Figma 配置使用，并明确要求删除。已移除该技能及专用安装入口，通用安装器仅提供 prd 与 prototype-publish；必要环境检查沿用 prd 工作流。此处范围与清单已同步更新，源文件与旧迁入状态仍可从 Git 历史追溯。
+
 ## 完成范围
 
 完成的是该工作目录中适用于已确认模式的需求原型工具链迁移，不是复制平台服务、历史运行数据或将旧 HTML 产线重新启用。来源目录 `D:/workspace/Requirement-AI-Toolkit-codex/prototype-design-deepening` 保持原状，固定来源提交为 `9fb8929b89eeae470793029c48dd9e2f1237d58b`。
@@ -10,9 +12,9 @@
 |---|---|---|
 | 需求澄清、PRD/BDD、流程、原型生成 | skills/prd | 保留第一轮迁入及当前平台协议适配 |
 | 参考图片检索与元数据 | prd/references/screenshot-knowledge-workflow.md、knowledge-bases.json、三个 PowerShell 脚本 | 原样保留元数据脚本，参考流程适配 Markdown/Storybook；POS 为示例映射 |
-| 环境准备 | skills/prd-setup | 将原单 HTML 检查改为技能、项目协议、依赖构建、浏览器与平台条件检查 |
+| 必要环境检查 | skills/prd/references/storybook-workflow.md | 随具体任务核对项目协议、构建、浏览器与平台条件，不再提供独立 setup 技能 |
 | 独立原型交付入口 | skills/prototype-publish | 迁入并复用 prd 的完整包契约，兼容结构化 Target，不新增发布器 |
-| 本地/Git/环境安装入口 | scripts/install-*.ps1 | 支持三个技能工具组，默认备份；远程需明确来源/分支，使用新检出目录，保留失败退出 |
+| 本地/Git 安装入口 | scripts/install-skill.ps1、scripts/install-from-git.ps1 | 支持两个技能工具组，默认备份；远程需明确来源/分支，使用新检出目录，保留失败退出 |
 | 双 App 技术样例 | examples/storybook-todolist | PRD、需求包、Storybook 源码、锁文件和包内 SDK/播放器保留；README 更新来源与验证边界 |
 | 可重复验证 | scripts/tests/Test-Migration.ps1、scripts/verify-migration.py、样例 verify-smoke.mjs | 安装/参考工具实测、逐文件追溯、真实浏览器冒烟 |
 
@@ -33,10 +35,10 @@
 
 ## 本次验证
 
-- 三个 Skill 的 quick_validate 检查通过；本地引用与 UI YAML 元数据检查通过。
-- 隔离测试通过：三个技能依赖补齐；重复安装保留旧版本备份并移除新目录中的陈旧文件；无关技能保持；非法名称/源码重叠路径被拒绝。
+- 保留的两个 Skill 的 quick_validate 检查通过；本地引用检查通过。
+- 隔离测试通过：两个技能依赖补齐，不安装且拒绝选择已移除的 setup 技能；重复安装保留旧版本备份并移除新目录中的陈旧文件；无关技能保持；非法名称/源码重叠路径被拒绝。
 - 截图工具通过：缺失索引返回 blocked；真实 PNG 宽高/大小同步；人工语义保留；错误宽度被拒绝。
-- Git 安装器通过隔离本地 Git 来源实测；不存在的分支返回失败且没有安装技能；prd-setup 安装包装入口通过。未访问远程私有仓库进行安装。
+- Git 安装器通过隔离本地 Git 来源实测，仅安装保留的技能；不存在的分支返回失败且没有安装技能。未访问远程私有仓库进行安装。
 - TodoList 样例 `npm ci --no-audit --no-fund` 与 `npm run build` 通过，两个 Storybook 应用和播放器静态资源生成；Storybook 大 chunk 提示为非阻断构建警告。
 - 使用已有 Playwright 与 Edge 157.0.4341.60 真实验证：必填反馈、新增、完成、筛选、跨页面状态和草稿保留、删除、390px 视口、Manager 实际画布、设置应用切换；pageerror 为 0。证据位于忽略目录 `.local/storybook-smoke/result.json` 与截图。
 - 逐文件迁移清单、来源摘要和目标摘要通过校验；Git 差异格式检查通过。

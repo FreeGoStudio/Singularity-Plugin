@@ -34,7 +34,7 @@
       "targets": [
         {
           "path": "README.md",
-          "sha256_lf": "4759ff34842e55dfc7b8413314a55e290dad796d7ed4f8ddce669ba7ada06007"
+          "sha256_lf": "7797e3c1070381334f1f526d1a81561ce4df0df737e8baa71cac0c6780a63f1d"
         }
       ]
     },
@@ -339,73 +339,53 @@
       "source": "scripts/install-from-git.ps1",
       "source_sha256_lf": "9641d95014ea0ebee3d4dce8c3eec98f965ea7992f51552a71d8c63a77805342",
       "status": "adapted",
-      "reason": "适配三个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
+      "reason": "适配两个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
       "targets": [
         {
           "path": "scripts/install-from-git.ps1",
-          "sha256_lf": "8841ab62403defb215d1fd9e5fcd48321fc9267f40f04b4be78cb8029af3a89a"
+          "sha256_lf": "7c6b1dd8edef46e791ddf73288d003cca626832a5ec5f6420ffe984237d49ec5"
         }
       ]
     },
     {
       "source": "scripts/install-prd-setup.ps1",
       "source_sha256_lf": "f08e5020568e00e39cd08e11033614f6b732f8fc234cd2e3443145874b45a200",
-      "status": "adapted",
-      "reason": "适配三个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
-      "targets": [
-        {
-          "path": "scripts/install-prd-setup.ps1",
-          "sha256_lf": "b944f82602ebb7c94fd42a8768a3133d53c752ed02adf43479dbdd57943ce366"
-        }
-      ]
+      "status": "excluded",
+      "reason": "用户确认原 Figma 配置职责不再需要，明确要求删除 prd-setup 及专用安装入口。必要环境检查保留在 prd 工作流。",
+      "targets": []
     },
     {
       "source": "scripts/install-skill.ps1",
       "source_sha256_lf": "1dbb2de95aca055994cc01898a9b558937baaf9cbbe7c65e0e6ec6ecfac17725",
       "status": "adapted",
-      "reason": "适配三个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
+      "reason": "适配两个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
       "targets": [
         {
           "path": "scripts/install-skill.ps1",
-          "sha256_lf": "ac86888add62a4798a9b81aaf51fd0ac366784fdc161c489297e7ae1764a766d"
+          "sha256_lf": "cf5b12f332e8fd7a9a75a00a881a865c04c62bbb5193865b8c14484335c0ee07"
         }
       ]
     },
     {
       "source": "skills/prd-setup/SKILL.md",
       "source_sha256_lf": "40655a5373a95c16f170e4589d186908c92941f940d696f9522a9847402c933c",
-      "status": "adapted",
-      "reason": "改为 Markdown/Storybook 模式的安装、构建、浏览器及平台条件检查。",
-      "targets": [
-        {
-          "path": "skills/prd-setup/SKILL.md",
-          "sha256_lf": "45e93f7fc88d24341132865bff9d7b1aa83366955faf2490f140ae3266164a2b"
-        }
-      ]
+      "status": "excluded",
+      "reason": "用户确认原 Figma 配置职责不再需要，明确要求删除 prd-setup 及专用安装入口。必要环境检查保留在 prd 工作流。",
+      "targets": []
     },
     {
       "source": "skills/prd-setup/agents/openai.yaml",
       "source_sha256_lf": "1944dcc71ddf9d043d5bed1be7ab384ea1c9ccaceb453059496935e2332b93cd",
-      "status": "adapted",
-      "reason": "改为 Markdown/Storybook 模式的安装、构建、浏览器及平台条件检查。",
-      "targets": [
-        {
-          "path": "skills/prd-setup/agents/openai.yaml",
-          "sha256_lf": "d2c29dbcec0ed2be82e9e100b0f8d6065a4206494ef550fd6f6a1bc4502499b6"
-        }
-      ]
+      "status": "excluded",
+      "reason": "用户确认原 Figma 配置职责不再需要，明确要求删除 prd-setup 及专用安装入口。必要环境检查保留在 prd 工作流。",
+      "targets": []
     },
     {
       "source": "skills/prd-setup/references/setup.md",
       "source_sha256_lf": "e4a02581eff6a8c6dc5f65fdc1317cfb1082e27ecb8960bcab1c828dab121dd0",
-      "status": "adapted",
-      "reason": "改为 Markdown/Storybook 模式的安装、构建、浏览器及平台条件检查。",
-      "targets": [
-        {
-          "path": "skills/prd-setup/references/setup.md",
-          "sha256_lf": "15df6c52d42ec8758689afadcc9f7c86f03d87ea5cf5ce56f7c2b6fce357f13a"
-        }
-      ]
+      "status": "excluded",
+      "reason": "用户确认原 Figma 配置职责不再需要，明确要求删除 prd-setup 及专用安装入口。必要环境检查保留在 prd 工作流。",
+      "targets": []
     },
     {
       "source": "skills/prd/SKILL.md",
@@ -415,7 +395,7 @@
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "d55dd659a089b685531fd6eee4a8be1581389649581c46d3422c690076a83a1d"
+          "sha256_lf": "3186db98ac326d5023a8e6ad5b3c6ebcace57d7b6fa3b26ca902da8ce9db9685"
         }
       ]
     },

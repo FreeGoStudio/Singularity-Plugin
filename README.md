@@ -7,9 +7,23 @@ Singularity AI 原生开发平台的 Agent 插件仓库。当前已迁入需求�
 | [prd](skills/prd/SKILL.md) | 澄清需求、业务模型、PRD/BDD、Storybook 原型与需求包 |
 | [prototype-publish](skills/prototype-publish/SKILL.md) | 经既有平台核验预览或固定候选的完整包交付 |
 
-Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料、源码与技术证据；独立原型服务负责构建、预览、归档、发布和恢复。当前仓库没有实现 Singularity MCP Gateway 或 ChatGPT 插件宿主包装，迁入技能不等于这些能力已经上线。
+Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料、源码与技术证据；独立原型服务负责构建、预览、归档、发布和恢复。当前仓库提供 Codex 插件包装，尚未实现 Singularity MCP Gateway 或其他宿主适配；平台连接使用宿主已有工具。
 
-## 本地技能安装
+## Codex 插件安装（推荐）
+
+本机需有支持 `codex plugin` 的 Codex CLI。在仓库运行：
+
+```powershell
+./scripts/install-plugin.ps1
+```
+
+安装器通过 Codex 原生命令注册本地 marketplace 并安装、查询 `singularity@singularity-local`，不是复制技能到用户 skills 目录。插件清单位于 `.codex-plugin/plugin.json`，marketplace 索引位于 `.agents/plugins/marketplace.json`；插件包含 `prd` 与 `prototype-publish` 两个技能入口及其参考资料和脚本。
+
+安装成功后通过 `codex plugin list --marketplace singularity-local --json` 核对 `installed` 和 `enabled`。新对话使用插件入口；当前对话已有的技能上下文可能仍保留。插件安装不会配置 MCP、凭据或部署平台。若此前单独安装了同名技能，可将其移出用户 skills 目录，避免重复入口；安装器不会自行删除这些目录。
+
+本地 marketplace 指向此仓库，请保留仓库路径。Codex 将本地插件目录复制到缓存，安装前不要在仓库内放置凭据或其他不应随包复制的文件。修改后需重新安装以更新缓存；对外分发新版本时同步更新插件版本号。
+
+## 独立技能安装（兼容入口）
 
 在本仓库运行 PowerShell 安装器，可用 `-CodexHome` 指定目标目录：
 

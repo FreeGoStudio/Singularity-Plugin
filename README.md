@@ -23,6 +23,20 @@ Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料�
 
 本地 marketplace 指向此仓库，请保留仓库路径。Codex 将本地插件目录复制到缓存，安装前不要在仓库内放置凭据或其他不应随包复制的文件。修改后需重新安装以更新缓存；对外分发新版本时同步更新插件版本号。
 
+## 首次使用：绑定业务项目
+
+在目标业务目录使用 `singularity:prd` 或 `singularity:prototype-publish` 时，插件先读取 `.singularity/project.json`，从当前目录向上查找到 Git 仓库/工作树根目录；非 Git 目录只检查当前目录。
+
+没有绑定时，会提示输入项目名称搜索或粘贴 Plane 链接。插件使用现有 Plane MCP 查询可访问项目，展示工作空间、名称与简称供你选择；选中后自动保存项目 UUID、工作空间及平台连接身份，无需手工截取 UUID。绑定文件不包含凭据，项目名称只作展示缓存，项目改名后仍按 UUID 识别。此流程在技能执行时由 Agent 引导，不是安装时弹窗或全局启动钩子。
+
+已有绑定会复用并核实当前权限；连接失败、权限不足或配置损坏时保留原绑定，不自动换绑同名项目。切换项目需明确选择新目标。绑定项目不会自动创建需求或指定当前工作项。
+
+实现与接口契约见 [项目绑定流程](skills/prd/references/project-binding.md)，接口核验及验证范围见 [项目绑定验收记录](docs/project-binding-verification.md)。
+
+```powershell
+python -X utf8 -m unittest discover -s scripts/tests -p test_project_binding.py -v
+```
+
 ## 独立技能安装（兼容入口）
 
 在本仓库运行 PowerShell 安装器，可用 `-CodexHome` 指定目标目录：

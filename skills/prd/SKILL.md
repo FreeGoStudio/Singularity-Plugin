@@ -11,6 +11,8 @@ description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD
 
 ## 工作目录与恢复
 
+首次在当前目录运行、恢复会话或切换目录时，先按 [项目绑定](references/project-binding.md) 读取 `.singularity/project.json` 并核实项目。未绑定时引导按项目名称搜索或粘贴链接，用户选择后自动保存 UUID；不能按目录名猜测项目。绑定异常与平台不可达不能当作未配置。
+
 先核对用户指定仓库的 `git worktree list --porcelain`、当前分支、AGENTS.md 和状态。使用用户指定的实际工作目录，不假定分支必须叫 storybook。平台服务源码和技能源码分属不同项目；从平台 README/IMPORT 确认服务主维护目录，不在技能仓库复制平台实现。
 
 读取 [输出与项目契约](references/output-artifacts.md) 和 [生成、校验与交付](references/storybook-workflow.md)。业务项目复用其需求分支与独立工作目录，说明精确路径。技能目录不作为业务源码仓库；技术验收示例可按用户授权保存在技能仓库 examples 中，明确是隔离演示而非已交付业务项目。

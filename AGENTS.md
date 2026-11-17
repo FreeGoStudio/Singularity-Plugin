@@ -83,6 +83,7 @@
 ## 本仓库工作方式
 
 - 2026-11-17 用户明确要求补齐并安装 Codex 完整插件。当前 `.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json` 提供 Codex 插件及本地 marketplace 包装，`scripts/install-plugin.ps1` 使用原生 CLI 安装 `singularity@singularity-local`。此前关于“宿主包装尚未实现”的记录是历史状态；Gateway 和其他宿主适配仍未实现。仅复制到用户 skills 目录不能作为完整插件安装验收。
+- 2026-11-17 用户确认目录项目绑定：首次使用从业务当前目录读取绑定；未绑定则按名称搜索或粘贴链接，选择后自动保存 UUID。两个技能共用 `skills/prd/references/project-binding.md` 与 `scripts/project_binding.py`；名称不是身份，连接异常不触发重新绑定。接口与验收证据见 `docs/project-binding-verification.md`。
 
 - 先审查已有实现与相关资料，再做修改。每项业务变更须对应用户原始要求及实现缺口，关联缺陷默认记录，不自动扩展修复。
 - 多步骤任务按明确验收单元推进；计划、摘要、审查发现和本文件中的建议不能自行升级为需求。不自动创建 Goal 或任务。

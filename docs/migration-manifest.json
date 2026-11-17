@@ -34,7 +34,7 @@
       "targets": [
         {
           "path": "README.md",
-          "sha256_lf": "d131b73099ac2a3619ae408955addbf391a0e6eae8aadb5ee07076766104b814"
+          "sha256_lf": "8a648606d697aca3f6542e8a918d6a13c00429ee119394a8305b1c258dd2fa39"
         }
       ]
     },
@@ -395,7 +395,7 @@
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "557989ba916a0cd764ac4b9647041493798fcb8608095c7e224203e5a852d9db"
+          "sha256_lf": "797df39e3442317abd676259a9c524414b34a8780c89c83b6d9023a071aeaf97"
         }
       ]
     },
@@ -635,7 +635,7 @@
       "targets": [
         {
           "path": "skills/prototype-publish/SKILL.md",
-          "sha256_lf": "5b2091d57284fda59cbed888bcf374c3e9776bd15abca8b9927bddcaa8f8b598"
+          "sha256_lf": "0c5f636d711d911fdec2458514f446e926b87ccf75b503c043eebbc610d2e75a"
         }
       ]
     }

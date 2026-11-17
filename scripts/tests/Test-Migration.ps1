@@ -29,27 +29,23 @@ Expect-Failure { & $installer -SkillName '../escape' -CodexHome $installHome } '
 Expect-Failure { & $installer -CodexHome $repoRoot } 'Source-overlapping target accepted.'
 
 $workspace = Join-Path $testRoot 'workspace'
-New-Item -ItemType Directory -Path "$workspace/Knowledge/manifests/POS", "$workspace/Knowledge/screenshot/POS" -Force | Out-Null
+New-Item -ItemType Directory -Path "$workspace/references/indexes", "$workspace/references/images" -Force | Out-Null
 $scripts = Join-Path $repoRoot 'skills/prd/scripts'
-$missing = (& "$scripts/Resolve-KnowledgeBase.ps1" -ProductId POS -WorkspaceRoot $workspace | ConvertFrom-Json)
-Assert ($missing.status -eq 'blocked') 'Missing manifest must not be reported available.'
 Add-Type -AssemblyName System.Drawing
 $bitmap = [Drawing.Bitmap]::new(20, 10)
-try { $bitmap.Save("$workspace/Knowledge/screenshot/POS/base.png", [Drawing.Imaging.ImageFormat]::Png) } finally { $bitmap.Dispose() }
-$manifest = [ordered]@{ generatedAtUtc = ''; screenshotDirectory = 'screenshot/POS'; screens = @(
+try { $bitmap.Save("$workspace/references/images/base.png", [Drawing.Imaging.ImageFormat]::Png) } finally { $bitmap.Dispose() }
+$manifest = [ordered]@{ generatedAtUtc = ''; screenshotDirectory = 'images'; screens = @(
   [ordered]@{file = 'base.png'; automatic = @{width = 0; height = 0}; semantic = @{screenId = 'base'; pageType = 'base'; description = '测试语义'} }
 ) }
-$manifest | ConvertTo-Json -Depth 8 | Set-Content "$workspace/Knowledge/manifests/POS/screens.json" -Encoding utf8
-& "$scripts/Sync-ScreenshotManifest.ps1" -KnowledgeRoot "$workspace/Knowledge" -ManifestPath 'manifests/POS/screens.json'
-& "$scripts/Test-ScreenshotManifest.ps1" -KnowledgeRoot "$workspace/Knowledge" -ManifestPath 'manifests/POS/screens.json'
-$available = (& "$scripts/Resolve-KnowledgeBase.ps1" -ProductId POS -WorkspaceRoot $workspace | ConvertFrom-Json)
-Assert ($available.status -eq 'available') 'Existing knowledge base not found.'
-$synced = Get-Content "$workspace/Knowledge/manifests/POS/screens.json" -Raw | ConvertFrom-Json
+$manifest | ConvertTo-Json -Depth 8 | Set-Content "$workspace/references/indexes/screens.json" -Encoding utf8
+& "$scripts/Sync-ScreenshotManifest.ps1" -KnowledgeRoot "$workspace/references" -ManifestPath 'indexes/screens.json'
+& "$scripts/Test-ScreenshotManifest.ps1" -KnowledgeRoot "$workspace/references" -ManifestPath 'indexes/screens.json'
+$synced = Get-Content "$workspace/references/indexes/screens.json" -Raw | ConvertFrom-Json
 Assert ($synced.screens[0].semantic.description -eq '测试语义') 'Semantic metadata was changed.'
 Assert ($synced.screens[0].automatic.width -eq 20) 'Actual image width not captured.'
 $synced.screens[0].automatic.width = 99
-$synced | ConvertTo-Json -Depth 8 | Set-Content "$workspace/Knowledge/manifests/POS/screens.json" -Encoding utf8
-Expect-Failure { & "$scripts/Test-ScreenshotManifest.ps1" -KnowledgeRoot "$workspace/Knowledge" -ManifestPath 'manifests/POS/screens.json' } 'Incorrect image metadata accepted.'
+$synced | ConvertTo-Json -Depth 8 | Set-Content "$workspace/references/indexes/screens.json" -Encoding utf8
+Expect-Failure { & "$scripts/Test-ScreenshotManifest.ps1" -KnowledgeRoot "$workspace/references" -ManifestPath 'indexes/screens.json' } 'Incorrect image metadata accepted.'
 
 # Test remote-install mechanics against an isolated local Git fixture, not the user's remote.
 $fixture = Join-Path $testRoot 'source'

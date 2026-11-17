@@ -24,6 +24,8 @@
 
 2026-11-17 完成工具链迁移后，用户明确说明 `prd-setup` 原为 Figma 配置而设，并要求删除。当前保留 `prd`、`prototype-publish` 两个入口及通用安装脚本、截图参考工具和 TodoList Storybook 兼容样例；构建、浏览器及平台条件检查保留在 prd 工作流，不再单设环境准备技能。范围与验证见 `docs/migration-completion.md`，逐文件来源见 `docs/migration-manifest.json`。来源仓库及用户实际技能目录未改动，发布能力仍复用原型平台。
 
+后续旧模式清理已移除固定 POS 知识库映射和固定 Knowledge 目录解析器，参考图片按目标项目明确路径读取。Skill 仅描述当前 Markdown/Storybook/完整包流程；迁移文档中的旧模式名称用于来源追溯。Storybook HTML/Vite 适配器、播放器 HTML 和 prototype.yaml 兼容样例属于有效原型能力，不因含 HTML 或采用旧协议而删除。
+
 优先读取相关原文，核对更新时间、实施状态与最新用户确认；摘要只用于定位。
 
 | 位置 | 用途与注意事项 |

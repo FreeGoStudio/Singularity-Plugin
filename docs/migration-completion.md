@@ -4,6 +4,8 @@
 
 后续调整：用户确认 prd-setup 原为 Figma 配置使用，并明确要求删除。已移除该技能及专用安装入口，通用安装器仅提供 prd 与 prototype-publish；必要环境检查沿用 prd 工作流。此处范围与清单已同步更新，源文件与旧迁入状态仍可从 Git 历史追溯。
 
+旧模式专项清理：受版本管理的文件中未发现活动 Figma 接口或独立 HTML 发布器；移除了固定 POS 映射与固定 Knowledge 目录解析器，清除 Skill 对旧低/高模阶段、InterfaceBaseline、编号 HTML 及已不存在的发布命令的指引。通用截图读取与 PNG 元数据工具保留为可选设计参考能力。Storybook HTML/Vite、播放器页面、完整包静态资源及 prototype.yaml 兼容逻辑仍属于当前模式；历史来源说明和已排除源文件的迁移清单保留，不作为执行入口。
+
 ## 完成范围
 
 完成的是该工作目录中适用于已确认模式的需求原型工具链迁移，不是复制平台服务、历史运行数据或将旧 HTML 产线重新启用。来源目录 `D:/workspace/Requirement-AI-Toolkit-codex/prototype-design-deepening` 保持原状，固定来源提交为 `9fb8929b89eeae470793029c48dd9e2f1237d58b`。
@@ -11,7 +13,7 @@
 | 能力 | 迁入落点 | 处理 |
 |---|---|---|
 | 需求澄清、PRD/BDD、流程、原型生成 | skills/prd | 保留第一轮迁入及当前平台协议适配 |
-| 参考图片检索与元数据 | prd/references/screenshot-knowledge-workflow.md、knowledge-bases.json、三个 PowerShell 脚本 | 原样保留元数据脚本，参考流程适配 Markdown/Storybook；POS 为示例映射 |
+| 参考图片与元数据 | prd/references/screenshot-knowledge-workflow.md、Sync/Test-ScreenshotManifest.ps1 | 按项目明确路径读取参考，通用 PNG 元数据工具按需使用，无默认产品或目录限制 |
 | 必要环境检查 | skills/prd/references/storybook-workflow.md | 随具体任务核对项目协议、构建、浏览器与平台条件，不再提供独立 setup 技能 |
 | 独立原型交付入口 | skills/prototype-publish | 迁入并复用 prd 的完整包契约，兼容结构化 Target，不新增发布器 |
 | 本地/Git 安装入口 | scripts/install-skill.ps1、scripts/install-from-git.ps1 | 支持两个技能工具组，默认备份；远程需明确来源/分支，使用新检出目录，保留失败退出 |
@@ -37,7 +39,7 @@
 
 - 保留的两个 Skill 的 quick_validate 检查通过；本地引用检查通过。
 - 隔离测试通过：两个技能依赖补齐，不安装且拒绝选择已移除的 setup 技能；重复安装保留旧版本备份并移除新目录中的陈旧文件；无关技能保持；非法名称/源码重叠路径被拒绝。
-- 截图工具通过：缺失索引返回 blocked；真实 PNG 宽高/大小同步；人工语义保留；错误宽度被拒绝。
+- 截图工具通过：真实 PNG 宽高/大小同步；人工语义保留；错误宽度被拒绝。固定产品知识库解析器已按后续清理要求移除。
 - Git 安装器通过隔离本地 Git 来源实测，仅安装保留的技能；不存在的分支返回失败且没有安装技能。未访问远程私有仓库进行安装。
 - TodoList 样例 `npm ci --no-audit --no-fund` 与 `npm run build` 通过，两个 Storybook 应用和播放器静态资源生成；Storybook 大 chunk 提示为非阻断构建警告。
 - 使用已有 Playwright 与 Edge 157.0.4341.60 真实验证：必填反馈、新增、完成、筛选、跨页面状态和草稿保留、删除、390px 视口、Manager 实际画布、设置应用切换；pageerror 为 0。证据位于忽略目录 `.local/storybook-smoke/result.json` 与截图。

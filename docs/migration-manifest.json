@@ -395,7 +395,7 @@
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "3186db98ac326d5023a8e6ad5b3c6ebcace57d7b6fa3b26ca902da8ce9db9685"
+          "sha256_lf": "557989ba916a0cd764ac4b9647041493798fcb8608095c7e224203e5a852d9db"
         }
       ]
     },
@@ -419,7 +419,7 @@
       "targets": [
         {
           "path": "skills/prd/references/bdd-template.md",
-          "sha256_lf": "558987932e5641d625985a7008bfde015859cd126b6a35c57f8736525fee3c6d"
+          "sha256_lf": "e72643509bf38bd738dc1e9dfd84a257ece083c7515f50fd0c7b5c299fa2beaf"
         }
       ]
     },
@@ -431,11 +431,11 @@
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
         }
       ]
     },
@@ -447,25 +447,20 @@
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
         }
       ]
     },
     {
       "source": "skills/prd/references/knowledge-bases.json",
       "source_sha256_lf": "733812a5f847e3d0d9f8787ce9df707d6c7239bf6805a5c2c040238fa66b9ece",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
-      "targets": [
-        {
-          "path": "skills/prd/references/knowledge-bases.json",
-          "sha256_lf": "733812a5f847e3d0d9f8787ce9df707d6c7239bf6805a5c2c040238fa66b9ece"
-        }
-      ]
+      "status": "excluded",
+      "reason": "按用户旧模式清理要求移除固定 POS 映射和固定 Knowledge 目录解析；当前参考路径由目标项目或用户明确提供。",
+      "targets": []
     },
     {
       "source": "skills/prd/references/output-artifacts.md",
@@ -475,7 +470,7 @@
       "targets": [
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
         }
       ]
     },
@@ -499,11 +494,11 @@
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
         }
       ]
     },
@@ -515,11 +510,11 @@
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
         }
       ]
     },
@@ -531,7 +526,7 @@
       "targets": [
         {
           "path": "skills/prd/references/requirement-discovery.md",
-          "sha256_lf": "47417e23cb99dd241f4cd52c4beec325b82732885a1b89f02592a0aff3a5b3c6"
+          "sha256_lf": "122ae38efe38505e24b96462dd05bb60e137f0d5afc96f74472358aa33c4402b"
         }
       ]
     },
@@ -543,7 +538,7 @@
       "targets": [
         {
           "path": "skills/prd/references/screenshot-knowledge-workflow.md",
-          "sha256_lf": "cfec0b8ff43f0cca45dd529bd7e4c7dd731575bc4f53c1e93445a9095c7932fa"
+          "sha256_lf": "3d751743c8d301656f88b5d6c6428394f193fbcf9e357a080b3ede0573832e01"
         }
       ]
     },
@@ -555,21 +550,16 @@
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
         }
       ]
     },
     {
       "source": "skills/prd/scripts/Resolve-KnowledgeBase.ps1",
       "source_sha256_lf": "84b07702a928a1f025607e24cacf1ad2d6bc4a1c61cb6b2b5becf903355d3c3e",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
-      "targets": [
-        {
-          "path": "skills/prd/scripts/Resolve-KnowledgeBase.ps1",
-          "sha256_lf": "84b07702a928a1f025607e24cacf1ad2d6bc4a1c61cb6b2b5becf903355d3c3e"
-        }
-      ]
+      "status": "excluded",
+      "reason": "按用户旧模式清理要求移除固定 POS 映射和固定 Knowledge 目录解析；当前参考路径由目标项目或用户明确提供。",
+      "targets": []
     },
     {
       "source": "skills/prd/scripts/Sync-ScreenshotManifest.ps1",
@@ -645,7 +635,7 @@
       "targets": [
         {
           "path": "skills/prototype-publish/SKILL.md",
-          "sha256_lf": "7b67642349729268c479e88b1b3367f515e12bb98e48f4fd8d0e576d1ae1b504"
+          "sha256_lf": "5b2091d57284fda59cbed888bcf374c3e9776bd15abca8b9927bddcaa8f8b598"
         }
       ]
     }

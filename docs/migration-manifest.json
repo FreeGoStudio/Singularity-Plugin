@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/FreeGoStudio/Requirement-AI-Toolkit.git",
+  "source_worktree_name": "prototype-design-deepening",
+  "source_branch_at_review": "storybook",
+  "source_commit": "9fb8929b89eeae470793029c48dd9e2f1237d58b",
+  "date": "2026-11-17",
+  "hash_normalization": "SHA-256 of bytes with CRLF converted to LF",
+  "files": [
+    {
+      "source": ".gitignore",
+      "source_sha256_lf": "c8e223afc84f13f731e3503f8d5514c14b8439e9fd7ac38a8dbff2d0771a7903",
+      "status": "adapted",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。",
+      "targets": [
+        {
+          "path": ".gitignore",
+          "sha256_lf": "90fa35f5306ee179e179aeebdc85773dcae85d6cd0f153de502b9808cc9f6217"
+        }
+      ]
+    },
+    {
+      "source": "AGENTS.md",
+      "source_sha256_lf": "4a3984a44c124a109f6ed175fd6f2801b48d2eba251936bcdb1cdbd2f18f2983",
+      "status": "excluded",
+      "reason": "保留本插件已确认指令；不覆盖为源仓库旧平台路径。",
+      "targets": []
+    },
+    {
+      "source": "README.md",
+      "source_sha256_lf": "06e84d6680f6725361ad82cb7b5bc0897210b81eb0490927ce3eb9accaf71ba7",
+      "status": "adapted",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。",
+      "targets": [
+        {
+          "path": "README.md",
+          "sha256_lf": "4759ff34842e55dfc7b8413314a55e290dad796d7ed4f8ddce669ba7ada06007"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/README.md",
+      "source_sha256_lf": "2e90e71a31c7e13f0221f4d441d9b3139518589212fc3299dcb4620247588b9d",
+      "status": "adapted",
+      "reason": "更新来源、平台路径和新旧协议/历史验证边界，保留样例行为。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/README.md",
+          "sha256_lf": "3a2f59cb765cdb4a6e6829824f1bccb0750b236620fd34d24fb9328bb367ac1b"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/.gitignore",
+      "source_sha256_lf": "7546b191c188b843092e6dde76efb9671f8d66223b0f201311f462db3743c0d4",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/.gitignore",
+          "sha256_lf": "7546b191c188b843092e6dde76efb9671f8d66223b0f201311f462db3743c0d4"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/settings/.storybook/main.js",
+      "source_sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/settings/.storybook/main.js",
+          "sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/settings/package.json",
+      "source_sha256_lf": "d5ef8321dc9132fa715e2c7f98d3accbed53ee50cbc6899af99aea163f06047c",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/settings/package.json",
+          "sha256_lf": "d5ef8321dc9132fa715e2c7f98d3accbed53ee50cbc6899af99aea163f06047c"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/settings/src/Application.stories.js",
+      "source_sha256_lf": "7220c87eca26fd5aa003fe067b79a7fcb9d675d0fe1f18ace9451074f6f0d0ae",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/settings/src/Application.stories.js",
+          "sha256_lf": "7220c87eca26fd5aa003fe067b79a7fcb9d675d0fe1f18ace9451074f6f0d0ae"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/todo/.storybook/main.js",
+      "source_sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/todo/.storybook/main.js",
+          "sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/todo/package.json",
+      "source_sha256_lf": "0afb7004ec9612bcea7f01d989adcbafb449f0ada88824ad24fb0c3676a4b40b",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/todo/package.json",
+          "sha256_lf": "0afb7004ec9612bcea7f01d989adcbafb449f0ada88824ad24fb0c3676a4b40b"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/todo/src/Application.stories.js",
+      "source_sha256_lf": "46fd818dfe58ac0c967d0310e381e56e92030f68b23eeb2ed024e984798e40fe",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/todo/src/Application.stories.js",
+          "sha256_lf": "46fd818dfe58ac0c967d0310e381e56e92030f68b23eeb2ed024e984798e40fe"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/apps/todo/src/todo.css",
+      "source_sha256_lf": "fc855df48981050a02c8450e28c5aa7b5d90a8636637fc1c3e569fc1ac807149",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/apps/todo/src/todo.css",
+          "sha256_lf": "fc855df48981050a02c8450e28c5aa7b5d90a8636637fc1c3e569fc1ac807149"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/package-lock.json",
+      "source_sha256_lf": "2e64380b9a5a4a472bfab525e6ea11f6ffffc00c84aa3e71336b8e504b6e2b17",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/package-lock.json",
+          "sha256_lf": "2e64380b9a5a4a472bfab525e6ea11f6ffffc00c84aa3e71336b8e504b6e2b17"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/package.json",
+      "source_sha256_lf": "a44772068b88986f1ecefc4c2c726a2858e6b86899b3a27add95bc9bcba77034",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/package.json",
+          "sha256_lf": "a44772068b88986f1ecefc4c2c726a2858e6b86899b3a27add95bc9bcba77034"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/packages/prototype-player/index.html",
+      "source_sha256_lf": "fee4ed617286181751590ee782a7f94e72ef53e31073b48ac0023c8dc2700e02",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/packages/prototype-player/index.html",
+          "sha256_lf": "fee4ed617286181751590ee782a7f94e72ef53e31073b48ac0023c8dc2700e02"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/packages/prototype-player/player.css",
+      "source_sha256_lf": "cd0b2957ac5c77a37954f49fe8838e9668253e742e65c3825082b2b9a2e92472",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/packages/prototype-player/player.css",
+          "sha256_lf": "cd0b2957ac5c77a37954f49fe8838e9668253e742e65c3825082b2b9a2e92472"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/packages/prototype-player/player.js",
+      "source_sha256_lf": "bcc3a10263f49aaca619c968b934ceee0db7b839a7603c549f999fb9d0aa7b81",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/packages/prototype-player/player.js",
+          "sha256_lf": "bcc3a10263f49aaca619c968b934ceee0db7b839a7603c549f999fb9d0aa7b81"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/packages/prototype-sdk/index.js",
+      "source_sha256_lf": "35dc2f5104446570b6eb019b7094fb1a6c046b9f19f33cf473891f0a5ce78173",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/packages/prototype-sdk/index.js",
+          "sha256_lf": "35dc2f5104446570b6eb019b7094fb1a6c046b9f19f33cf473891f0a5ce78173"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/packages/prototype-sdk/style.css",
+      "source_sha256_lf": "0e00c852a21ffad07efbde1591bd18a4d72f47a14a7b5a42fbdc44b79dbcceaf",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/packages/prototype-sdk/style.css",
+          "sha256_lf": "0e00c852a21ffad07efbde1591bd18a4d72f47a14a7b5a42fbdc44b79dbcceaf"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/prototype.yaml",
+      "source_sha256_lf": "30f7c9e5a2f8547788328ab27feb2535048b0e6129aeb81dfdb904d30bba19b1",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/prototype.yaml",
+          "sha256_lf": "30f7c9e5a2f8547788328ab27feb2535048b0e6129aeb81dfdb904d30bba19b1"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/requirements/req1/annotations.yaml",
+      "source_sha256_lf": "47292900613a8afc0b3452dc97229a44ca1fc267405637d207db564e33ca9c47",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/requirements/req1/annotations.yaml",
+          "sha256_lf": "47292900613a8afc0b3452dc97229a44ca1fc267405637d207db564e33ca9c47"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/requirements/req1/manifest.yaml",
+      "source_sha256_lf": "cb7cd4ab592e2e12de231fd1315f0ca28d43dfce8dbc975dd8aca6aea1256000",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/requirements/req1/manifest.yaml",
+          "sha256_lf": "cb7cd4ab592e2e12de231fd1315f0ca28d43dfce8dbc975dd8aca6aea1256000"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/requirements/req1/scenarios.yaml",
+      "source_sha256_lf": "db2e53cc59503dc2a6709d306979c79ac3d2fd9fd8169c4baf1ce753d5d8c90d",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/requirements/req1/scenarios.yaml",
+          "sha256_lf": "db2e53cc59503dc2a6709d306979c79ac3d2fd9fd8169c4baf1ce753d5d8c90d"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/requirements/req1/walkthrough.yaml",
+      "source_sha256_lf": "0488a16a6d3237e9a6241c96e61ec58c2e281c6901db76bcde44d758989429f0",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/requirements/req1/walkthrough.yaml",
+          "sha256_lf": "0488a16a6d3237e9a6241c96e61ec58c2e281c6901db76bcde44d758989429f0"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/prototype/scripts/build.mjs",
+      "source_sha256_lf": "760221c9420b0e0238f76b2a9cb92ff06fa4dddf9c44b0b0e993814c564c3e2c",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/prototype/scripts/build.mjs",
+          "sha256_lf": "760221c9420b0e0238f76b2a9cb92ff06fa4dddf9c44b0b0e993814c564c3e2c"
+        }
+      ]
+    },
+    {
+      "source": "examples/storybook-todolist/requirements/req1/prd.md",
+      "source_sha256_lf": "66bea73a68df298cec3d18d8638a11c6781ff54d8d9b9f6cb13a64f472cd71cb",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "examples/storybook-todolist/requirements/req1/prd.md",
+          "sha256_lf": "66bea73a68df298cec3d18d8638a11c6781ff54d8d9b9f6cb13a64f472cd71cb"
+        }
+      ]
+    },
+    {
+      "source": "outputs/product-requirements/20261111-1140-prototype-state-overview/00-raw-requirement.html",
+      "source_sha256_lf": "15e3df8db0a6f6e84b62671449ed04a80291d95fbc0415d6b7127cd5189e716f",
+      "status": "excluded",
+      "reason": "历史独立 HTML 状态设计探索，不属于已确认的 Storybook 交付模式。",
+      "targets": []
+    },
+    {
+      "source": "outputs/product-requirements/20261111-1140-prototype-state-overview/01-clarification-questions.html",
+      "source_sha256_lf": "75c094f61d06c1fb7e920a5a15006e7c08a1fb17aa01352a69e5f922ebe23b8d",
+      "status": "excluded",
+      "reason": "历史独立 HTML 状态设计探索，不属于已确认的 Storybook 交付模式。",
+      "targets": []
+    },
+    {
+      "source": "outputs/product-requirements/20261111-1140-prototype-state-overview/index.html",
+      "source_sha256_lf": "8d5c926e7816003fe509a3f4966df638a2d176f8eaf6fb7ac29139847256b123",
+      "status": "excluded",
+      "reason": "历史独立 HTML 状态设计探索，不属于已确认的 Storybook 交付模式。",
+      "targets": []
+    },
+    {
+      "source": "scripts/install-from-git.ps1",
+      "source_sha256_lf": "9641d95014ea0ebee3d4dce8c3eec98f965ea7992f51552a71d8c63a77805342",
+      "status": "adapted",
+      "reason": "适配三个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
+      "targets": [
+        {
+          "path": "scripts/install-from-git.ps1",
+          "sha256_lf": "8841ab62403defb215d1fd9e5fcd48321fc9267f40f04b4be78cb8029af3a89a"
+        }
+      ]
+    },
+    {
+      "source": "scripts/install-prd-setup.ps1",
+      "source_sha256_lf": "f08e5020568e00e39cd08e11033614f6b732f8fc234cd2e3443145874b45a200",
+      "status": "adapted",
+      "reason": "适配三个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
+      "targets": [
+        {
+          "path": "scripts/install-prd-setup.ps1",
+          "sha256_lf": "b944f82602ebb7c94fd42a8768a3133d53c752ed02adf43479dbdd57943ce366"
+        }
+      ]
+    },
+    {
+      "source": "scripts/install-skill.ps1",
+      "source_sha256_lf": "1dbb2de95aca055994cc01898a9b558937baaf9cbbe7c65e0e6ec6ecfac17725",
+      "status": "adapted",
+      "reason": "适配三个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
+      "targets": [
+        {
+          "path": "scripts/install-skill.ps1",
+          "sha256_lf": "ac86888add62a4798a9b81aaf51fd0ac366784fdc161c489297e7ae1764a766d"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd-setup/SKILL.md",
+      "source_sha256_lf": "40655a5373a95c16f170e4589d186908c92941f940d696f9522a9847402c933c",
+      "status": "adapted",
+      "reason": "改为 Markdown/Storybook 模式的安装、构建、浏览器及平台条件检查。",
+      "targets": [
+        {
+          "path": "skills/prd-setup/SKILL.md",
+          "sha256_lf": "45e93f7fc88d24341132865bff9d7b1aa83366955faf2490f140ae3266164a2b"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd-setup/agents/openai.yaml",
+      "source_sha256_lf": "1944dcc71ddf9d043d5bed1be7ab384ea1c9ccaceb453059496935e2332b93cd",
+      "status": "adapted",
+      "reason": "改为 Markdown/Storybook 模式的安装、构建、浏览器及平台条件检查。",
+      "targets": [
+        {
+          "path": "skills/prd-setup/agents/openai.yaml",
+          "sha256_lf": "d2c29dbcec0ed2be82e9e100b0f8d6065a4206494ef550fd6f6a1bc4502499b6"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd-setup/references/setup.md",
+      "source_sha256_lf": "e4a02581eff6a8c6dc5f65fdc1317cfb1082e27ecb8960bcab1c828dab121dd0",
+      "status": "adapted",
+      "reason": "改为 Markdown/Storybook 模式的安装、构建、浏览器及平台条件检查。",
+      "targets": [
+        {
+          "path": "skills/prd-setup/references/setup.md",
+          "sha256_lf": "15df6c52d42ec8758689afadcc9f7c86f03d87ea5cf5ce56f7c2b6fce357f13a"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/SKILL.md",
+      "source_sha256_lf": "599b7d4f226bbbf2a32277a8da8e095a6331908794c0d050c4f1c88685680014",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/SKILL.md",
+          "sha256_lf": "d55dd659a089b685531fd6eee4a8be1581389649581c46d3422c690076a83a1d"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/agents/openai.yaml",
+      "source_sha256_lf": "9fa5242c060a29e062800fbbd726654dc25c3f7100eaf6c7e904867cb3f68639",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/agents/openai.yaml",
+          "sha256_lf": "8db8fb1bd5b777a29e5f63e34ef99195d1b54cff4c082b244ce2b0d01996011b"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/bdd-template.md",
+      "source_sha256_lf": "767152a7c4fa4d63d0addab9cd9b582822f9c68ecd3add17bb0828cbec282086",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/references/bdd-template.md",
+          "sha256_lf": "558987932e5641d625985a7008bfde015859cd126b6a35c57f8736525fee3c6d"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/design-governance.md",
+      "source_sha256_lf": "d9f7d2257bff5d32c44dd259794c9a90b88a13243a0b743a0d19a42626afe1a3",
+      "status": "superseded",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "targets": [
+        {
+          "path": "skills/prd/references/storybook-workflow.md",
+          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+        },
+        {
+          "path": "skills/prd/references/output-artifacts.md",
+          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/html-output.md",
+      "source_sha256_lf": "536cf9b33db0b1ae3296d9b80badff3640766f05f2b6eb864c6d719a3e30a657",
+      "status": "superseded",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "targets": [
+        {
+          "path": "skills/prd/references/storybook-workflow.md",
+          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+        },
+        {
+          "path": "skills/prd/references/output-artifacts.md",
+          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/knowledge-bases.json",
+      "source_sha256_lf": "733812a5f847e3d0d9f8787ce9df707d6c7239bf6805a5c2c040238fa66b9ece",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "skills/prd/references/knowledge-bases.json",
+          "sha256_lf": "733812a5f847e3d0d9f8787ce9df707d6c7239bf6805a5c2c040238fa66b9ece"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/output-artifacts.md",
+      "source_sha256_lf": "59c906f4a6383dcd559b262f64caaaca597fa5c721d8978f5c99c78616d30973",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/references/output-artifacts.md",
+          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/prd-template.md",
+      "source_sha256_lf": "91c11e141b1f8bdf80dba09acbbefe563d64d45b0c96b11221627b7686c6d82d",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/references/prd-template.md",
+          "sha256_lf": "eb7f801a884b2f81ace01e3e7f3f87279cd168daa976261c44088d216f687c60"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/prototype-spec.md",
+      "source_sha256_lf": "ca80f058d2cbfaa786af79ed48502fa90d5ba108bd4c52a98f7bc721b48cb75c",
+      "status": "superseded",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "targets": [
+        {
+          "path": "skills/prd/references/storybook-workflow.md",
+          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+        },
+        {
+          "path": "skills/prd/references/output-artifacts.md",
+          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/prototype-structure.md",
+      "source_sha256_lf": "e67301d9bda3b84697f700b075caedef96725e5b94fa571f29f74105007937b1",
+      "status": "superseded",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "targets": [
+        {
+          "path": "skills/prd/references/storybook-workflow.md",
+          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+        },
+        {
+          "path": "skills/prd/references/output-artifacts.md",
+          "sha256_lf": "6505a026707e3b76b69db0c759b4f3d24bd878e1f3047f6e98021ce9ec287593"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/requirement-discovery.md",
+      "source_sha256_lf": "a86862ab84c0fcdf823f0e35c9e694a02b2d97c9109c13c9182ab51b8c32da4d",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/references/requirement-discovery.md",
+          "sha256_lf": "47417e23cb99dd241f4cd52c4beec325b82732885a1b89f02592a0aff3a5b3c6"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/screenshot-knowledge-workflow.md",
+      "source_sha256_lf": "be16c7a0355c3dc248ddd065c900a8ce5b4027a43bf017d464209a2cca709847",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/references/screenshot-knowledge-workflow.md",
+          "sha256_lf": "cfec0b8ff43f0cca45dd529bd7e4c7dd731575bc4f53c1e93445a9095c7932fa"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/references/storybook-workflow.md",
+      "source_sha256_lf": "98848fc809fa2b317151e4c90220a20a06c7c270ba636b41b5ed5fb19f6c2ac6",
+      "status": "adapted",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "targets": [
+        {
+          "path": "skills/prd/references/storybook-workflow.md",
+          "sha256_lf": "2544bbaab5cc329023cf01c1ce634d4bbb5b2de7541e6ee6b89d918c992d7da5"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/scripts/Resolve-KnowledgeBase.ps1",
+      "source_sha256_lf": "84b07702a928a1f025607e24cacf1ad2d6bc4a1c61cb6b2b5becf903355d3c3e",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "skills/prd/scripts/Resolve-KnowledgeBase.ps1",
+          "sha256_lf": "84b07702a928a1f025607e24cacf1ad2d6bc4a1c61cb6b2b5becf903355d3c3e"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/scripts/Sync-ScreenshotManifest.ps1",
+      "source_sha256_lf": "0632db73de2ca9963d4b1e324fc4cd03dfd5f12be78f91e5f7ad996cee28629e",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "skills/prd/scripts/Sync-ScreenshotManifest.ps1",
+          "sha256_lf": "0632db73de2ca9963d4b1e324fc4cd03dfd5f12be78f91e5f7ad996cee28629e"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/scripts/Test-DesignGovernance.ps1",
+      "source_sha256_lf": "7e90fc055993ba71f37593431826fbcc1b7899357fe09ad61ca0601354ad18cf",
+      "status": "excluded",
+      "reason": "旧 HTML 治理测试/脚本与低高模 fixtures；不冒充 Storybook 验证。本仓库另有迁移与浏览器验证。",
+      "targets": []
+    },
+    {
+      "source": "skills/prd/scripts/Test-ScreenshotManifest.ps1",
+      "source_sha256_lf": "dc3cd0876ebad54e9b3eb16f1a377f53f5becbfcc13a11424997eece8645940e",
+      "status": "copied",
+      "reason": "直接迁入，保留原行为与内容。",
+      "targets": [
+        {
+          "path": "skills/prd/scripts/Test-ScreenshotManifest.ps1",
+          "sha256_lf": "dc3cd0876ebad54e9b3eb16f1a377f53f5becbfcc13a11424997eece8645940e"
+        }
+      ]
+    },
+    {
+      "source": "skills/prd/tests/Test-DesignGovernance.ps1",
+      "source_sha256_lf": "d8cfd4be4790f7d2cad7931f2c914bf0e1adcde1c072025acaeb1c545778aa00",
+      "status": "excluded",
+      "reason": "旧 HTML 治理测试/脚本与低高模 fixtures；不冒充 Storybook 验证。本仓库另有迁移与浏览器验证。",
+      "targets": []
+    },
+    {
+      "source": "skills/prd/tests/fixtures/valid-high-fidelity-spec.json",
+      "source_sha256_lf": "2b51070d26a81f516e8c3de11dd2dc63f7748b853a4189e2843939620112cb70",
+      "status": "excluded",
+      "reason": "旧 HTML 治理测试/脚本与低高模 fixtures；不冒充 Storybook 验证。本仓库另有迁移与浏览器验证。",
+      "targets": []
+    },
+    {
+      "source": "skills/prd/tests/fixtures/valid-low-fidelity-spec.json",
+      "source_sha256_lf": "54cf4d08c3bfc030f2b414ac69b94e5cc6d5a9975524b2c89406e125f1621883",
+      "status": "excluded",
+      "reason": "旧 HTML 治理测试/脚本与低高模 fixtures；不冒充 Storybook 验证。本仓库另有迁移与浏览器验证。",
+      "targets": []
+    },
+    {
+      "source": "skills/prd/tests/fixtures/valid-manifest.json",
+      "source_sha256_lf": "b57020979ef95fef06e427337f07493f07944237e68ad1eee7e8e9c0a130079c",
+      "status": "excluded",
+      "reason": "旧 HTML 治理测试/脚本与低高模 fixtures；不冒充 Storybook 验证。本仓库另有迁移与浏览器验证。",
+      "targets": []
+    },
+    {
+      "source": "skills/prd/tests/requirement-discovery-review.md",
+      "source_sha256_lf": "2c4098352bb5dc60958e64e8c952b0e1e934a38d406fdf59565bd8b366622c6e",
+      "status": "excluded",
+      "reason": "旧 HTML 治理测试/脚本与低高模 fixtures；不冒充 Storybook 验证。本仓库另有迁移与浏览器验证。",
+      "targets": []
+    },
+    {
+      "source": "skills/prototype-publish/SKILL.md",
+      "source_sha256_lf": "75f1514c2c7cf27284606214fba31c0a86c75c893f32b17fd97812abc3f879bd",
+      "status": "adapted",
+      "reason": "保留独立发布入口，复用当前协议完整包规则及实际平台工具。",
+      "targets": [
+        {
+          "path": "skills/prototype-publish/SKILL.md",
+          "sha256_lf": "7b67642349729268c479e88b1b3367f515e12bb98e48f4fd8d0e576d1ae1b504"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Singularity 原型环境准备"
+  short_description: "检查需求原型技能、Storybook 构建和浏览器环境，并定位平台接入缺项"
+  default_prompt: "使用 $prd-setup 检查当前需求原型技能及目标工程的构建、浏览器和平台接入条件。"
+policy:
+  allow_implicit_invocation: true

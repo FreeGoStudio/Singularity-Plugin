@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storybook-static/
+.local/
+__pycache__/
+test-results/
+playwright-report/
+.playwright-mcp/

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Singularity 原型完整包交付"
+  short_description: "核验固定候选与完整原型包，通过现有平台预览或授权交付并保留证据"
+  default_prompt: "使用 $prototype-publish 核对指定原型的完整包、固定版本和当前授权，通过已有平台流程交付。"
+policy:
+  allow_implicit_invocation: true

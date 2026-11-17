@@ -22,6 +22,8 @@
 
 本仓库已迁入需求原型技能：`skills/prd/SKILL.md`。来源、适配原因及验证边界见 `docs/prototype-skill-assessment.md`；其范围是需求澄清、Markdown PRD/BDD、Storybook 原型与既有平台交付流程，不代表 Gateway 或插件宿主接入已实现。制作业务原型时读取该技能及目标项目协议，勿使用来源仓库遗留的 HTML 分支规则。
 
+2026-11-17 按用户“完成迁移”的要求补齐 `prd-setup`、`prototype-publish`、安装脚本、截图参考工具和 TodoList Storybook 兼容样例。最终迁入范围与验证见 `docs/migration-completion.md`，逐文件来源见 `docs/migration-manifest.json`。来源仓库保持原状；用户实际技能目录未自动覆盖。三个入口作为同一工具组安装，发布能力仍复用原型平台。
+
 优先读取相关原文，核对更新时间、实施状态与最新用户确认；摘要只用于定位。
 
 | 位置 | 用途与注意事项 |

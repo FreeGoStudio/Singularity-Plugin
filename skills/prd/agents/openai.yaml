@@ -1,0 +1,6 @@
+interface:
+  display_name: "Singularity 需求原型工具"
+  short_description: "生成 Markdown 需求与 Storybook 原型，接入平台完整包评审交付"
+  default_prompt: "使用 $prd 在指定项目工作目录澄清需求并维护 Markdown PRD/BDD，按现有平台协议生成和验证 Storybook 原型与需求包。"
+policy:
+  allow_implicit_invocation: true

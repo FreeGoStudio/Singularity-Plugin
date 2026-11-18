@@ -1,0 +1,1717 @@
+{
+  "schema_version": 1,
+  "baseline_date": "2026-11-18",
+  "plane_source_commit": "bc2c1ea5130bf74ccde427321a8d3ad9e7567f7b",
+  "source_contract_hashes": {
+    "singularity_plane": "32ff223d81a9d6a539460c09e3730445ce915a3403e84d62ae5b617e1de4c7c3",
+    "singularity_plane_acceptance": "3e42d625062f661c0317bd1f0101563a782e676f34bd29b2c229e38b1960949f"
+  },
+  "legacy_operations": [
+    {
+      "tool": "collection",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "list_pages",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "search_pages",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "add_pages",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "remove_page",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "list_members",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "add_member",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "update_member",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "collection",
+      "action": "remove_member",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "list_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer",
+      "action": "manage_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "get_values",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_property",
+      "action": "set_values",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_request",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_request",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_request",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_request",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "customer_request",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "list_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "manage_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "transfer_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "complete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "archive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "cycle",
+      "action": "unarchive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "get_pql_reference",
+      "action": "__single__",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "local_reference",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "list_projects",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "add_projects",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "remove_projects",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "list_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "initiative",
+      "action": "manage_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "intake",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "intake",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "intake",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "intake",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "intake",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "label",
+      "action": "list",
+      "gateway_candidates": [
+        "get_project_metadata"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "label",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "label",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "label",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "label",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "member",
+      "action": "me",
+      "gateway_candidates": [
+        "get_current_user"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "member",
+      "action": "list_workspace",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "member",
+      "action": "list_project",
+      "gateway_candidates": [
+        "get_project_metadata"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "member",
+      "action": "list_roles",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "member",
+      "action": "retrieve_role",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "list_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "milestone",
+      "action": "manage_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "list_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "manage_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "archive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "module",
+      "action": "unarchive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "archive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "set_collection",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "list_workitem_pages",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "attach_to_workitem",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "page",
+      "action": "detach_from_workitem",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "list",
+      "gateway_candidates": [
+        "list_accessible_projects"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "retrieve",
+      "gateway_candidates": [
+        "get_project"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "archive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "unarchive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "worklog_summary",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "get_features",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project",
+      "action": "update_features",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "link",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "list_points",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "create_points",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "update_point",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "project_estimate",
+      "action": "delete_point",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "get_changelog",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "update_changelog",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "list_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release",
+      "action": "manage_workitems",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_label",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_label",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_label",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_label",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_label",
+      "action": "attach",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_label",
+      "action": "detach",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_tag",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_tag",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_tag",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_tag",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "release_tag",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "state",
+      "action": "list",
+      "gateway_candidates": [
+        "get_project_metadata"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "state",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "state",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "state",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "state",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "template",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "template",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "template",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "template",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "work_log",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "work_log",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "work_log",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "work_log",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "list",
+      "gateway_candidates": [
+        "list_work_items"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "list_archived",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "retrieve",
+      "gateway_candidates": [
+        "get_work_item"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "retrieve_by_identifier",
+      "gateway_candidates": [
+        "get_work_item_by_identifier"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "search",
+      "gateway_candidates": [
+        "find_work_items",
+        "search_work_items"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "count",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "create",
+      "gateway_candidates": [
+        "create_work_item"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "update",
+      "gateway_candidates": [
+        "update_work_item"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "delete",
+      "gateway_candidates": [
+        "delete_work_item"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "archive",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "manage_assignee",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem",
+      "action": "manage_label",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_activity",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_activity",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_attachment",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_attachment",
+      "action": "read",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_attachment",
+      "action": "download_url",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_attachment",
+      "action": "upload_from_url",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_attachment",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_comment",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_comment",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_comment",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_comment",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_comment",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_link",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_link",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_link",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_link",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_link",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "manage_type_properties",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "list_options",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "retrieve_option",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "create_option",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "update_option",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "delete_option",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "get_value",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "set_value",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_property",
+      "action": "delete_value",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "list_definitions",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "create_definition",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "update_definition",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_relation",
+      "action": "delete_definition",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "native_api_family_present_action_unverified",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "list",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "resolve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "create",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "update",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "delete",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workitem_type",
+      "action": "import_to_project",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workspace",
+      "action": "retrieve",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workspace",
+      "action": "get_features",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    },
+    {
+      "tool": "workspace",
+      "action": "update_features",
+      "gateway_candidates": [],
+      "status": "retain_legacy",
+      "source_evidence": "not_registered_in_native_api_root",
+      "parity_verified": false
+    }
+  ],
+  "gateway_tools_to_preserve": [
+    "create_work_item",
+    "delete_work_item",
+    "find_work_items",
+    "get_current_user",
+    "get_my_capabilities",
+    "get_project",
+    "get_project_metadata",
+    "get_wbs",
+    "get_work_item",
+    "get_work_item_by_identifier",
+    "list_accessible_projects",
+    "list_project_repositories",
+    "list_work_items",
+    "read_bound_project_repository",
+    "read_project_repository",
+    "resolve_project_repository",
+    "review_wbs",
+    "save_discussion_result",
+    "search_work_items",
+    "start_wbs",
+    "update_work_item"
+  ]
+}

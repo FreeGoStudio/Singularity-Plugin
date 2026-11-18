@@ -25,6 +25,8 @@ Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料�
 
 ## Plane MCP 能力
 
+统一为 Singularity MCP 的推进依据与当前差异见 [覆盖与权限基线](docs/mcp-unification/README.md)。当前仍保留两组入口；候选重叠不代表已等价，尚未退出任何已有能力。
+
 `.mcp.json` 将两组能力随插件安装，启动脚本从 `CODEX_HOME/config.toml`（默认 `~/.codex/config.toml`）读取 `mcp_servers.plane` 和 `mcp_servers.plane_acceptance`。也可用 `SINGULARITY_MCP_CONFIG` 指定仓库外的同结构 TOML 文件；不要把连接文件放进插件目录。
 
 - `plane`：复用原有 stdio `command`、`args`、`env`、`cwd`，提供项目、工作项、周期、模块、成员等现有通用工具。
@@ -42,6 +44,19 @@ python -X utf8 -m unittest discover -s scripts/tests -p test_plane_mcp.py -v
 ```
 
 验证边界见 [MCP 集成记录](docs/plane-mcp-integration.md)。
+
+### 配置 Plane 地址
+
+地址是本机配置项，不随插件版本固定。在当前 `CODEX_HOME/config.toml`（默认 `~/.codex/config.toml`）已有 `[mcp_servers.plane.env]` 表中修改 `PLANE_BASE_URL`，例如：
+
+```toml
+[mcp_servers.plane.env]
+PLANE_BASE_URL = "https://plane.example.com/"
+```
+
+这里只展示地址字段；编辑时保留原 `PLANE_API_KEY`、`PLANE_WORKSPACE_SLUG` 和其他字段，不要重复创建同名 TOML 表。地址应为 Plane 实例根地址，不是 `/mcp` 或 `/api/v1`。更换实例后需核对原凭据和工作空间是否仍适用，不会自动换凭据或换绑项目。
+
+私有 CA 场景可在同一表配置 `REQUESTS_CA_BUNDLE = "C:/path/to/trusted-ca.pem"`，指向已经验证的 CA 文件；不要关闭 TLS 校验。Gateway 的地址则是 `[mcp_servers.plane_acceptance]` 的 `url`，它与 Plane 根地址是两个不同配置。配置后重启对应 MCP 连接；无需重新安装插件。也可用 `SINGULARITY_MCP_CONFIG` 指定独立 TOML 文件，结构相同。
 
 ## 首次使用：绑定业务项目
 

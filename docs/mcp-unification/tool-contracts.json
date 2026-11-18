@@ -1,0 +1,3809 @@
+{
+  "schema_version": 1,
+  "servers": {
+    "singularity_plane": {
+      "tool_count": 30,
+      "contract_sha256": "32ff223d81a9d6a539460c09e3730445ce915a3403e84d62ae5b617e1de4c7c3",
+      "tools": [
+        {
+          "name": "collection",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "list_pages",
+                  "search_pages",
+                  "add_pages",
+                  "remove_page",
+                  "list_members",
+                  "add_member",
+                  "update_member",
+                  "remove_member"
+                ],
+                "type": "string"
+              },
+              "collection_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "access": {
+                "default": "",
+                "type": "string"
+              },
+              "member_access": {
+                "default": "",
+                "type": "string"
+              },
+              "user_id": {
+                "default": "",
+                "type": "string"
+              },
+              "collection_member_id": {
+                "default": "",
+                "type": "string"
+              },
+              "page_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "page_collection_id": {
+                "default": "",
+                "type": "string"
+              },
+              "parent_id": {
+                "default": "",
+                "type": "string"
+              },
+              "search": {
+                "default": "",
+                "type": "string"
+              },
+              "archive_pages": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "sort_order": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Page collections",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "customer",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "list_workitems",
+                  "manage_workitems"
+                ],
+                "type": "string"
+              },
+              "customer_id": {
+                "default": "",
+                "type": "string"
+              },
+              "customer_request_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "email": {
+                "default": "",
+                "type": "string"
+              },
+              "website_url": {
+                "default": "",
+                "type": "string"
+              },
+              "domain": {
+                "default": "",
+                "type": "string"
+              },
+              "employees": {
+                "default": 0,
+                "type": "integer"
+              },
+              "stage": {
+                "default": "",
+                "type": "string"
+              },
+              "contract_status": {
+                "default": "",
+                "type": "string"
+              },
+              "revenue": {
+                "default": "",
+                "type": "string"
+              },
+              "link_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "unlink_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "search": {
+                "default": "",
+                "type": "string"
+              },
+              "query": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Customers",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "customer_property",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "get_values",
+                  "set_values"
+                ],
+                "type": "string"
+              },
+              "property_id": {
+                "default": "",
+                "type": "string"
+              },
+              "customer_id": {
+                "default": "",
+                "type": "string"
+              },
+              "display_name": {
+                "default": "",
+                "type": "string"
+              },
+              "property_type": {
+                "default": "",
+                "type": "string"
+              },
+              "relation_type": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "default_value": {
+                "default": "",
+                "type": "string"
+              },
+              "options": {
+                "default": "",
+                "type": "string"
+              },
+              "display_format": {
+                "default": "",
+                "type": "string"
+              },
+              "values": {
+                "default": "",
+                "type": "string"
+              },
+              "is_required": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_multi": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_active": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Customer properties",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "customer_request",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "customer_id": {
+                "default": "",
+                "type": "string"
+              },
+              "request_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "link": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "query": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Customer requests",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "cycle",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "list_workitems",
+                  "manage_workitems",
+                  "transfer_workitems",
+                  "complete",
+                  "archive",
+                  "unarchive"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cycle_id": {
+                "default": "",
+                "type": "string"
+              },
+              "new_cycle_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "owned_by": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "start_date": {
+                "default": "",
+                "type": "string"
+              },
+              "end_date": {
+                "default": "",
+                "type": "string"
+              },
+              "timezone": {
+                "default": "",
+                "type": "string"
+              },
+              "status": {
+                "default": "",
+                "type": "string"
+              },
+              "archived": {
+                "default": false,
+                "type": "boolean"
+              },
+              "add_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "pql": {
+                "default": "",
+                "description": "Optional Plane Query Language (PQL) filter. Examples: `priority = \"urgent\" AND assignee = currentUser()`, `stateGroup IN openStates() AND isOverdue()`. UUID fields (project, assignee, state, label, cycle, module, type, milestone, createdBy) need UUIDs — resolve a name to its UUID first if you only have a name or short identifier (e.g. `LSS` → `project list` and match `identifier` to get `id`). Call `get_pql_reference` for full PQL syntax before composing complex queries.",
+                "type": "string"
+              },
+              "expand": {
+                "default": "",
+                "type": "string"
+              },
+              "fields": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              },
+              "order_by": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Cycles",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get_pql_reference",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "default": "full",
+                "enum": [
+                  "brief",
+                  "full"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "PQL reference",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "initiative",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "list_projects",
+                  "add_projects",
+                  "remove_projects",
+                  "list_workitems",
+                  "manage_workitems"
+                ],
+                "type": "string"
+              },
+              "initiative_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "start_date": {
+                "default": "",
+                "type": "string"
+              },
+              "end_date": {
+                "default": "",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "type": "string"
+              },
+              "lead": {
+                "default": "",
+                "type": "string"
+              },
+              "project_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "add_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Initiatives",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "intake",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "priority": {
+                "default": "",
+                "type": "string"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "snoozed_till": {
+                "default": "",
+                "type": "string"
+              },
+              "duplicate_to": {
+                "default": "",
+                "type": "string"
+              },
+              "source": {
+                "default": "",
+                "type": "string"
+              },
+              "source_email": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Intake queue",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "label",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "label_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "color": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "parent": {
+                "default": "",
+                "type": "string"
+              },
+              "sort_order": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Labels",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "member",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "me",
+                  "list_workspace",
+                  "list_project",
+                  "list_roles",
+                  "retrieve_role"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "role_id": {
+                "default": "",
+                "type": "string"
+              },
+              "namespace": {
+                "default": "",
+                "type": "string"
+              },
+              "first_name": {
+                "default": "",
+                "type": "string"
+              },
+              "last_name": {
+                "default": "",
+                "type": "string"
+              },
+              "email": {
+                "default": "",
+                "type": "string"
+              },
+              "display_name": {
+                "default": "",
+                "type": "string"
+              },
+              "role_slug": {
+                "default": "",
+                "type": "string"
+              },
+              "is_active": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_bot": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "order_by": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Members and roles",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "milestone",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "list_workitems",
+                  "manage_workitems"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "milestone_id": {
+                "default": "",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "type": "string"
+              },
+              "target_date": {
+                "default": "",
+                "type": "string"
+              },
+              "add_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Milestones",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "module",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "list_workitems",
+                  "manage_workitems",
+                  "archive",
+                  "unarchive"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "module_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "start_date": {
+                "default": "",
+                "type": "string"
+              },
+              "target_date": {
+                "default": "",
+                "type": "string"
+              },
+              "status": {
+                "default": "",
+                "type": "string"
+              },
+              "lead": {
+                "default": "",
+                "type": "string"
+              },
+              "members": {
+                "default": "",
+                "type": "string"
+              },
+              "archived": {
+                "default": false,
+                "type": "boolean"
+              },
+              "add_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "pql": {
+                "default": "",
+                "description": "Optional Plane Query Language (PQL) filter. Examples: `priority = \"urgent\" AND assignee = currentUser()`, `stateGroup IN openStates() AND isOverdue()`. UUID fields (project, assignee, state, label, cycle, module, type, milestone, createdBy) need UUIDs — resolve a name to its UUID first if you only have a name or short identifier (e.g. `LSS` → `project list` and match `identifier` to get `id`). Call `get_pql_reference` for full PQL syntax before composing complex queries.",
+                "type": "string"
+              },
+              "expand": {
+                "default": "",
+                "type": "string"
+              },
+              "fields": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              },
+              "order_by": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Modules",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "page",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "archive",
+                  "delete",
+                  "set_collection",
+                  "list_workitem_pages",
+                  "attach_to_workitem",
+                  "detach_from_workitem"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "page_id": {
+                "default": "",
+                "type": "string"
+              },
+              "parent_id": {
+                "default": "",
+                "type": "string"
+              },
+              "collection_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_page_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "access": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "color": {
+                "default": "",
+                "type": "string"
+              },
+              "is_locked": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "archive": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Pages",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "project",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "archive",
+                  "unarchive",
+                  "worklog_summary",
+                  "get_features",
+                  "update_features"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "identifier": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "project_lead": {
+                "default": "",
+                "type": "string"
+              },
+              "default_assignee": {
+                "default": "",
+                "type": "string"
+              },
+              "emoji": {
+                "default": "",
+                "type": "string"
+              },
+              "cover_image": {
+                "default": "",
+                "type": "string"
+              },
+              "network": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "timezone": {
+                "default": "",
+                "type": "string"
+              },
+              "archive_in": {
+                "default": 0,
+                "type": "integer"
+              },
+              "close_in": {
+                "default": 0,
+                "type": "integer"
+              },
+              "default_state": {
+                "default": "",
+                "type": "string"
+              },
+              "estimate": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "modules": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "cycles": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "views": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "pages": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "intakes": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "workitem_types": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "epics": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "parallel_cycles": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "project_updates": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "workflows": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_time_tracking_enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              },
+              "order_by": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Projects",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "project_estimate",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "link",
+                  "list_points",
+                  "create_points",
+                  "update_point",
+                  "delete_point"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "estimate_id": {
+                "default": "",
+                "type": "string"
+              },
+              "estimate_point_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "type": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "points": {
+                "default": "",
+                "type": "string"
+              },
+              "value": {
+                "default": "",
+                "type": "string"
+              },
+              "key": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "last_used": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Project estimates",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "release",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "get_changelog",
+                  "update_changelog",
+                  "list_workitems",
+                  "manage_workitems"
+                ],
+                "type": "string"
+              },
+              "release_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "description_stripped": {
+                "default": "",
+                "type": "string"
+              },
+              "status": {
+                "default": "",
+                "type": "string"
+              },
+              "release_date": {
+                "default": "",
+                "type": "string"
+              },
+              "target_date": {
+                "default": "",
+                "type": "string"
+              },
+              "tag_id": {
+                "default": "",
+                "type": "string"
+              },
+              "lead_id": {
+                "default": "",
+                "type": "string"
+              },
+              "add_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "is_prerelease": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Releases",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "release_label",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "create",
+                  "update",
+                  "delete",
+                  "attach",
+                  "detach"
+                ],
+                "type": "string"
+              },
+              "release_id": {
+                "default": "",
+                "type": "string"
+              },
+              "label_id": {
+                "default": "",
+                "type": "string"
+              },
+              "label_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "color": {
+                "default": "",
+                "type": "string"
+              },
+              "sort_order": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Release labels",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "release_tag",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "tag_id": {
+                "default": "",
+                "type": "string"
+              },
+              "version": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "commit_hash": {
+                "default": "",
+                "type": "string"
+              },
+              "git_tag": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Release tags",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "state",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "state_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "color": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "sequence": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "group": {
+                "default": "",
+                "type": "string"
+              },
+              "default": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Workflow states",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "template",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "template_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "template_data": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Templates",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "work_log",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "work_log_id": {
+                "default": "",
+                "type": "string"
+              },
+              "duration": {
+                "default": 0,
+                "type": "integer"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work logs",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "list_archived",
+                  "retrieve",
+                  "retrieve_by_identifier",
+                  "search",
+                  "count",
+                  "create",
+                  "update",
+                  "delete",
+                  "archive",
+                  "manage_assignee",
+                  "manage_label"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_identifier": {
+                "default": "",
+                "type": "string"
+              },
+              "query": {
+                "default": "",
+                "type": "string"
+              },
+              "pql": {
+                "default": "",
+                "description": "Optional Plane Query Language (PQL) filter. Examples: `priority = \"urgent\" AND assignee = currentUser()`, `stateGroup IN openStates() AND isOverdue()`. UUID fields (project, assignee, state, label, cycle, module, type, milestone, createdBy) need UUIDs — resolve a name to its UUID first if you only have a name or short identifier (e.g. `LSS` → `project list` and match `identifier` to get `id`). Call `get_pql_reference` for full PQL syntax before composing complex queries.",
+                "type": "string"
+              },
+              "group_by": {
+                "default": "",
+                "type": "string"
+              },
+              "sub_group_by": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "assignees": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "type_id": {
+                "default": "",
+                "type": "string"
+              },
+              "point": {
+                "default": 0,
+                "type": "integer"
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "description_stripped": {
+                "default": "",
+                "type": "string"
+              },
+              "priority": {
+                "default": "",
+                "type": "string"
+              },
+              "start_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": ""
+              },
+              "target_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": ""
+              },
+              "sort_order": {
+                "default": 0,
+                "type": "number"
+              },
+              "parent": {
+                "default": "",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "type": "string"
+              },
+              "estimate_point": {
+                "default": "",
+                "type": "string"
+              },
+              "add_user_id": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_user_id": {
+                "default": "",
+                "type": "string"
+              },
+              "add_label_id": {
+                "default": "",
+                "type": "string"
+              },
+              "remove_label_id": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "order_by": {
+                "default": "",
+                "type": "string"
+              },
+              "expand": {
+                "default": "",
+                "type": "string"
+              },
+              "fields": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              },
+              "is_draft": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "archive": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work items",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem_activity",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "activity_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item activity",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem_attachment",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "read",
+                  "download_url",
+                  "upload_from_url",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "attachment_id": {
+                "default": "",
+                "type": "string"
+              },
+              "url": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item attachments",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "workitem_comment",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "comment_id": {
+                "default": "",
+                "type": "string"
+              },
+              "comment_html": {
+                "default": "",
+                "type": "string"
+              },
+              "access": {
+                "default": "",
+                "type": "string"
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item comments",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem_link",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "link_id": {
+                "default": "",
+                "type": "string"
+              },
+              "url": {
+                "default": "",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item links",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem_property",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "create",
+                  "update",
+                  "delete",
+                  "manage_type_properties",
+                  "list_options",
+                  "retrieve_option",
+                  "create_option",
+                  "update_option",
+                  "delete_option",
+                  "get_value",
+                  "set_value",
+                  "delete_value"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_type_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_property_id": {
+                "default": "",
+                "type": "string"
+              },
+              "property_id": {
+                "default": "",
+                "type": "string"
+              },
+              "option_id": {
+                "default": "",
+                "type": "string"
+              },
+              "display_name": {
+                "default": "",
+                "type": "string"
+              },
+              "property_type": {
+                "default": "",
+                "type": "string"
+              },
+              "relation_type": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "color": {
+                "default": "",
+                "type": "string"
+              },
+              "default_value": {
+                "default": "",
+                "type": "string"
+              },
+              "options": {
+                "default": "",
+                "type": "string"
+              },
+              "display_format": {
+                "default": "",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ],
+                "default": ""
+              },
+              "description_html": {
+                "default": "",
+                "type": "string"
+              },
+              "attach_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "detach_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "is_required": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_multi": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_active": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_default": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item properties",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem_relation",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "create",
+                  "delete",
+                  "list_definitions",
+                  "create_definition",
+                  "update_definition",
+                  "delete_definition"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_ids": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "related_workitem_id": {
+                "default": "",
+                "type": "string"
+              },
+              "relation_type": {
+                "default": "",
+                "type": "string"
+              },
+              "relation_definition_id": {
+                "default": "",
+                "type": "string"
+              },
+              "relation_definition_label": {
+                "default": "",
+                "type": "string"
+              },
+              "definition_id": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "outward": {
+                "default": "",
+                "type": "string"
+              },
+              "inward": {
+                "default": "",
+                "type": "string"
+              },
+              "color": {
+                "default": "",
+                "type": "string"
+              },
+              "is_default": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_active": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "is_dependency": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item relations",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workitem_type",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "list",
+                  "retrieve",
+                  "resolve",
+                  "create",
+                  "update",
+                  "delete",
+                  "import_to_project"
+                ],
+                "type": "string"
+              },
+              "project_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_type_id": {
+                "default": "",
+                "type": "string"
+              },
+              "workitem_type_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "type": "string"
+              },
+              "description": {
+                "default": "",
+                "type": "string"
+              },
+              "project_ids": {
+                "default": "",
+                "type": "string"
+              },
+              "is_active": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "external_source": {
+                "default": "",
+                "type": "string"
+              },
+              "external_id": {
+                "default": "",
+                "type": "string"
+              },
+              "cursor": {
+                "default": "",
+                "type": "string"
+              },
+              "per_page": {
+                "default": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Work item types",
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "workspace",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "retrieve",
+                  "get_features",
+                  "update_features"
+                ],
+                "type": "string"
+              },
+              "project_grouping": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "initiatives": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "teams": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "customers": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "wiki": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "pi": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "outputSchema": null,
+          "annotations": {
+            "title": "Workspace settings",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        }
+      ]
+    },
+    "singularity_plane_acceptance": {
+      "tool_count": 21,
+      "contract_sha256": "3e42d625062f661c0317bd1f0101563a782e676f34bd29b2c229e38b1960949f",
+      "tools": [
+        {
+          "name": "create_work_item",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "fields": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "delete_work_item",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "item_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "expected_updated_at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "item_id"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "find_work_items",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "query": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "workspace"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_current_user",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_my_capabilities",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "item_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "project_ref"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_project",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "summary": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_project_metadata",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "states",
+                  "labels",
+                  "members"
+                ]
+              },
+              "query": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_wbs",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "item_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "run_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "item_id"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_work_item",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "item_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "query": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "project_ref",
+              "item_id"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "get_work_item_by_identifier",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_identifier": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_]+$"
+              },
+              "sequence_id": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "query": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "workspace",
+              "project_identifier",
+              "sequence_id"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "list_accessible_projects",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "search": {
+                "default": "",
+                "type": "string"
+              },
+              "offset": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "list_project_repositories",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "project_ref"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "list_work_items",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "query": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "read_bound_project_repository",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "documentation",
+                  "prototype"
+                ]
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "file"
+                ]
+              },
+              "path": {
+                "default": "",
+                "type": "string",
+                "maxLength": 1024
+              },
+              "ref": {
+                "default": "",
+                "type": "string",
+                "maxLength": 255
+              },
+              "page": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "project_ref",
+              "role",
+              "operation"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "read_project_repository",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "repository_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "file"
+                ]
+              },
+              "path": {
+                "default": "",
+                "type": "string",
+                "maxLength": 1024
+              },
+              "ref": {
+                "default": "",
+                "type": "string",
+                "maxLength": 255
+              },
+              "page": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "project_ref",
+              "repository_id",
+              "operation"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "resolve_project_repository",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "documentation",
+                  "prototype"
+                ]
+              }
+            },
+            "required": [
+              "project_ref",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "review_wbs",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "item_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "run_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "result_digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "reject"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 5000
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "item_id",
+              "run_id",
+              "result_digest",
+              "decision"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "save_discussion_result",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "intent": {
+                "type": "string",
+                "enum": [
+                  "prepare_create",
+                  "prepare_update",
+                  "commit"
+                ]
+              },
+              "project_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "description_markdown": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decision_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "existing_work_item_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "expected_updated_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "work_item_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "append": {
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "intent"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "search_work_items",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "project_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "keyword": {
+                "default": "",
+                "type": "string"
+              },
+              "workspace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "offset": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "project_ref"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "start_wbs",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "item_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "expected_updated_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 128
+              },
+              "confirmed": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "item_id",
+              "expected_updated_at",
+              "idempotency_key",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "update_work_item",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "item_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "fields": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "expected_updated_at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "item_id",
+              "fields"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        }
+      ]
+    }
+  }
+}

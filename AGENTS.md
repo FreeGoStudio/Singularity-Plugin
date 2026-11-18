@@ -82,6 +82,8 @@
 
 ## 本仓库工作方式
 
+- 2026-11-18 用户进一步确认：以现有 Gateway 为基础统一成 Singularity MCP，先核对能力覆盖和权限差异、保留已有能力、逐步合并。执行原文与 U1–U4 状态见 `docs/mcp-unification/README.md`，逐操作覆盖及实连 Schema 位于同目录。已明确统一方向，但不能把候选映射当作对等验收，不能直接删除原入口或扩建目标实例没有的业务模块。用户确认原 Plane 根地址为 `https://192.168.3.56:8445/`；地址通过本机配置读取，不写死运行代码。
+
 - 2026-11-18 用户要求将 `plane`、`plane_acceptance` MCP 整合进插件。0.3.0 通过 `.mcp.json` 和 `scripts/plane_mcp.py` 复用本机现有连接配置，包含两组 MCP 入口；不再仅依赖宿主单独启用的工具。接入与实际验证边界见 `docs/plane-mcp-integration.md`。这不是新增 Gateway 服务；`plane` 上游连接失败不得记为业务验收通过。
 
 - 2026-11-17 用户明确要求补齐并安装 Codex 完整插件。当前 `.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json` 提供 Codex 插件及本地 marketplace 包装，`scripts/install-plugin.ps1` 使用原生 CLI 安装 `singularity@singularity-local`。此前关于“宿主包装尚未实现”的记录是历史状态；Gateway 和其他宿主适配仍未实现。仅复制到用户 skills 目录不能作为完整插件安装验收。

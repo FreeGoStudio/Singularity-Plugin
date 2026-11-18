@@ -1,12 +1,13 @@
 {
   "name": "singularity",
-  "version": "0.2.0",
-  "description": "Singularity 需求分析、Markdown PRD/BDD、Storybook 交互原型与完整包交付。",
+  "version": "0.3.0",
+  "description": "Singularity 需求原型与完整包交付，集成 Plane 和 Plane Acceptance MCP。",
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Singularity",
     "shortDescription": "需求分析、Storybook 原型与完整包交付",
-    "longDescription": "复用 Singularity 平台协议，完成需求澄清、中文 Markdown PRD/BDD、Storybook 交互原型及固定候选的同包交付。平台连接使用宿主已有工具，不包含尚未实现的 Gateway。",
+    "longDescription": "复用 Singularity 平台协议，完成需求澄清、中文 Markdown PRD/BDD、Storybook 交互原型及固定候选的同包交付。内置 Plane 与 Plane Acceptance MCP 入口，复用本机连接与鉴权配置。",
     "category": "Developer Tools",
     "defaultPrompt": [
       "使用 Singularity 澄清需求并制作 Storybook 交互原型",

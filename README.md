@@ -7,11 +7,11 @@ Singularity AI 原生开发平台的 Agent 插件仓库。当前已迁入需求�
 | [prd](skills/prd/SKILL.md) | 澄清需求、业务模型、PRD/BDD、Storybook 原型与需求包 |
 | [prototype-publish](skills/prototype-publish/SKILL.md) | 经既有平台核验预览或固定候选的完整包交付 |
 
-Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料、源码与技术证据；独立原型服务负责构建、预览、归档、发布和恢复。当前仓库提供 Codex 插件包装，尚未实现 Singularity MCP Gateway 或其他宿主适配；平台连接使用宿主已有工具。
+Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料、源码与技术证据；独立原型服务负责构建、预览、归档、发布和恢复。插件内置 `plane`、`plane_acceptance` 两组 MCP 入口，复用现有服务和本机鉴权；未新增 Gateway 服务或其他宿主适配。
 
 ## Codex 插件安装（推荐）
 
-本机需有支持 `codex plugin` 的 Codex CLI。在仓库运行：
+本机需有支持 `codex plugin` 的 Codex CLI、`uv`，以及已配置的两组 Plane 连接。在仓库运行：
 
 ```powershell
 ./scripts/install-plugin.ps1
@@ -19,9 +19,29 @@ Plane 负责需求、任务和人工业务决定；GitLab 保存版本化资料�
 
 安装器通过 Codex 原生命令注册本地 marketplace 并安装、查询 `singularity@singularity-local`，不是复制技能到用户 skills 目录。插件清单位于 `.codex-plugin/plugin.json`，marketplace 索引位于 `.agents/plugins/marketplace.json`；插件包含 `prd` 与 `prototype-publish` 两个技能入口及其参考资料和脚本。
 
-安装成功后通过 `codex plugin list --marketplace singularity-local --json` 核对 `installed` 和 `enabled`。新对话使用插件入口；当前对话已有的技能上下文可能仍保留。插件安装不会配置 MCP、凭据或部署平台。若此前单独安装了同名技能，可将其移出用户 skills 目录，避免重复入口；安装器不会自行删除这些目录。
+安装成功后通过 `codex plugin list --marketplace singularity-local --json` 核对 `installed` 和 `enabled`。新对话使用插件入口；当前对话已有的技能和工具上下文可能仍保留。插件安装会注册包内 MCP 入口，不写入凭据或部署平台。若此前单独安装了同名技能，可将其移出用户 skills 目录，避免重复入口；安装器不会自行删除这些目录。
 
 本地 marketplace 指向此仓库，请保留仓库路径。Codex 将本地插件目录复制到缓存，安装前不要在仓库内放置凭据或其他不应随包复制的文件。修改后需重新安装以更新缓存；对外分发新版本时同步更新插件版本号。
+
+## Plane MCP 能力
+
+`.mcp.json` 将两组能力随插件安装，启动脚本从 `CODEX_HOME/config.toml`（默认 `~/.codex/config.toml`）读取 `mcp_servers.plane` 和 `mcp_servers.plane_acceptance`。也可用 `SINGULARITY_MCP_CONFIG` 指定仓库外的同结构 TOML 文件；不要把连接文件放进插件目录。
+
+- `plane`：复用原有 stdio `command`、`args`、`env`、`cwd`，提供项目、工作项、周期、模块、成员等现有通用工具。
+- `plane_acceptance`：复用原有 HTTP `url`、`http_headers_helper`、`http_headers`、`env_http_headers` 和 `bearer_token_env_var`，提供项目查找、仓库关联、讨论结果、WBS 生成/查询/评审等服务端能力。通过固定版本 `mcp-proxy` 转接为插件 stdio，工具清单和参数由服务端提供。
+
+原配置的 `enabled=false` 只表示旧宿主入口禁用，不阻止插件入口启动；插件安装不修改旧入口的状态。避免同时启用两套重复入口。插件复用本机可信鉴权脚本，鉴权结果仅在进程内传递；TLS 使用系统信任库并保持证书校验。首次启动由 `uv` 从 PyPI 安装依赖，需要网络；之后可使用缓存。鉴权脚本在 MCP 启动时执行，凭据更新后重启对应连接。
+
+业务调用继续遵循原服务权限与人工批准规则，不能用通用 CRUD 绕过 WBS 批准或验收。插件未增加自动批准、自动创建任务等行为。不同宿主可能给工具添加插件命名空间，调用前按实际工具定义发现，不硬编码完整前缀。
+
+只读连接验证（不创建或修改业务数据）：
+
+```powershell
+uv run --index-url https://pypi.org/simple --script scripts/check-plane-mcp.py
+python -X utf8 -m unittest discover -s scripts/tests -p test_plane_mcp.py -v
+```
+
+验证边界见 [MCP 集成记录](docs/plane-mcp-integration.md)。
 
 ## 首次使用：绑定业务项目
 

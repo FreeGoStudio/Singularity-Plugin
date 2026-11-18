@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "baseline_date": "2026-11-18",
-  "plane_source_commit": "bc2c1ea5130bf74ccde427321a8d3ad9e7567f7b",
+  "plane_source_commit": "f5a0db9cba",
   "source_contract_hashes": {
     "singularity_plane": "32ff223d81a9d6a539460c09e3730445ce915a3403e84d62ae5b617e1de4c7c3",
-    "singularity_plane_acceptance": "3e42d625062f661c0317bd1f0101563a782e676f34bd29b2c229e38b1960949f"
+    "singularity_plane_acceptance": "0639f24c07c025b578b33cd227ed648008a7bee0e59048ee759bcdadf997481c"
   },
   "legacy_operations": [
     {
@@ -624,9 +624,11 @@
     {
       "tool": "module",
       "action": "list",
-      "gateway_candidates": [],
-      "status": "retain_legacy",
-      "source_evidence": "native_api_family_present_action_unverified",
+      "gateway_candidates": [
+        "list_project_modules"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "module-assignment.md; native routes and live single-item assignment verified; full legacy parity pending",
       "parity_verified": false
     },
     {
@@ -664,17 +666,22 @@
     {
       "tool": "module",
       "action": "list_workitems",
-      "gateway_candidates": [],
-      "status": "retain_legacy",
-      "source_evidence": "native_api_family_present_action_unverified",
+      "gateway_candidates": [
+        "list_module_work_items"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "module-assignment.md; native routes and live single-item assignment verified; full legacy parity pending",
       "parity_verified": false
     },
     {
       "tool": "module",
       "action": "manage_workitems",
-      "gateway_candidates": [],
-      "status": "retain_legacy",
-      "source_evidence": "native_api_family_present_action_unverified",
+      "gateway_candidates": [
+        "assign_module_work_items",
+        "remove_module_work_item"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "module-assignment.md; native routes and live single-item assignment verified; full legacy parity pending",
       "parity_verified": false
     },
     {
@@ -1692,6 +1699,7 @@
     }
   ],
   "gateway_tools_to_preserve": [
+    "assign_module_work_items",
     "create_work_item",
     "delete_work_item",
     "find_work_items",
@@ -1703,10 +1711,13 @@
     "get_work_item",
     "get_work_item_by_identifier",
     "list_accessible_projects",
+    "list_module_work_items",
+    "list_project_modules",
     "list_project_repositories",
     "list_work_items",
     "read_bound_project_repository",
     "read_project_repository",
+    "remove_module_work_item",
     "resolve_project_repository",
     "review_wbs",
     "save_discussion_result",

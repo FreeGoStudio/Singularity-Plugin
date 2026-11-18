@@ -41,7 +41,7 @@ async def check(workspace, project_name):
             return parity.payload(await session.call_tool(name, args))
 
         tools = {tool.name for tool in (await gateway.list_tools()).tools}
-        assert {"list_project_modules", "list_module_work_items", "assign_module_work_items",
+        assert {"create_module", "list_project_modules", "list_module_work_items", "assign_module_work_items",
                 "remove_module_work_item"} <= tools
         report["checks"].append("tools_discovered")
         projects = parity.records(await call(gateway, "list_accessible_projects", {"workspace": workspace}))
@@ -51,8 +51,13 @@ async def check(workspace, project_name):
         marker = "MCP module acceptance " + str(uuid4())
         module_id = item_id = None
         try:
-            module = await call(legacy, "module", {"action": "create", "project_id": base["project_id"], "name": marker})
+            module = await call(gateway, "create_module", {**base, "fields": {
+                "name": marker, "description": "Disposable MCP creation acceptance module",
+                "status": "planned",
+            }})
             module_id = module["id"]
+            assert module["name"] == marker and module["status"] == "planned"
+            report["checks"].append("module_created_via_gateway")
             item = await call(gateway, "create_work_item", {**base, "fields": {"name": marker}, "idempotency_key": marker})
             item_id = item["id"]
             selected = {**base, "module_id": module_id}

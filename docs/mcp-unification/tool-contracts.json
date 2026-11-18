@@ -2913,8 +2913,8 @@
       ]
     },
     "singularity_plane_acceptance": {
-      "tool_count": 25,
-      "contract_sha256": "0639f24c07c025b578b33cd227ed648008a7bee0e59048ee759bcdadf997481c",
+      "tool_count": 26,
+      "contract_sha256": "4aeb9a5bf0ff6b87c035bb9a1a44ad87aa25e40eac9dbbb541dc42bf79923788",
       "tools": [
         {
           "name": "assign_module_work_items",
@@ -2951,6 +2951,45 @@
               "project_id",
               "module_id",
               "item_ids"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "create_module",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "fields"
             ],
             "additionalProperties": false
           },

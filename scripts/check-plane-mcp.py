@@ -19,7 +19,7 @@ async def check(root):
     for name, server in config["mcpServers"].items():
         params = StdioServerParameters(
             command=server["command"], args=server["args"],
-            cwd=str(root), env=os.environ.copy(),
+            cwd=str(root), env={**os.environ, **server.get("env", {})},
         )
         async with stdio_client(params) as streams:
             async with ClientSession(*streams) as session:
@@ -34,7 +34,7 @@ async def check(root):
                         break
                 assert names, f"{name}: no tools returned"
                 print(json.dumps({"server": name, "tool_count": len(names), "tools": names}))
-                if name == "plane_acceptance":
+                if server["args"][-1] == "plane_acceptance":
                     result = await session.call_tool("get_current_user", {})
                     probe = "get_current_user"
                 else:

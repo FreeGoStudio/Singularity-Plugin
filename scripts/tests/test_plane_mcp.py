@@ -54,11 +54,11 @@ class PlaneMcpTests(unittest.TestCase):
     def test_both_servers_are_packaged_without_machine_configuration(self):
         manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         config = json.loads((ROOT / manifest["mcpServers"]).read_text(encoding="utf-8"))
-        self.assertEqual(set(config["mcpServers"]), {"plane", "plane_acceptance"})
+        self.assertEqual(set(config["mcpServers"]), {"singularity_plane", "singularity_plane_acceptance"})
         for name, server in config["mcpServers"].items():
-            self.assertEqual(server["args"][-1], name)
+            self.assertEqual(server["args"][-1], name.removeprefix("singularity_"))
             self.assertTrue((ROOT / server["args"][-2]).is_file())
-            self.assertNotIn("env", server)
+            self.assertEqual(server["env"], {"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
             self.assertNotIn("url", server)
 
 

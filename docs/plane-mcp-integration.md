@@ -24,3 +24,15 @@
 ## 最终验收条件
 
 插件接入实现、安装和上述协议验证已完成。`plane` 的实际业务读取待原上游连接恢复后复验；桌面新对话中的工具加载和用户业务操作尚未最终验收。未执行写入、删除、WBS 生成或人工批准操作，未声明这些业务流程已验收；未改变平台部署、网络限制或旧宿主 MCP 配置。
+
+## 0.3.1：宿主加载修复（2026-11-18）
+
+需求依据：用户要求检查当前聊天未直接加载 Singularity 专用工具的原因并修复。
+
+0.3.0 的插件入口与用户配置中的旧 `plane`、`plane_acceptance` 同名。旧入口为 `enabled=false`；宿主状态查询只返回 `pluginId=null` 的旧入口。0.3.1 将插件入口改为 `singularity_plane`、`singularity_plane_acceptance`，启动参数仍读取旧连接名作为连接与鉴权来源，不改动旧入口启用状态或凭据。重新安装后，宿主识别两个入口的 `pluginId=singularity@singularity-local`。
+
+另一个实际宿主启动问题是 Windows Python 输出编码：宿主报告 `stream did not contain valid UTF-8`，随后 `plane` 初始化连接关闭。插件启动环境明确设置 `PYTHONUTF8=1`、`PYTHONIOENCODING=utf-8` 后，同一宿主探测成功发现 30 个工具；Acceptance 成功发现 19 个工具。独立协议探测原先继承完整 shell 环境，无法覆盖这个差异，因此检查脚本也同步传入清单声明的环境。
+
+验证：17 项 Python 测试通过；通过 Codex app-server 的 `mcpServerStatus/list` 按入口查询，两组工具均返回正确插件归属、`toolsError=null`，共 49 个工具。Acceptance 当前用户读取成功，当前绑定的 jqb / Singularity 项目详情已实际读取成功。旧 Plane 上游 localhost:8089 仍拒绝连接，这是原有业务连接问题，不影响本次工具发现验收，未修改其部署或地址。
+
+桌面当前聊天的工具快照尚未刷新，不能将独立宿主探测替代当前聊天最终验收。尝试现有 app-server 控制通道返回 Windows socket error 10050，未强制退出正在执行工作的桌面进程。需要重新加载桌面连接（若仍无工具则重启 Codex）后，在聊天中复验专用工具。无会话状态查询的 runtimeStatus 为 null，仅代表该查询未绑定聊天；工具目录与插件归属均已实际返回。

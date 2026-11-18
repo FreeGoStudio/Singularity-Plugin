@@ -1,18 +1,50 @@
 {
   "mcpServers": {
-    "plane": {
+    "singularity_plane": {
       "command": "uv",
-      "args": ["run", "--index-url", "https://pypi.org/simple", "--script", "scripts/plane_mcp.py", "plane"],
+      "args": [
+        "run",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--script",
+        "scripts/plane_mcp.py",
+        "plane"
+      ],
       "cwd": ".",
-      "env_vars": ["CODEX_HOME", "SINGULARITY_MCP_CONFIG", "SSL_CERT_FILE", "SSL_CERT_DIR"],
-      "startup_timeout_sec": 120
+      "env_vars": [
+        "CODEX_HOME",
+        "SINGULARITY_MCP_CONFIG",
+        "SSL_CERT_FILE",
+        "SSL_CERT_DIR"
+      ],
+      "startup_timeout_sec": 120,
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
     },
-    "plane_acceptance": {
+    "singularity_plane_acceptance": {
       "command": "uv",
-      "args": ["run", "--index-url", "https://pypi.org/simple", "--script", "scripts/plane_mcp.py", "plane_acceptance"],
+      "args": [
+        "run",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--script",
+        "scripts/plane_mcp.py",
+        "plane_acceptance"
+      ],
       "cwd": ".",
-      "env_vars": ["CODEX_HOME", "SINGULARITY_MCP_CONFIG", "SSL_CERT_FILE", "SSL_CERT_DIR"],
-      "startup_timeout_sec": 120
+      "env_vars": [
+        "CODEX_HOME",
+        "SINGULARITY_MCP_CONFIG",
+        "SSL_CERT_FILE",
+        "SSL_CERT_DIR"
+      ],
+      "startup_timeout_sec": 120,
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      }
     }
   }
 }

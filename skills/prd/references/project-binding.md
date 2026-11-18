@@ -12,7 +12,7 @@
 - `unbound`：提示“当前目录尚未绑定 Singularity 项目，请输入项目名称搜索，或粘贴项目链接。”等待输入；已有明确的名称/链接直接进入查询，不重复索要。
 - `error`：配置损坏、无法读取或格式不支持，明确报错并保留文件，不能当作未绑定覆盖。
 
-连接身份包含 `mcp_server`（宿主连接名称）和 `instance_url`（该 MCP 连接已核实的无凭据 HTTP(S) endpoint）。从宿主连接配置获取时只提取这些字段，绝不输出完整配置、header、token。多连接时先选择目标实例；连接别名不等于实例身份。HTTP endpoint 变更须核实迁移，不能直接拿另一实例查询同一 UUID。stdio 连接须先从该连接已配置的上游实例地址获得无凭据的实例身份，不能编造 URL。
+连接身份包含 `mcp_server`（宿主连接名称）和 `instance_url`（该 MCP 连接已核实的无凭据 HTTP(S) endpoint）。从宿主连接配置获取时只提取这些字段，绝不输出完整配置、header、token。多连接时先选择目标实例；连接别名不等于实例身份。Singularity 0.3.1 插件入口 `singularity_plane`、`singularity_plane_acceptance` 分别复用宿主配置的 `plane`、`plane_acceptance`；旧绑定可在核实相同实例后使用对应插件入口，不因入口改名更换项目 UUID。HTTP endpoint 变更须核实迁移，不能直接拿另一实例查询同一 UUID。stdio 连接须先从该连接已配置的上游实例地址获得无凭据的实例身份，不能编造 URL。
 
 ## 搜索或解析链接
 

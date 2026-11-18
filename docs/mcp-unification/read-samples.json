@@ -1,0 +1,66 @@
+{
+  "scope": "single_user_read_samples_only",
+  "workspace": "jqb",
+  "business_writes": false,
+  "full_parity_verified": false,
+  "checks": [
+    {
+      "operation": "member.me",
+      "same_id": true,
+      "same_fields": true,
+      "different_shared_fields": [],
+      "legacy_only_fields": [],
+      "gateway_only_fields": []
+    },
+    {
+      "operation": "project.list",
+      "legacy_outcome": "parsed",
+      "gateway_outcome": "parsed",
+      "calls_succeeded": true,
+      "legacy_sample_count": 3,
+      "gateway_sample_count": 3,
+      "same_sample_ids": true,
+      "exact_sample_equal": false,
+      "pagination_equivalent": false
+    },
+    {
+      "operation": "project.retrieve",
+      "legacy_outcome": "parsed",
+      "gateway_outcome": "parsed",
+      "calls_succeeded": true,
+      "same_id": true,
+      "same_fields": false,
+      "different_shared_fields": [],
+      "legacy_only_fields": [
+        "sort_order"
+      ],
+      "gateway_only_fields": []
+    },
+    {
+      "operation": "state.list",
+      "legacy_outcome": "permission_denied",
+      "gateway_outcome": "permission_denied",
+      "calls_succeeded": false
+    },
+    {
+      "operation": "label.list",
+      "legacy_outcome": "permission_denied",
+      "gateway_outcome": "permission_denied",
+      "calls_succeeded": false
+    },
+    {
+      "operation": "member.list_project",
+      "legacy_outcome": "permission_denied",
+      "gateway_outcome": "permission_denied",
+      "calls_succeeded": false
+    },
+    {
+      "operation": "workitem.list",
+      "legacy_outcome": "permission_denied",
+      "gateway_outcome": "permission_denied",
+      "calls_succeeded": false
+    }
+  ],
+  "same_user": true,
+  "project_selection": "first_visible"
+}

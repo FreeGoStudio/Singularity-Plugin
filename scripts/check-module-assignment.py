@@ -28,6 +28,8 @@ async def check(workspace, project_name):
         log = stack.enter_context(open(os.devnull, "w"))
         sessions = {}
         for server in manifest["mcpServers"].values():
+            if server["args"][-1] != "plane_acceptance":
+                continue
             streams = await stack.enter_async_context(stdio_client(StdioServerParameters(
                 command=server["command"], args=server["args"], cwd=str(ROOT),
                 env={**os.environ, **server.get("env", {})},
@@ -35,13 +37,13 @@ async def check(workspace, project_name):
             session = await stack.enter_async_context(ClientSession(*streams))
             await session.initialize()
             sessions[server["args"][-1]] = session
-        legacy, gateway = sessions["plane"], sessions["plane_acceptance"]
+        gateway = sessions["plane_acceptance"]
 
         async def call(session, name, args):
             return parity.payload(await session.call_tool(name, args))
 
         tools = {tool.name for tool in (await gateway.list_tools()).tools}
-        assert {"create_module", "list_project_modules", "list_module_work_items", "assign_module_work_items",
+        assert {"create_module", "update_module", "delete_module", "list_project_modules", "list_module_work_items", "assign_module_work_items",
                 "remove_module_work_item"} <= tools
         report["checks"].append("tools_discovered")
         projects = parity.records(await call(gateway, "list_accessible_projects", {"workspace": workspace}))
@@ -58,12 +60,18 @@ async def check(workspace, project_name):
             module_id = module["id"]
             assert module["name"] == marker and module["status"] == "planned"
             report["checks"].append("module_created_via_gateway")
+            updated = await call(gateway, "update_module", {**base, "module_id": module_id,
+                "fields": {"name": marker + " updated", "description": "Edited by MCP", "target_date": None}})
+            assert updated["name"] == marker + " updated" and updated["description"] == "Edited by MCP"
+            assert updated["status"] == "planned" and updated["target_date"] is None
             item = await call(gateway, "create_work_item", {**base, "fields": {"name": marker}, "idempotency_key": marker})
             item_id = item["id"]
             selected = {**base, "module_id": module_id}
             # Query enough records for this newly created fixture; fail rather than guess if absent.
             modules = parity.records(await call(gateway, "list_project_modules", {**base, "query": {"per_page": 100}}))
             assert any(m["id"] == module_id for m in modules)
+            assert next(m for m in modules if m["id"] == module_id)["name"] == marker + " updated"
+            report["checks"].append("module_updated_and_read_back")
             await call(gateway, "assign_module_work_items", {**selected, "item_ids": [item_id]})
             members = parity.records(await call(gateway, "list_module_work_items", selected))
             assert any(i["id"] == item_id for i in members)
@@ -76,14 +84,24 @@ async def check(workspace, project_name):
             })
             assert preserved["id"] == item_id
             report["checks"].append("removed_and_work_item_preserved")
+            # Delete a module with an active association and verify the work item survives.
+            await call(gateway, "assign_module_work_items", {**selected, "item_ids": [item_id]})
+            await call(gateway, "delete_module", selected)
+            modules = parity.records(await call(gateway, "list_project_modules", {**base, "query": {"per_page": 100}}))
+            assert not any(m["id"] == module_id for m in modules)
+            module_id = None
+            preserved = await call(gateway, "get_work_item", {
+                "workspace": workspace, "project_ref": base["project_id"], "item_id": item_id,
+            })
+            assert preserved["id"] == item_id
+            report["checks"].append("module_deleted_and_work_item_preserved")
         finally:
             try:
                 if item_id:
                     await call(gateway, "delete_work_item", {**base, "item_id": item_id, "idempotency_key": marker + " cleanup"})
             finally:
                 if module_id:
-                    result = await legacy.call_tool("module", {"action": "delete", "project_id": base["project_id"], "module_id": module_id})
-                    assert not result.isError, "Fixture module cleanup failed"
+                    await call(gateway, "delete_module", {**base, "module_id": module_id})
             report["fixtures_cleaned"] = True
     return report
 

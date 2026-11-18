@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "baseline_date": "2026-11-18",
-  "plane_source_commit": "357366b011",
+  "plane_source_commit": "9c26157d3f",
   "source_contract_hashes": {
     "singularity_plane": "32ff223d81a9d6a539460c09e3730445ce915a3403e84d62ae5b617e1de4c7c3",
-    "singularity_plane_acceptance": "4aeb9a5bf0ff6b87c035bb9a1a44ad87aa25e40eac9dbbb541dc42bf79923788"
+    "singularity_plane_acceptance": "1465844cf7a7a2fdfde73a0f7c02c784cf68578a57beebb0661b47fba75423d5"
   },
   "legacy_operations": [
     {
@@ -652,17 +652,21 @@
     {
       "tool": "module",
       "action": "update",
-      "gateway_candidates": [],
-      "status": "retain_legacy",
-      "source_evidence": "native_api_family_present_action_unverified",
+      "gateway_candidates": [
+        "update_module"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "module-assignment.md; native module lifecycle live verified; full legacy parity pending",
       "parity_verified": false
     },
     {
       "tool": "module",
       "action": "delete",
-      "gateway_candidates": [],
-      "status": "retain_legacy",
-      "source_evidence": "native_api_family_present_action_unverified",
+      "gateway_candidates": [
+        "delete_module"
+      ],
+      "status": "candidate_requires_parity",
+      "source_evidence": "module-assignment.md; native module lifecycle live verified; full legacy parity pending",
       "parity_verified": false
     },
     {
@@ -1704,6 +1708,7 @@
     "assign_module_work_items",
     "create_module",
     "create_work_item",
+    "delete_module",
     "delete_work_item",
     "find_work_items",
     "get_current_user",
@@ -1726,6 +1731,7 @@
     "save_discussion_result",
     "search_work_items",
     "start_wbs",
+    "update_module",
     "update_work_item"
   ]
 }

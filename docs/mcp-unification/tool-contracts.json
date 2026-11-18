@@ -2913,8 +2913,8 @@
       ]
     },
     "singularity_plane_acceptance": {
-      "tool_count": 26,
-      "contract_sha256": "4aeb9a5bf0ff6b87c035bb9a1a44ad87aa25e40eac9dbbb541dc42bf79923788",
+      "tool_count": 28,
+      "contract_sha256": "1465844cf7a7a2fdfde73a0f7c02c784cf68578a57beebb0661b47fba75423d5",
       "tools": [
         {
           "name": "assign_module_work_items",
@@ -3028,6 +3028,37 @@
               "workspace",
               "project_id",
               "fields"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "delete_module",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "module_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "module_id"
             ],
             "additionalProperties": false
           },
@@ -3949,6 +3980,45 @@
               "expected_updated_at",
               "idempotency_key",
               "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": null,
+          "annotations": null
+        },
+        {
+          "name": "update_module",
+          "inputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "project_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "module_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "fields": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "workspace",
+              "project_id",
+              "module_id",
+              "fields"
             ],
             "additionalProperties": false
           },

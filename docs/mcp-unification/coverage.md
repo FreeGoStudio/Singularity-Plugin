@@ -15,7 +15,7 @@
 | `label` | 5 | list → get_project_metadata | retrieve, create, update, delete |
 | `member` | 5 | me → get_current_user<br>list_project → get_project_metadata | list_workspace, list_roles, retrieve_role |
 | `milestone` | 7 | 无 | list, retrieve, create, update, delete, list_workitems, manage_workitems |
-| `module` | 9 | create → create_module；list → list_project_modules；list_workitems → list_module_work_items；manage_workitems → assign_module_work_items / remove_module_work_item | retrieve, update, delete, archive, unarchive |
+| `module` | 9 | create → create_module；update → update_module；delete → delete_module；list → list_project_modules；list_workitems → list_module_work_items；manage_workitems → assign_module_work_items / remove_module_work_item | retrieve, archive, unarchive |
 | `page` | 10 | 无 | list, retrieve, create, update, archive, delete, set_collection, list_workitem_pages, attach_to_workitem, detach_from_workitem |
 | `project` | 10 | list → list_accessible_projects<br>retrieve → get_project | create, update, delete, archive, unarchive, worklog_summary, get_features, update_features |
 | `project_estimate` | 9 | 无 | retrieve, create, update, delete, link, list_points, create_points, update_point, delete_point |

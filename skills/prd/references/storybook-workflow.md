@@ -2,7 +2,7 @@
 
 ## 生成
 
-1. 核对平台服务目录、目标业务仓库/分支、project/workspace 身份及依赖锁。平台入口以当前 README、IMPORT 和 `docs/design-system-integration.md` 为准；本机源码定位见本插件根目录 AGENTS.md。路径只用于资料定位，不写死进产物。
+1. 核对需求文档与原型仓库/分支、project/workspace 身份及原型依赖锁，不要求业务系统代码仓库。平台入口和协议从已提供的文档、分发资源或业务接口核实；用户提供平台服务目录时才按需参考其 README、IMPORT 和 `docs/design-system-integration.md`。路径只用于资料定位，不写死进产物。
 2. 新项目使用平台 `platform/scripts/init-structured-project.mjs` 或现有初始化业务接口，读取参数定义后在已授权空目录生成。其 `project.config.json` 使用协议 2.0；Token、组件契约、页面、状态/动作、Target 与 Storybook 从项目内 Schema 和生成的 AI 读取说明获取。平台 `platform/templates/prototype` 同时含兼容资源，不能仅复制旧 prototype.yaml 就声称创建了当前协议工程。已有工程只补缺口，不覆盖用户源码、不自动迁移。
 3. 对结构化项目，复用 Token、组件契约和场景，按 Target 配置构建业务入口与 Storybook 组件入口；不要将业务入口强制改成单个 Story。对旧 `prototype.yaml` 项目，保留应用壳 Story 的连续流程与稳定 CSF id/导出名，不为每个输入或弹窗拆 Story。页面映射和 story_id 以实际配置 Schema 为准。
 4. 需求 YAML 使用平台支持的 Target/App + route + element_id/功能视图引用，所有标注与 walkthrough 指向现存页面、场景和语义目标。业务规则保存在固定版本 PRD，标注不能成为唯一规则来源。
@@ -12,7 +12,7 @@
 
 ## 验证
 
-读取平台 `platform/server/config.mjs`、`platform/server/artifacts.mjs` 和项目版本化协议工具的校验约定。运行需求包与页面引用检查；全部 Target/App 真实构建后，检查配置的业务入口及 Storybook index.json 中对应 Story 是否存在。用平台现有 Artifacts 收集与校验能力处理完整输出，不自行从单 HTML 扫描依赖。
+读取项目版本化协议工具、分发文档或平台校验接口提供的校验约定；已提供平台源码时可参考 `platform/server/config.mjs`、`platform/server/artifacts.mjs`，不要求产品经理获取该仓库权限。运行需求包与页面引用检查；全部 Target/App 真实构建后，检查配置的业务入口及 Storybook index.json 中对应 Story 是否存在。用平台现有 Artifacts 收集与校验能力处理完整输出，不自行从单 HTML 扫描依赖。
 
 结构化项目按当前协议工具执行 `node packages/protocol/cli.mjs validate .`，以真实完整提交生成 manifests；默认先读固定版本 `.manifests/` 和相关源码，再用浏览器验证交互与视觉。源码有未提交改动时不能将索引冒充某个已提交版本。旧协议项目不强行运行不存在的协议命令。
 

@@ -1,6 +1,6 @@
 ---
 name: prd
-description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD，并创建或迭代 Storybook 交互原型及需求包。适用于需求原型设计与评审准备；不负责 WBS 任务管理或平台部署。"
+description: "为 Singularity 项目登记和澄清需求、完成模块归属，编写中文 Markdown PRD/BDD，并创建或迭代 Storybook 交互原型及需求包。适用于需求登记、原型设计与评审准备；不负责 WBS 任务管理或平台部署。"
 ---
 
 # 产品需求与 Storybook 原型
@@ -11,6 +11,8 @@ description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD
 
 ## 工作目录与恢复
 
+仅在 Plane 登记需求或补齐模块时，先核实用户指定的项目与工作项，按 [需求登记与模块归属](references/requirement-registration.md) 执行；不要求准备业务仓库或创建需求分支。涉及本地 PRD／原型文件时再执行以下目录绑定与仓库流程。
+
 第一步必须完成当前业务目录的单一项目绑定与远端核实；未完成前不读取项目仓库、不检出、不生成项目文件，也不开展项目级验收。首次在当前目录运行、恢复会话或切换目录时，先按 [项目绑定](references/project-binding.md) 读取 `.singularity/project.json` 并核实项目。未绑定时引导按项目名称搜索或粘贴链接，用户选择后自动保存 UUID；不能按目录名猜测项目。绑定异常与平台不可达不能当作未配置。
 
 绑定核实后，在同一轮按 [自动准备双仓库](references/project-binding.md#绑定后自动准备双仓库) 解析并准备需求文档与原型仓库：缺失时检出，已有时核实并复用，不等待用户再说“检出仓库”，也不以尚未指定具体需求为由提前结束。用户明确只绑定或暂不检出时遵从。准备完成后再澄清具体需求。
@@ -20,6 +22,8 @@ description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD
 读取 [输出与项目契约](references/output-artifacts.md) 和 [生成、校验与交付](references/storybook-workflow.md)。业务项目复用其需求分支与独立工作目录，说明精确路径。技能目录不作为业务源码仓库；技术验收示例可按用户授权保存在技能仓库 examples 中，明确是隔离演示而非已交付业务项目。
 
 ## 需求与确认
+
+创建 Plane 需求时，必须完成 [需求登记与模块归属](references/requirement-registration.md)：复用合适模块，无合适模块时自动创建，关联后读回核验；仅获得工作项编号不算登记完成。
 
 沿原始需求完成问题澄清、业务对象、状态和验收条件。未知规则标为待确认，已有确认不重开。需求不明确时读取 [需求探索](references/requirement-discovery.md)；编写文档时按需读取 [PRD 模板](references/prd-template.md) 与 [BDD 模板](references/bdd-template.md)。保存有实际内容的原始需求、业务模型、PRD、BDD 和流程图；不预建空文件。PRD 和 BDD 通过后制作正式原型；已有授权与确认继续有效，不因调用技能重复审批。用户明确要求探索草案或技术验收样例时可按授权制作，记录假设和未确认项，不能冒充正式业务验收。
 

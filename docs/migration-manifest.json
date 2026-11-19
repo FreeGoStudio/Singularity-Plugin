@@ -11,11 +11,11 @@
       "source": ".gitignore",
       "source_sha256_lf": "c8e223afc84f13f731e3503f8d5514c14b8439e9fd7ac38a8dbff2d0771a7903",
       "status": "adapted",
-      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。 2026-11-19 双插件包装与共享运行时接入。",
       "targets": [
         {
           "path": ".gitignore",
-          "sha256_lf": "90fa35f5306ee179e179aeebdc85773dcae85d6cd0f153de502b9808cc9f6217"
+          "sha256_lf": "fe98e8623f5c58e9b87b2abf748b2be44244ef20d76363fbfc2dd951fd862620"
         }
       ]
     },
@@ -30,11 +30,11 @@
       "source": "README.md",
       "source_sha256_lf": "06e84d6680f6725361ad82cb7b5bc0897210b81eb0490927ce3eb9accaf71ba7",
       "status": "adapted",
-      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。 2026-11-19 双插件包装与共享运行时接入。",
       "targets": [
         {
           "path": "README.md",
-          "sha256_lf": "cb115588ce37e4628211937c66e6b8c03d3d25c2b080be6421fdca6311ce7b24"
+          "sha256_lf": "0d94bb4de88d3ebc3fe6c69003aad758e3b1fcbcb7058a57459df97ec8b9e306"
         }
       ]
     },
@@ -339,11 +339,11 @@
       "source": "scripts/install-from-git.ps1",
       "source_sha256_lf": "9641d95014ea0ebee3d4dce8c3eec98f965ea7992f51552a71d8c63a77805342",
       "status": "adapted",
-      "reason": "适配两个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。",
+      "reason": "适配两个技能工具组、明确来源/分支、保留旧版本与失败退出；不重置既有仓库。 2026-11-19 双插件包装与共享运行时接入。",
       "targets": [
         {
           "path": "scripts/install-from-git.ps1",
-          "sha256_lf": "7c6b1dd8edef46e791ddf73288d003cca626832a5ec5f6420ffe984237d49ec5"
+          "sha256_lf": "1c8438cbe278a85c570a36c8fc93cb2422afca604a5366226bccea4cab53a263"
         }
       ]
     },
@@ -391,11 +391,11 @@
       "source": "skills/prd/SKILL.md",
       "source_sha256_lf": "599b7d4f226bbbf2a32277a8da8e095a6331908794c0d050c4f1c88685680014",
       "status": "adapted",
-      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。 2026-11-19 双插件包装与共享运行时接入。",
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "a091ab9fd2e9377f14b052918e16b51e5504f9dcb754a822a954faad84a555e9"
+          "sha256_lf": "019740bbc4e2542c45fc9b0fcf9ec3042a8b7d8cd1448520b8ba8997c8bfd2ea"
         }
       ]
     },

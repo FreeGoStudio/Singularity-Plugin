@@ -52,8 +52,7 @@ class PlaneMcpTests(unittest.TestCase):
                 self.assertNotIn("secret", str(error.exception))
 
     def test_both_servers_are_packaged_without_machine_configuration(self):
-        manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
-        config = json.loads((ROOT / manifest["mcpServers"]).read_text(encoding="utf-8"))
+        config = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
         self.assertTrue({"singularity_plane", "singularity_plane_acceptance"}.issubset(config["mcpServers"]))
         for name in ("singularity_plane", "singularity_plane_acceptance"):
             server = config["mcpServers"][name]

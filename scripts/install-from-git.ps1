@@ -3,7 +3,7 @@ param(
   [Parameter(Mandatory = $true)][string]$Branch,
   [string]$CodexHome = $env:CODEX_HOME,
   [string]$InstallRoot = (Join-Path $env:TEMP 'Singularity-Plugin-install'),
-  [ValidateSet('prd', 'prototype-publish')][string[]]$SkillName = @('prd', 'prototype-publish')
+  [ValidateSet('requirements', 'development')][string[]]$Plugin = @('requirements', 'development')
 )
 $ErrorActionPreference = 'Stop'
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is required.' }
@@ -12,7 +12,8 @@ $repoDir = Join-Path ([IO.Path]::GetFullPath($InstallRoot)) ('repo-' + [Guid]::N
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $repoDir) | Out-Null
 & git clone --depth 1 --branch $Branch -- $RepoUrl $repoDir
 if ($LASTEXITCODE -ne 0) { throw "Git clone failed (exit $LASTEXITCODE)." }
-$installer = Join-Path $repoDir 'scripts/install-skill.ps1'
+$installer = Join-Path $repoDir 'scripts/install-plugin.ps1'
 if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'Selected revision has no skill installer.' }
-& $installer -SkillName $SkillName -CodexHome $CodexHome
+if ($CodexHome) { $env:CODEX_HOME = $CodexHome }
+& $installer -Plugin $Plugin
 Write-Host "Source checkout retained at: $repoDir"

@@ -1,6 +1,6 @@
 # 原型 MCP 接入与读取
 
-插件内置 `singularity_prototype`，使用本机注册的项目连接访问官方 Storybook MCP 和独立预览检查 MCP。它不替代 Plane，不托管业务服务，不自动启动项目，也不把本机实时快照作为固定候选证据。
+两个插件的安装器共用宿主级 `singularity_prototype` 注册，使用本机注册的项目连接访问官方 Storybook MCP 和独立预览检查 MCP。它不替代 Plane，不托管业务服务，不自动启动项目，也不把本机实时快照作为固定候选证据。
 
 ## 接入项目
 

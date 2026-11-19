@@ -1,0 +1,16 @@
+{
+  "name": "singularity-requirements",
+  "version": "0.4.0",
+  "description": "需求澄清、PRD/BDD、Storybook 原型、评审与固定包交付",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Singularity需求",
+    "shortDescription": "需求澄清、PRD/BDD、Storybook 原型、评审与固定包交付",
+    "longDescription": "需求澄清、PRD/BDD、Storybook 原型、评审与固定包交付。使用安装器配置的共享 Singularity MCP，两个插件不重复注册服务。",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "使用 Singularity需求 澄清需求并制作交互原型",
+      "交付已确认的原型需求包"
+    ]
+  }
+}

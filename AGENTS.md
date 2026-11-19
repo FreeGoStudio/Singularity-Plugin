@@ -2,6 +2,16 @@
 
 本文用于后续会话恢复项目背景与定位相关资料。初次整理日期：2026-11-17（Asia/Shanghai）。记录的状态是当时的仓库与文档事实，不代表实时部署状态。
 
+## 当前生效：双插件与共享运行时（0.4.0）
+
+2026-11-19 用户明确确认拆成 **Singularity需求** 与 **Singularity开发**，同仓维护、共用底层代码、同时安装不重复注册 MCP，并完成安装验证。
+
+- 两个 manifest 位于 `plugins/requirements/.codex-plugin/plugin.json` 与 `plugins/development/.codex-plugin/plugin.json`，不再使用根单插件 manifest。修改批次同时递增两者及共享运行时版本；marketplace 生成目录同步版本。
+- 安装器 `scripts/install-plugin.ps1` 构建白名单包并原生安装两个插件，在用户目录配置一份共享 MCP；插件包不各自注册服务。生成目录 `.dist` 不作为源码维护或提交。
+- 当前原型/需求技能保留；开发侧增加已使用 WBS、清单开发技能与开发入口。读原型是两阶段共用能力，制作/发布归需求阶段。项目/连接代码保持单一源码，不能因拆分复制两套手工维护实现。
+- 旧单插件禁用且缓存保留；宿主原始连接保留鉴权配置但停用重复注册。不得删除用户凭据。无关插件/MCP 不改变。
+- 后文单插件安装路径和版本为历史状态。本段覆盖旧包装约定，业务范围、人工确认和平台交付约束继续有效。验证命令与说明见 README 和 `docs/plugin-split.md`。
+
 ## 项目定位与需求依据
 
 - 用户明确说明：本仓库是 ChatGPT 的 Singularity 插件仓库，Singularity 是 AI 原生开发平台；相关平台信息可从 `D:/workspace/ai-native-platform` 获取。

@@ -1,0 +1,6 @@
+interface:
+  display_name: "任务清单驱动开发"
+  short_description: "追溯完整任务与架构约束，按依赖推荐和推进开发、验证提交，并从原文恢复进度"
+  default_prompt: "使用 $task-list-development 追溯完整任务资料、核对相关架构，按依赖推荐并在已授权范围内推进开发、验证提交和进度恢复。"
+policy:
+  allow_implicit_invocation: true

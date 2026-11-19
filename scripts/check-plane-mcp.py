@@ -17,6 +17,8 @@ async def check(root):
     config = json.loads((root / ".mcp.json").read_text(encoding="utf-8"))
     failures = []
     for name, server in config["mcpServers"].items():
+        if name not in {"singularity_plane", "singularity_plane_acceptance"}:
+            continue
         params = StdioServerParameters(
             command=server["command"], args=server["args"],
             cwd=str(root), env={**os.environ, **server.get("env", {})},

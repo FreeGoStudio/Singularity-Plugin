@@ -1,0 +1,16 @@
+{
+  "name": "singularity-development",
+  "version": "0.4.0",
+  "description": "核对需求与代码差距、WBS、实施、调试、审查与验收证据",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Singularity开发",
+    "shortDescription": "核对需求与代码差距、WBS、实施、调试、审查与验收证据",
+    "longDescription": "核对需求与代码差距、WBS、实施、调试、审查与验收证据。使用安装器配置的共享 Singularity MCP，两个插件不重复注册服务。",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "使用 Singularity开发 核对代码差距并拆分任务",
+      "按已确认任务实施并验证代码"
+    ]
+  }
+}

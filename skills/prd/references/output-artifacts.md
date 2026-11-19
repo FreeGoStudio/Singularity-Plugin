@@ -1,5 +1,7 @@
 # Storybook 输出与项目契约
 
+本地检出目录统一按 [项目绑定中的目录约定](project-binding.md#双仓库本地目录约定) 使用 `requirements/` 与 `prototype/`；下文文件路径均相对于各自仓库根目录。
+
 平台项目采用双仓库：资料仓库 `requirements/<requirement_id>/prd.md` 保存业务正文及验收记录；原型仓库保存项目配置、锁文件、设计资源、业务页面、Storybook、协议/运行支持和需求包。复用已关联仓库；不要仅因调用技能就创建远程仓库。
 
 - 当前新项目使用 `project.config.json`（协议 2.0），Target、Token、组件契约、页面状态/动作及 Storybook 配置以初始化器和项目内 Schema 为准。动态 Target 不硬编码为 web/kiosk。

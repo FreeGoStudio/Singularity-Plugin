@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {"requirements": ["prd", "prototype-publish"], "development": ["development", "wbs", "task-list-development"]}
+SKILLS = {"requirements": ["prd", "prototype-publish"], "development": ["development", "task-list-development"]}
 RUNTIME_FILES = [".mcp.json", "scripts/plane_mcp.py", "scripts/prototype_mcp.py", "scripts/check-plane-mcp.py", "scripts/check-prototype-mcp.py"]
 
 

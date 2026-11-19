@@ -20,7 +20,7 @@ class PluginSplitTests(unittest.TestCase):
     def test_independent_bundles_without_duplicate_mcp(self):
         builder = module('build-plugins')
         output = builder.build()
-        expected = {'requirements': {'prd', 'prototype-publish'}, 'development': {'development', 'wbs', 'task-list-development'}}
+        expected = {'requirements': {'prd', 'prototype-publish'}, 'development': {'development', 'task-list-development'}}
         for key, skills in expected.items():
             package = output / key
             manifest = json.loads((package / '.codex-plugin/plugin.json').read_text(encoding='utf-8'))

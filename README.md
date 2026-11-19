@@ -5,9 +5,9 @@
 | 插件 | 安装 ID | 职责 |
 |---|---|---|
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
-| Singularity开发 | `singularity-development@singularity-local` | 代码差距核验、WBS、任务实施、调试、审查、测试与验收证据 |
+| Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.0**。
+当前两个插件及共享运行时版本为 **0.4.1**。
 
 ## 安装
 
@@ -37,16 +37,16 @@
 
 - `plugins/requirements`、`plugins/development`：两个独立 manifest。
 - `skills/prd`、`skills/prototype-publish`：需求侧技能。
-- `skills/development`、`skills/wbs`、`skills/task-list-development`：开发侧技能。
+- `skills/development`、`skills/task-list-development`：开发侧技能。
 - `scripts/plane_mcp.py`、`scripts/prototype_mcp.py`、根 `.mcp.json`：唯一维护的共享实现与注册模板。
 - `scripts/build-plugins.py`：按职责生成独立包；生成副本不手工维护。
 - `.agents/plugins/marketplace.json`：仅两个新插件入口，指向生成包。
 
-WBS 与清单开发技能来自本机已使用的同名技能快照，已纳入本仓库独立版本管理，运行不依赖用户原技能目录。接入说明见 [拆分与验收](docs/plugin-split.md)。
+清单开发技能来自本机已使用的同名技能快照，已纳入本仓库独立版本管理，运行不依赖用户原技能目录。0.4.1 已从开发插件移除 WBS 技能和全面代码差距核验职责；个人原有 WBS 技能与旧缓存不受影响。接入说明见 [拆分与验收](docs/plugin-split.md)。
 
 ## 使用与交接
 
-需求阶段按 [prd](skills/prd/SKILL.md) 工作，发布固定包按 [prototype-publish](skills/prototype-publish/SKILL.md)；开发阶段从 [development](skills/development/SKILL.md) 进入。交接包括项目/需求标识、PRD/BDD 固定提交、原型固定版本、验收点及待确认项。普通代码差距进入实现；影响业务规则或范围的冲突返回需求确认。
+需求阶段按 [prd](skills/prd/SKILL.md) 工作，发布固定包按 [prototype-publish](skills/prototype-publish/SKILL.md)；开发阶段从 [development](skills/development/SKILL.md) 进入。交接包括项目/需求标识、PRD/BDD 固定提交、原型固定版本、验收点及待确认项。平台 AI 负责全面代码差距核验与 WBS；开发插件仅检查当前任务相关实现，普通差距在授权范围内实现，范围或规则冲突反馈平台重新核验。平台现有 WBS 源码尚未接入仓库读取，不能将文本任务生成当作已完成源码核验，详见 [能力核对](docs/platform-code-gap-audit.md)。
 
 原型接入、AI 查询顺序、当前会话与初始状态区别见 [原型 MCP](skills/prd/references/prototype-mcp.md)。当前 KIOSK-1 连接保留在本机注册表，项目地址不写死进插件。新项目须按协议接入，不能把任意静态网页当作实时状态服务。
 

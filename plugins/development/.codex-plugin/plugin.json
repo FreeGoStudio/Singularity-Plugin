@@ -1,16 +1,16 @@
 {
   "name": "singularity-development",
-  "version": "0.4.0",
-  "description": "核对需求与代码差距、WBS、实施、调试、审查与验收证据",
+  "version": "0.4.1",
+  "description": "执行平台确认任务、局部代码检查、实施、调试、审查与验收证据",
   "skills": "./skills/",
   "interface": {
     "displayName": "Singularity开发",
-    "shortDescription": "核对需求与代码差距、WBS、实施、调试、审查与验收证据",
-    "longDescription": "核对需求与代码差距、WBS、实施、调试、审查与验收证据。使用安装器配置的共享 Singularity MCP，两个插件不重复注册服务。",
+    "shortDescription": "执行平台确认任务、局部代码检查、实施、调试、审查与验收证据",
+    "longDescription": "执行平台确认任务、局部代码检查、实施、调试、审查与验收证据。WBS 与全面代码差距核验由平台 AI 负责；共用已安装的 Singularity MCP。",
     "category": "Developer Tools",
     "defaultPrompt": [
-      "使用 Singularity开发 核对代码差距并拆分任务",
-      "按已确认任务实施并验证代码"
+      "使用 Singularity开发 执行平台已确认任务",
+      "核实当前任务的局部实现并完成开发与验证"
     ]
   }
 }

@@ -30,11 +30,11 @@
       "source": "README.md",
       "source_sha256_lf": "06e84d6680f6725361ad82cb7b5bc0897210b81eb0490927ce3eb9accaf71ba7",
       "status": "adapted",
-      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。",
       "targets": [
         {
           "path": "README.md",
-          "sha256_lf": "56d45a01b1678189d53432e038f59e7b6728062cb257d8504a3eba0ccd3733b8"
+          "sha256_lf": "008c8df5c0c1f36d3ceadedae2342c8d3b1dcd6e870bb567305fc064efe4ca00"
         }
       ]
     },
@@ -391,11 +391,11 @@
       "source": "skills/prd/SKILL.md",
       "source_sha256_lf": "599b7d4f226bbbf2a32277a8da8e095a6331908794c0d050c4f1c88685680014",
       "status": "adapted",
-      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。",
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "c51d1d3134ba28ee03b0dae4eadfadb014855516cd0f85227deab72af9ba269e"
+          "sha256_lf": "1dbff26a5ae520ef67ae040a7fc78c203f9956730a4f2461991ab2b2339d704e"
         }
       ]
     },
@@ -426,8 +426,8 @@
     {
       "source": "skills/prd/references/design-governance.md",
       "source_sha256_lf": "d9f7d2257bff5d32c44dd259794c9a90b88a13243a0b743a0d19a42626afe1a3",
-      "status": "superseded",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "status": "adapted",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
@@ -435,15 +435,15 @@
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
+          "sha256_lf": "b62862ab9ee0d3f6eadb85f53789a10450d4f54cb0ba16d67b87e72012cd4fb1"
         }
       ]
     },
     {
       "source": "skills/prd/references/html-output.md",
       "source_sha256_lf": "536cf9b33db0b1ae3296d9b80badff3640766f05f2b6eb864c6d719a3e30a657",
-      "status": "superseded",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "status": "adapted",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
@@ -451,7 +451,7 @@
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
+          "sha256_lf": "b62862ab9ee0d3f6eadb85f53789a10450d4f54cb0ba16d67b87e72012cd4fb1"
         }
       ]
     },
@@ -466,11 +466,11 @@
       "source": "skills/prd/references/output-artifacts.md",
       "source_sha256_lf": "59c906f4a6383dcd559b262f64caaaca597fa5c721d8978f5c99c78616d30973",
       "status": "adapted",
-      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
       "targets": [
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
+          "sha256_lf": "b62862ab9ee0d3f6eadb85f53789a10450d4f54cb0ba16d67b87e72012cd4fb1"
         }
       ]
     },
@@ -489,8 +489,8 @@
     {
       "source": "skills/prd/references/prototype-spec.md",
       "source_sha256_lf": "ca80f058d2cbfaa786af79ed48502fa90d5ba108bd4c52a98f7bc721b48cb75c",
-      "status": "superseded",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "status": "adapted",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
@@ -498,15 +498,15 @@
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
+          "sha256_lf": "b62862ab9ee0d3f6eadb85f53789a10450d4f54cb0ba16d67b87e72012cd4fb1"
         }
       ]
     },
     {
       "source": "skills/prd/references/prototype-structure.md",
       "source_sha256_lf": "e67301d9bda3b84697f700b075caedef96725e5b94fa571f29f74105007937b1",
-      "status": "superseded",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。",
+      "status": "adapted",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
@@ -514,7 +514,7 @@
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
-          "sha256_lf": "728743b843ddb82a4f0ac56394a2355491424c187dad021248bfe731db36786a"
+          "sha256_lf": "b62862ab9ee0d3f6eadb85f53789a10450d4f54cb0ba16d67b87e72012cd4fb1"
         }
       ]
     },
@@ -631,11 +631,11 @@
       "source": "skills/prototype-publish/SKILL.md",
       "source_sha256_lf": "75f1514c2c7cf27284606214fba31c0a86c75c893f32b17fd97812abc3f879bd",
       "status": "adapted",
-      "reason": "保留独立发布入口，复用当前协议完整包规则及实际平台工具。",
+      "reason": "保留独立发布入口，复用当前协议完整包规则及实际平台工具。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。",
       "targets": [
         {
           "path": "skills/prototype-publish/SKILL.md",
-          "sha256_lf": "0c5f636d711d911fdec2458514f446e926b87ccf75b503c043eebbc610d2e75a"
+          "sha256_lf": "57e1b67e85f10d231244f054a3a57222269eeea411e86abe43a6166cc07579df"
         }
       ]
     }

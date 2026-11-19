@@ -15,7 +15,7 @@ description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD
 
 绑定核实后，在同一轮按 [自动准备双仓库](references/project-binding.md#绑定后自动准备双仓库) 解析并准备需求文档与原型仓库：缺失时检出，已有时核实并复用，不等待用户再说“检出仓库”，也不以尚未指定具体需求为由提前结束。用户明确只绑定或暂不检出时遵从。准备完成后再澄清具体需求。
 
-核对各实际仓库的 `git worktree list --porcelain`、当前分支、AGENTS.md 和状态。使用用户指定的实际工作目录，不假定分支必须叫 storybook。平台服务源码和技能源码分属不同项目；从平台 README/IMPORT 确认服务主维护目录，不在技能仓库复制平台实现。
+核对各实际仓库的 `git worktree list --porcelain`、当前分支、AGENTS.md 和状态。开始编写 PRD 或制作原型前，必须按 [需求分支与固定审查输入](references/requirement-branches.md) 自动准备对应仓库的独立工作目录。新分支均按 Plane 需求编号命名（如 SING-18）；历史分支须核对映射，不自动改名。平台服务源码和技能源码分属不同项目；从平台 README/IMPORT 确认服务主维护目录，不在技能仓库复制平台实现。
 
 读取 [输出与项目契约](references/output-artifacts.md) 和 [生成、校验与交付](references/storybook-workflow.md)。业务项目复用其需求分支与独立工作目录，说明精确路径。技能目录不作为业务源码仓库；技术验收示例可按用户授权保存在技能仓库 examples 中，明确是隔离演示而非已交付业务项目。
 
@@ -34,6 +34,8 @@ description: "为 Singularity 项目澄清需求、编写中文 Markdown PRD/BDD
 完整包交付先校验需求引用、入口映射、场景及标注，再构建所有注册 Target/App 和需要的播放器，最后按实际入口及验收场景做浏览器验证。局部修改的检查范围按 workflow 与项目要求确定。未通过的检查标明失败，不用组件可见或模拟测试代替业务流程验收。
 
 ## 发布与验收
+
+用户明确提交 PRD／原型审查时，先按 [需求分支与固定审查输入](references/requirement-branches.md) 提交该需求文件、推送需求分支并由平台读回固定 SHA；无需先合并 main。普通保存或本地提交不自动推送。输入就绪不代表 AI 审查已启动或通过。
 
 使用平台需求预览与候选流程，详见 workflow。开发预览不要求合并或最终批准；正式交付必须绑定固定候选、真实人工确认及明确交付授权，合并后发布同包。
 

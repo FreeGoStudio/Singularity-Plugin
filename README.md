@@ -74,6 +74,8 @@ python -X utf8 -m unittest discover -s scripts/tests -p test_project_binding.py 
 
 ## 独立技能安装（兼容入口）
 
+SING-18 的 [需求分支与固定审查输入](skills/prd/references/requirement-branches.md) 使用完整插件的 MCP 包装：登记需求不建分支，开始 PRD／原型时分别建立 Plane 需求编号同名分支及隔离 worktree；明确提交审查才推送，并由平台读回固定 SHA。该能力不启动 AI 分析（SING-12），也不合并 main。独立技能复制不包含这条 MCP 执行链路，请使用完整插件安装。
+
 在本仓库运行 PowerShell 安装器，可用 `-CodexHome` 指定目标目录：
 
 ```powershell

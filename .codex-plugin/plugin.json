@@ -1,6 +1,6 @@
 {
   "name": "singularity",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Singularity 需求原型与完整包交付，集成 Plane 和 Plane Acceptance MCP。",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

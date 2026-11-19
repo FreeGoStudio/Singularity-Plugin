@@ -10,6 +10,8 @@
 6. 使用播放器的流程通过现有 SDK 连接并声明有效入口；Manager/直接画布使用独立模拟状态，平台上下文握手失败不能降级放行。跨应用数据通过 SDK patch 与 appStates，由播放器持有；需跨重挂载保留的输入草稿也进入会话状态。结构化独立业务入口按其运行时协议初始化，不直接套用旧 SDK 调用。
 7. 播放器首次进入、场景选择、重置、外层刷新初始化；切页、换 Story、内层 iframe 刷新保持会话；新窗口独立。范围提示用于评审聚焦，不禁用未标注控件。独立业务入口另核对其 page/scenario/state/theme 等参数与实际状态行为。
 
+本地预览需要 AI 结构化读取时，按 [原型 MCP 接入与读取](prototype-mcp.md) 接入插件；保留已有框架与 Design System / Views，不因文档工具缺失改换框架。
+
 ## 验证
 
 读取项目版本化协议工具、分发文档或平台校验接口提供的校验约定；已提供平台源码时可参考 `platform/server/config.mjs`、`platform/server/artifacts.mjs`，不要求产品经理获取该仓库权限。运行需求包与页面引用检查；全部 Target/App 真实构建后，检查配置的业务入口及 Storybook index.json 中对应 Story 是否存在。用平台现有 Artifacts 收集与校验能力处理完整输出，不自行从单 HTML 扫描依赖。

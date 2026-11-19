@@ -39,6 +39,10 @@ PRD 和原型阶段不依赖业务系统代码仓库，不要求产品经理取�
 
 用户提供截图或项目采用截图知识库时，读取 [截图参考与设计复用](references/screenshot-knowledge-workflow.md)，实际查看参考并记录适用范围。构建、浏览器或平台连接缺项按下方 workflow 检查；已有固定包的独立交付请求使用同包 `prototype-publish`，不扩展业务范围。
 
+## AI 读取原型
+
+需要查询 Storybook 组件、页面、交互场景或当前浏览器状态时，读取 [原型 MCP 接入与读取](references/prototype-mcp.md)。优先使用插件内置 `singularity_prototype`，显式选择项目和浏览器会话；已有预览检查服务直接复用，未接入时按项目协议使用随插件分发的适配模板。工具可用、服务在线、浏览器快照和人工验收分别核实。
+
 ## 生成与验证
 
 先识别项目协议，再读取平台当前模板、Schema 与需求包契约，按 workflow 生成设计资源、业务页面和 Storybook。新项目按当前平台初始化器创建；已有 `prototype.yaml` 项目保留原协议，不自动迁移。沿用项目锁文件与框架，保持 Target/App、route、语义元素和 Story ID 的稳定映射；播放器模式下跨应用状态由播放器持有，Story 局部状态不承担跨应用数据真相。不要求重写为 React。

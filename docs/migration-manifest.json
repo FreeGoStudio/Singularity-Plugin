@@ -30,11 +30,11 @@
       "source": "README.md",
       "source_sha256_lf": "06e84d6680f6725361ad82cb7b5bc0897210b81eb0490927ce3eb9accaf71ba7",
       "status": "adapted",
-      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "README.md",
-          "sha256_lf": "008c8df5c0c1f36d3ceadedae2342c8d3b1dcd6e870bb567305fc064efe4ca00"
+          "sha256_lf": "cb115588ce37e4628211937c66e6b8c03d3d25c2b080be6421fdca6311ce7b24"
         }
       ]
     },
@@ -391,11 +391,11 @@
       "source": "skills/prd/SKILL.md",
       "source_sha256_lf": "599b7d4f226bbbf2a32277a8da8e095a6331908794c0d050c4f1c88685680014",
       "status": "adapted",
-      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "230a6fd768dd2b75d2678e4f8983ddf51c6d265ae7744035682575feca793998"
+          "sha256_lf": "a091ab9fd2e9377f14b052918e16b51e5504f9dcb754a822a954faad84a555e9"
         }
       ]
     },
@@ -427,11 +427,11 @@
       "source": "skills/prd/references/design-governance.md",
       "source_sha256_lf": "d9f7d2257bff5d32c44dd259794c9a90b88a13243a0b743a0d19a42626afe1a3",
       "status": "adapted",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
+          "sha256_lf": "18c89f7c8e8fd556df6f3f61b8e7f1dcaf5096a9bea968419d981db6cc66c00d"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
@@ -443,11 +443,11 @@
       "source": "skills/prd/references/html-output.md",
       "source_sha256_lf": "536cf9b33db0b1ae3296d9b80badff3640766f05f2b6eb864c6d719a3e30a657",
       "status": "adapted",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
+          "sha256_lf": "18c89f7c8e8fd556df6f3f61b8e7f1dcaf5096a9bea968419d981db6cc66c00d"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
@@ -490,11 +490,11 @@
       "source": "skills/prd/references/prototype-spec.md",
       "source_sha256_lf": "ca80f058d2cbfaa786af79ed48502fa90d5ba108bd4c52a98f7bc721b48cb75c",
       "status": "adapted",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
+          "sha256_lf": "18c89f7c8e8fd556df6f3f61b8e7f1dcaf5096a9bea968419d981db6cc66c00d"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
@@ -506,11 +506,11 @@
       "source": "skills/prd/references/prototype-structure.md",
       "source_sha256_lf": "e67301d9bda3b84697f700b075caedef96725e5b94fa571f29f74105007937b1",
       "status": "adapted",
-      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。",
+      "reason": "由当前平台 Schema/设计索引、稳定引用、完整包和实际浏览器检查承接；不迁入旧 HTML/低高模/结构快照产线。；本轮验证核对既有 output-artifacts.md 内容未改，修正此前滞后的目标摘要。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
+          "sha256_lf": "18c89f7c8e8fd556df6f3f61b8e7f1dcaf5096a9bea968419d981db6cc66c00d"
         },
         {
           "path": "skills/prd/references/output-artifacts.md",
@@ -546,11 +546,11 @@
       "source": "skills/prd/references/storybook-workflow.md",
       "source_sha256_lf": "98848fc809fa2b317151e4c90220a20a06c7c270ba636b41b5ed5fb19f6c2ac6",
       "status": "adapted",
-      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。",
       "targets": [
         {
           "path": "skills/prd/references/storybook-workflow.md",
-          "sha256_lf": "3a29c8002c437677784743ba3bb7e7ae6e4a976f34d766e5995d16334520dbfa"
+          "sha256_lf": "18c89f7c8e8fd556df6f3f61b8e7f1dcaf5096a9bea968419d981db6cc66c00d"
         }
       ]
     },

@@ -105,3 +105,8 @@
 3. 验证 `codex plugin list --marketplace singularity-local --json` 返回的版本与清单一致，且 `installed=true`、`enabled=true`；核对新版本缓存中的相关内容与源码一致，并运行适用的技能或脚本验证。报告版本、验证结果和本地提交哈希，当前会话仍可能保留旧上下文。
 4. Windows 缓存备份出现“拒绝访问”时，先核实目录权限与进程占用。运行中的 MCP 可能将缓存作为工作目录；保留旧会话缓存，改用未占用的新版本完整安装，不以扩大 ACL、强杀会话或手工覆盖缓存作为常规更新方式。安装失败明确记录，不将源码修改或部分文件同步宣称为安装成功。
 5. 完成验证后仅提交本次相关修改与版本号；不自动推送远程。已成功安装且内容未变化的重试只核验状态，不重复递增版本或重装。
+
+
+## 原型 MCP 集成
+
+2026-11-19 用户要求将 KIOSK-1 已验证的 Storybook 与独立预览结构/状态读取能力整合进插件。0.3.10 新增 `singularity_prototype`，由 `scripts/prototype_mcp.py` 按本机项目注册表路由；不写死项目路径/端口、不取代 Plane、不自动修改上游业务状态。技能参考与可复用项目侧适配模块位于 `skills/prd/references/prototype-mcp.md` 和 `skills/prd/assets/prototype-inspection`。保持显式项目/会话、快照新鲜度和只读边界；不要把代理可达当作宿主已加载或人工验收。

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $codex = (Get-Command codex -ErrorAction Stop).Source
 Get-Command uv -ErrorAction Stop | Out-Null
-foreach ($relative in @('.codex-plugin/plugin.json', '.mcp.json', 'scripts/plane_mcp.py', '.agents/plugins/marketplace.json', 'skills/prd/SKILL.md', 'skills/prototype-publish/SKILL.md')) {
+foreach ($relative in @('.codex-plugin/plugin.json', '.mcp.json', 'scripts/plane_mcp.py', 'scripts/prototype_mcp.py', '.agents/plugins/marketplace.json', 'skills/prd/SKILL.md', 'skills/prototype-publish/SKILL.md')) {
   if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relative) -PathType Leaf)) {
     throw "Missing plugin file: $relative"
   }

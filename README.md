@@ -100,3 +100,12 @@ SING-18 的 [需求分支与固定审查输入](skills/prd/references/requiremen
 - [适配评估](docs/prototype-skill-assessment.md)、[迁移完成记录](docs/migration-completion.md)与[逐文件清单](docs/migration-manifest.json)：记录来源、保留/适配/排除原因及实际验证边界。
 
 旧独立 HTML 产线、平台部署副本和本地运行数据未复制；来源工作目录保持原状。项目上下文和协作要求见 [AGENTS.md](AGENTS.md)。
+
+
+## Storybook 与原型状态 MCP（0.3.10）
+
+插件新增 `singularity_prototype`，按显式项目键接入官方 Storybook MCP 与独立预览检查 MCP，提供页面发现、结构/组件/交互读取和指定浏览器会话快照；保留原有 Plane 入口。项目地址只保存在用户本机配置，不写死到插件包。服务需要在项目侧运行，插件安装不会自动启动全部项目。
+
+接入步骤、工具顺序及可复用模板见 [原型 MCP 接入与读取](skills/prd/references/prototype-mcp.md)。源码验证命令：`uv run --script scripts/check-prototype-mcp.py --project <项目键> --page <页面ID>`。可指定 `--plugin-root` 核验已安装缓存，或指定两个不同状态的 `--session-a` / `--session-b` 核验浏览器状态隔离。
+
+本机 KIOSK-1 已登记并通过真实 stdio → HTTP MCP 验证；其端口与目录不是其他项目的默认值。旧的独立 MCP 注册保留以兼容已有对话，加载新插件后优先使用统一入口。

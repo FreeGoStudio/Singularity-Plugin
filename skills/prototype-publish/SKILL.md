@@ -5,6 +5,8 @@ description: "核验并通过原型平台发布完整 Storybook 包，区分开�
 
 # Storybook 平台发布
 
+恢复需求侧发布工作时，先按 [需求记录与上下文恢复](../prd/references/requirement-recovery.md) 读取当前需求记录，再核实下述项目、实际文档及平台候选状态；明确确认、后续修正和发布进度变化及时写回同一份记录，不以摘要或旧状态代替当前证据。
+
 第一步必须完成当前业务目录的单一项目绑定与远端核实；完成前不读取项目仓库或执行发布验证。开始前先按 [项目绑定](../prd/references/project-binding.md) 从当前业务目录读取并核实项目；未绑定时通过名称搜索或项目链接引导选择，自动保存 UUID。复用 prd 的绑定脚本，不另存项目身份；绑定未核实不得向猜测的项目发布。
 
 确认用户指定的业务工作目录、分支、平台服务主维护目录及目标 Project/Requirement。新需求按 [需求分支与固定审查输入](../prd/references/requirement-branches.md) 使用 Plane 需求编号命名的分支；既有固定包与历史分支保持其真实来源，不为发布而改名或重建。读取该平台方案、README、现有运行配置和权限；凭据不输出、不入库。读取 [生成与交付约定](../prd/references/storybook-workflow.md)，复用 prd 的完整包契约，不维护第二套发布规则。

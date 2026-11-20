@@ -90,10 +90,10 @@ def record_path(repo, ident):
 
 def completed_adoption(state, source):
     """Reuse a human or AI adoption only while the authoritative ref still matches."""
-    if state.get('target_sha') != source or (state.get('config') or {}).get('adopted_sha') != source:
-        return None
     return next((a for a in state.get('adoptions', [])
-                 if a['source_sha'] == source and a['status'] == 'completed'), None)
+                 if a['source_sha'] == source and a['status'] == 'completed'
+                 and state.get('target_sha') == (a.get('merged_sha') or source)
+                 and (state.get('config') or {}).get('adopted_sha') == (a.get('merged_sha') or source)), None)
 
 
 def checked_remote(repo, ident):
@@ -113,7 +113,7 @@ def worktrees(repo):
     return entries
 
 
-def prepare(repo, destination, ident, binding):
+def prepare(repo, destination, ident, binding, target_branch=None):
     repo, destination = Path(repo).resolve(), Path(destination).resolve()
     with lock(repo):
         checked_remote(repo, ident)
@@ -127,6 +127,14 @@ def prepare(repo, destination, ident, binding):
         if not old:
             git(repo, 'fetch', 'origin')
             base = git(repo, 'rev-parse', '--verify', 'refs/remotes/origin/main^{commit}')
+            if target_branch:
+                target = git(repo, 'rev-parse', '--verify', f'refs/remotes/origin/{target_branch}', optional=True)
+                local_target = git(repo, 'rev-parse', '--verify', f'refs/heads/{target_branch}', optional=True)
+                if local_target and not target:
+                    raise WorkspaceError('需求目标分支只有本地版本，请先核对其远端状态；不会覆盖或猜测起点。')
+                base = target or base
+                if not local_target:
+                    git(repo, 'branch', target_branch, base)
             local = git(repo, 'rev-parse', '--verify', f'refs/heads/{branch}', optional=True)
             remote = git(repo, 'rev-parse', '--verify', f'refs/remotes/origin/{branch}', optional=True)
             if local or remote:
@@ -293,7 +301,9 @@ async def run(args):
                         raise WorkspaceError('历史需求分支需先在平台登记草稿与采用分支映射，原记录保留。')
                     ident['branch'] = 'draft/' + ident['branch']
             if args.command == 'prepare':
-                return prepare(args.repo, args.destination, ident, binding)
+                target_branch = ((review_state.get('config') or {}).get('adopted_branch')
+                                 or f'{binding["project_identifier"]}-{item["sequence_id"]}') if args.role == 'documentation' else None
+                return prepare(args.repo, args.destination, ident, binding, target_branch)
 
             if args.command == 'adopt':
                 if args.role != 'documentation' or not review_state or not review_state.get('config'):
@@ -316,19 +326,21 @@ async def run(args):
                     state = await call('get_requirement_review', **review_base, source_sha=source)
                     current = next((a for a in state.get('adoptions', []) if a['id'] == adoption['id']), adoption)
                     if current['status'] == 'completed':
-                        if state.get('target_sha') != source or state['config'].get('adopted_sha') != source:
+                        merged = current.get('merged_sha') or source
+                        if state.get('target_sha') != merged or state['config'].get('adopted_sha') != merged:
                             raise WorkspaceError('采用分支已变化，需重新核对固定输入。')
                         files = []
                         for path in args.review_path:
                             file = await call('read_bound_project_repository', workspace=binding['workspace'],
-                                project_ref=binding['project_id'], role='documentation', operation='file', ref=source, path=path)
-                            if file.get('commit_sha') != source:
+                                project_ref=binding['project_id'], role='documentation', operation='file', ref=merged, path=path)
+                            if file.get('commit_sha') != merged:
                                 raise WorkspaceError('采用后读回版本不一致。')
                             local = subprocess.check_output(['git', '-C', str(args.repo), 'show', f'{source}:{path}'])
                             if local.decode('utf-8') != file['content']:
                                 raise WorkspaceError('采用后读回内容与本地固定版本不一致。')
                             files.append({'path': path, 'sha256': hashlib.sha256(file['content'].encode()).hexdigest()})
-                        return {'status': 'prototype_input_ready', 'source_sha': source, 'adoption': current, 'files': files}
+                        return {'status': 'prototype_input_ready', 'source_sha': merged, 'reviewed_source_sha': source,
+                                'merge_request': current.get('merge_request'), 'adoption': current, 'files': files}
                     if current['status'] == 'failed':
                         return {'status': 'adoption_failed', 'adoption': current}
                     await asyncio.sleep(2)

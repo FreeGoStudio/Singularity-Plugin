@@ -13,6 +13,34 @@ import requirement_workspace as rw
 
 
 class Workspaces(unittest.TestCase):
+    def test_merge_commit_is_the_prototype_input(self):
+        record = {'source_sha': 'a' * 40, 'merged_sha': 'b' * 40, 'status': 'completed'}
+        state = {'target_sha': 'b' * 40, 'config': {'adopted_sha': 'b' * 40}, 'adoptions': [record]}
+        self.assertEqual(rw.completed_adoption(state, 'a' * 40), record)
+        self.assertIsNone(rw.completed_adoption({**state, 'target_sha': 'c' * 40}, 'a' * 40))
+
+    def test_document_draft_starts_at_requirement_target_not_main(self):
+        rw.git(self.repo, 'switch', '-c', 'SING-18')
+        (self.repo / 'prd.md').write_text('existing requirement\n')
+        rw.git(self.repo, 'add', 'prd.md')
+        rw.git(self.repo, 'commit', '-m', 'requirement baseline')
+        target = rw.git(self.repo, 'rev-parse', 'HEAD')
+        rw.git(self.repo, 'push', 'origin', 'SING-18')
+        rw.git(self.repo, 'switch', 'main')
+        draft = {**self.ident, 'branch': 'draft/SING-18'}
+        result = rw.prepare(self.repo, self.work, draft, self.binding, 'SING-18')
+        self.assertEqual(result['base_sha'], target)
+        self.assertEqual((self.work / 'prd.md').read_text(), 'existing requirement\n')
+        self.assertEqual(rw.git(self.repo, 'rev-parse', 'main'), self.base)
+
+    def test_first_draft_creates_local_requirement_baseline_without_pushing(self):
+        draft = {**self.ident, 'branch': 'draft/SING-18'}
+        result = rw.prepare(self.repo, self.work, draft, self.binding, 'SING-18')
+        self.assertEqual(rw.git(self.repo, 'rev-parse', 'SING-18'), self.base)
+        self.assertEqual(result['base_sha'], self.base)
+        self.assertEqual(rw.git(self.repo, 'ls-remote', 'origin', 'refs/heads/SING-18'), '')
+        self.assertEqual(rw.prepare(self.repo, self.work, draft, self.binding, 'SING-18')['head'], result['head'])
+
     def test_completed_override_is_reusable_only_for_current_adopted_sha(self):
         record = {'source_sha': 'a' * 40, 'status': 'completed', 'kind': 'override'}
         state = {'target_sha': 'a' * 40, 'config': {'adopted_sha': 'a' * 40}, 'adoptions': [record]}

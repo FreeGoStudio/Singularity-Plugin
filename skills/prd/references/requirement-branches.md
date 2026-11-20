@@ -2,11 +2,11 @@
 
 ## 文档草稿与原型依据（当前流程）
 
-资料仓库新需求在 `draft/<Plane需求编号>` 编写，`<Plane需求编号>` 是平台受控采用分支；原型仓库继续使用原需求分支。历史分支不改名，先核对平台的草稿/采用映射，保留原起点记录。
+资料仓库先准备 `<Plane需求编号>` 需求分支，再从该分支创建 `draft/<Plane需求编号>` 编辑分支。首次需求以远端 main 为基准；已有需求以远端需求分支为基准。原型仓库继续使用自己的需求分支。历史分支不改名，先核对平台的草稿/需求映射，保留原起点记录。
 
-文档 `submit` 普通 push 后异步验收，`pushed_review_pending` 不是验收通过或原型输入就绪。首次提交通过可重复的 `--document-path` 登记完整文档目录；未指定时使用 review-path 的父目录（根文件使用该文件）。范围必须覆盖本需求的 PRD、BDD、原始需求与相关业务说明，新增范围须显式更新平台配置。用 `get_requirement_review` 查询准确提交的状态、原因、建议和历史；执行异常可用 `retry_requirement_review` 重试。
+文档 `submit` 普通 push 只上传草稿，后台创建或复用 `draft/<编号> → <编号>` 的 GitLab MR，再对固定提交异步验收。`pushed_review_pending` 不是验收通过、合并完成或原型输入就绪；失败不会撤回已上传的草稿。首次提交通过可重复的 `--document-path` 登记完整文档目录；未指定时使用 review-path 的父目录（根文件使用该文件）。范围必须覆盖本需求的 PRD、BDD、原始需求与相关业务说明，新增范围须显式更新平台配置。用 `get_requirement_review` 查询准确提交的 MR、状态、原因、建议和历史；执行异常可用 `retry_requirement_review` 重试。
 
-生成或更新原型前执行 `adopt --role documentation --repo <草稿目录> --item <UUID> --review-path <PRD路径>`。它固定当前 HEAD，只有 AI 通过才申请受控采用；目标变化、冲突或非快进时先在草稿处理并重新推送验收。只有 `prototype_input_ready` 才能开始基于该版本生成原型；`adoption_pending` 必须继续查询，不能当作成功。引用返回的固定资料 SHA，不追随之后的草稿变更。
+生成或更新原型前执行 `adopt --role documentation --repo <草稿目录> --item <UUID> --review-path <PRD路径>`。命令名及历史 API 名保留兼容，实际请求后台合并远端 MR，不再直接 push 需求分支。它固定当前 HEAD，只有 AI 通过才申请合并；目标变化、源分支新增提交或合并内容不等于已检查草稿时，先在草稿处理并重新推送验收。只有 `prototype_input_ready` 才能开始基于该版本生成原型；`adoption_pending` 必须继续查询，不能当作成功。引用返回的合并后固定资料 SHA（source_sha）；reviewed_source_sha 是检查过的草稿提交，二者可能不同。不追随之后的草稿变更。
 
 AI 未通过或执行异常时展示原问题；项目开发成员可在本人登录的 Plane 页面填写原因并明确人工豁免。Agent 不得代替用户豁免。已人工采用时按 `get_requirement_review` 中完成的采用记录核对准确提交、仓库和版本，并通过平台按 SHA 读回后才使用；记录 `kind=override`，不宣称 AI 通过。本流程不增加 main 合并授权。
 
@@ -24,7 +24,7 @@ uv run --script <插件绝对路径>/skills/prd/scripts/requirement_workspace.py
 
 原型开始时将 role 改为 prototype，并传入原型仓库及另一个独立目录。默认目录可用业务根目录下 `worktrees/<需求编号>/requirements` 和 `worktrees/<需求编号>/prototype`；用户已有有效目录优先。不得在同一个有改动的目录里来回切换需求分支。
 
-新分支读取远端当时的 `main` SHA，创建 Git worktree，提交 `.singularity/requirement.json` 起点记录；这一步只本地提交，不推送。起点文件不含凭据或本机路径。不要删除或人工改写它。执行记录保存在 Git common-dir 下 `singularity-workspaces/`，不混入业务文件；工作树项目绑定复用原脚本。
+新文档草稿读取远端需求分支 SHA；首次需求尚无远端分支时，先在本地从远端 main 建立需求分支，再创建草稿 worktree。原型新分支仍从 main 起步。提交 `.singularity/requirement.json` 起点记录；准备阶段不推送。首次草稿推送后，后台核验记录的起点属于 main 与草稿历史，再在远端初始化需求基线并创建 MR。起点文件不含凭据或本机路径。不要删除或人工改写它。执行记录保存在 Git common-dir 下 `singularity-workspaces/`，不混入业务文件；工作树项目绑定复用原脚本。
 
 继续工作时先使用已有记录中的目录；不拉取合并 main、不 reset、不 stash、不覆盖未提交文件。重新检出远端需求分支时读取该分支中的起点记录恢复，不用当前 main 重建起点。历史同名分支没有匹配起点记录、分支在其他目录检出、远端不匹配时保留现场并报告；核对历史映射后才安排显式迁移，不自动改名或接管。跨机器只恢复已推送内容，本机未提交内容仍留在原机器。
 

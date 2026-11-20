@@ -7,7 +7,7 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.5**。
+当前两个插件及共享运行时版本为 **0.4.6**。
 
 ## 安装
 
@@ -46,7 +46,7 @@
 
 ## 使用与交接
 
-需求阶段按 [prd](skills/prd/SKILL.md) 工作，发布固定包按 [prototype-publish](skills/prototype-publish/SKILL.md)；开发阶段从 [development](skills/development/SKILL.md) 进入。需求按 [L1/L2/L3 交付规格](skills/prd/references/requirement-levels.md) 生成材料：L1 工作项与验收条件，L2 轻量说明及按需原型，L3 完整需求与验收场景、涉及用户交互时提供原型。按实际产物准备仓库，显式初始化双仓库仍自动完成。交接包括项目/需求标识、等级及依据、确认来源、实际需求材料、验收点及待确认项；文档与已交付原型引用固定版本。平台 AI 负责全面代码差距核验与 WBS；开发插件仅检查当前任务相关实现，普通差距在授权范围内实现，范围或规则冲突反馈平台重新核验。平台现有 WBS 源码尚未接入仓库读取，不能将文本任务生成当作已完成源码核验，详见 [能力核对](docs/platform-code-gap-audit.md)。
+需求阶段按 [prd](skills/prd/SKILL.md) 工作，发布固定包按 [prototype-publish](skills/prototype-publish/SKILL.md)；开发阶段从 [development](skills/development/SKILL.md) 进入。需求按 [L1/L2/L3 交付规格](skills/prd/references/requirement-levels.md) 生成材料：L1 工作项与验收条件，L2 轻量说明及按需原型，L3 完整需求与验收场景、涉及用户交互时提供原型。三种等级分别使用工作项、轻量说明和完整 PRD 模板，按需读取，保留共同的验收条件与确认来源。按实际产物准备仓库，显式初始化双仓库仍自动完成。交接包括项目/需求标识、等级及依据、确认来源、实际需求材料、验收点及待确认项；文档与已交付原型引用固定版本。平台 AI 负责全面代码差距核验与 WBS；开发插件仅检查当前任务相关实现，普通差距在授权范围内实现，范围或规则冲突反馈平台重新核验。平台现有 WBS 源码尚未接入仓库读取，不能将文本任务生成当作已完成源码核验，详见 [能力核对](docs/platform-code-gap-audit.md)。
 
 原型接入、AI 查询顺序、当前会话与初始状态区别见 [原型 MCP](skills/prd/references/prototype-mcp.md)。当前 KIOSK-1 连接保留在本机注册表，项目地址不写死进插件。新项目须按协议接入，不能把任意静态网页当作实时状态服务。
 

@@ -1,10 +1,20 @@
 # 按需求隔离分支与审查输入（SING-18）
 
+## 文档草稿与原型依据（当前流程）
+
+资料仓库新需求在 `draft/<Plane需求编号>` 编写，`<Plane需求编号>` 是平台受控采用分支；原型仓库继续使用原需求分支。历史分支不改名，先核对平台的草稿/采用映射，保留原起点记录。
+
+文档 `submit` 普通 push 后异步验收，`pushed_review_pending` 不是验收通过或原型输入就绪。首次提交通过可重复的 `--document-path` 登记完整文档目录；未指定时使用 review-path 的父目录（根文件使用该文件）。范围必须覆盖本需求的 PRD、BDD、原始需求与相关业务说明，新增范围须显式更新平台配置。用 `get_requirement_review` 查询准确提交的状态、原因、建议和历史；执行异常可用 `retry_requirement_review` 重试。
+
+生成或更新原型前执行 `adopt --role documentation --repo <草稿目录> --item <UUID> --review-path <PRD路径>`。它固定当前 HEAD，只有 AI 通过才申请受控采用；目标变化、冲突或非快进时先在草稿处理并重新推送验收。只有 `prototype_input_ready` 才能开始基于该版本生成原型；`adoption_pending` 必须继续查询，不能当作成功。引用返回的固定资料 SHA，不追随之后的草稿变更。
+
+AI 未通过或执行异常时展示原问题；项目开发成员可在本人登录的 Plane 页面填写原因并明确人工豁免。Agent 不得代替用户豁免。已人工采用时按 `get_requirement_review` 中完成的采用记录核对准确提交、仓库和版本，并通过平台按 SHA 读回后才使用；记录 `kind=override`，不宣称 AI 通过。本流程不增加 main 合并授权。
+
 登记 Plane 工作项只登记需求，不创建分支。项目绑定与双仓库基础检出沿用 [项目绑定](project-binding.md)，不能把准备仓库当成开始需求。
 
 ## 开始与恢复
 
-用户要求开始编写 PRD 时，准备 documentation；要求开始制作原型时才准备 prototype。纯文档需求不准备原型分支。两个仓库的分支名均为 Plane 的可见需求编号，例如 `SING-18`，分别关联不可变工作项 UUID、仓库身份、main 起点和 HEAD。分支同名不代表 SHA 相同。内部需求包 ID 继续使用平台实际映射，不能因分支改名就擅自改动包目录协议。
+用户要求开始编写 PRD 时，准备 documentation；要求开始制作原型时才准备 prototype。纯文档需求不准备原型分支。资料草稿分支例如 `draft/SING-18`，采用分支及原型分支例如 `SING-18`，分别关联不可变工作项 UUID、仓库身份、main 起点和 HEAD。跨仓库分支同名不代表 SHA 相同。内部需求包 ID 继续使用平台实际映射，不能因分支改名就擅自改动包目录协议。
 
 使用当前插件完整安装包中的 `skills/prd/scripts/requirement_workspace.py`。它复用 `.mcp.json` 中的 Acceptance 通道、现有鉴权和项目绑定脚本，真实查询项目、工作项及仓库用途；不会创建或猜测远程仓库。独立技能复制目录不包含 MCP 包装时请使用完整插件入口。
 
@@ -26,7 +36,7 @@ uv run --script <插件绝对路径>/skills/prd/scripts/requirement_workspace.py
 
 推送失败、远端缺少该版本或平台无法读回时，不开始基于该版本的原型生成；保留已完成工作并报告实际阻塞，可继续不依赖该版本的资料核对。用户明确要求不依赖已确认 PRD 的探索草案或离线技术样例时，按明确范围处理，不声称满足正式原型前置条件。
 
-推送和读回成功仅表示平台可以读取固定需求输入，不代表审核已启动或通过；是否需要审核通过后再生成，遵循用户另行确认的审核要求，不自行新增审核门禁。
+推送和读回成功仅表示平台可以读取固定需求输入。接着查询该 SHA 的 AI 验收并执行上述 `adopt` 流程；完成受控采用及固定版本读回后才开始生成原型。
 
 ## 提交审查输入
 
@@ -40,6 +50,6 @@ uv run --script <插件绝对路径>/skills/prd/scripts/requirement_workspace.py
 
 脚本遵守 Git hooks，向需求分支做普通 push，随后调用现有 `read_bound_project_repository` 按精确 SHA 读回并核对内容。推送拒绝、权限/连接失败、读回版本错误均非成功；已完成的提交/推送保留，再次执行应复用当前提交而不是创建空提交。不得通过 force push、禁用 hook 或合并 main 让测试通过。
 
-成功状态 `review_input_ready` 仅表示固定输入已推送并由平台读取，结果含各仓库身份、分支、起点、SHA、文件路径和摘要。回执保存于 Git common-dir 的 reviews 下；不同版本保留独立回执。`ai_review_started=false`：AI 分析、平台审查运行与返回客户端业务结论由 SING-12 负责，不能声称 AI 已审查。将此固定输入交给已存在的审查/评审入口；接口未实现则报告输入就绪、分析未启动。
+资料提交返回 `pushed_review_pending`，验收状态由平台异步更新；原型仓库的 `review_input_ready` 仅表示固定输入已推送并由平台读取。结果含各仓库身份、分支、起点、SHA、文件路径和摘要。回执保存于 Git common-dir 的 reviews 下；不同版本保留独立回执。`ai_review_started` 依据实际查询记录报告，不能把 push 成功当作验收通过。
 
 分支继续提交不改变已固定 SHA。若分别准备文档和原型输入，分别报告两个回执，不能拿文档 SHA 读取原型仓库。无需先合并 main；正式持续原型交付仍按现有固定候选、人工确认和授权流程执行。

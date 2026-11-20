@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 from uuid import UUID
 
 import project_binding
@@ -85,6 +86,14 @@ def identity(binding, item, repository, role):
 def record_path(repo, ident):
     key = hashlib.sha256(json.dumps(ident, sort_keys=True).encode()).hexdigest()
     return common_dir(repo) / 'singularity-workspaces' / (key + '.json')
+
+
+def completed_adoption(state, source):
+    """Reuse a human or AI adoption only while the authoritative ref still matches."""
+    if state.get('target_sha') != source or (state.get('config') or {}).get('adopted_sha') != source:
+        return None
+    return next((a for a in state.get('adoptions', [])
+                 if a['source_sha'] == source and a['status'] == 'completed'), None)
 
 
 def checked_remote(repo, ident):
@@ -227,8 +236,15 @@ async def run(args):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     root = Path(__file__).resolve().parents[3]
-    config = json.loads((root / '.mcp.json').read_text(encoding='utf-8'))
-    server = config['mcpServers']['singularity_plane_acceptance']
+    if (root / '.mcp.json').exists():
+        config = json.loads((root / '.mcp.json').read_text(encoding='utf-8'))
+        server = config['mcpServers']['singularity_plane_acceptance']
+    else:
+        home = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
+        config_path = Path(os.environ.get('SINGULARITY_MCP_CONFIG', home / 'config.toml'))
+        config = tomllib.loads(config_path.read_text(encoding='utf-8'))
+        server = config['mcp_servers']['singularity_plane_acceptance']
+        root = Path(server['cwd'])
     params = StdioServerParameters(command=server['command'], args=server['args'], cwd=str(root),
                                   env={**os.environ, **server.get('env', {})})
     found = project_binding.read(args.repo)
@@ -263,15 +279,77 @@ async def run(args):
             item = await call('get_work_item', workspace=binding['workspace'], project_ref=binding['project_id'], item_id=args.item)
             repository = await call('resolve_project_repository', workspace=binding['workspace'], project_ref=binding['project_id'], role=args.role)
             ident = identity(binding, item, repository, args.role)
+            review_base = dict(workspace=binding['workspace'], project_id=binding['project_id'], item_id=args.item)
+            review_state = None
+            if args.role == 'documentation':
+                review_state = await call('get_requirement_review', **review_base)
+                existing = review_state.get('config')
+                if existing:
+                    if existing['repository_id'] != ident['repository_id']:
+                        raise WorkspaceError('文档验收绑定与当前仓库不符，请在平台重新核对。')
+                    ident['branch'] = existing['draft_branch']
+                else:
+                    if record_path(args.repo, ident).exists():
+                        raise WorkspaceError('历史需求分支需先在平台登记草稿与采用分支映射，原记录保留。')
+                    ident['branch'] = 'draft/' + ident['branch']
             if args.command == 'prepare':
                 return prepare(args.repo, args.destination, ident, binding)
+
+            if args.command == 'adopt':
+                if args.role != 'documentation' or not review_state or not review_state.get('config'):
+                    raise WorkspaceError('采用版本需要已登记的文档验收配置。')
+                source = git(args.repo, 'rev-parse', 'HEAD')
+                state = await call('get_requirement_review', **review_base, source_sha=source)
+                run = next((r for r in state['results'] if r['source_sha'] == source), None)
+                adoption = completed_adoption(state, source)
+                if not adoption and (not run or run['status'] != 'completed' or run['result'].get('verdict') != 'passed'):
+                    return {'status': 'review_required', 'source_sha': source, 'review': run,
+                            'message': '请等待验收、修改后推送，或由本人在 Plane 明确人工豁免；不会自动豁免。'}
+                target = state.get('target_sha')
+                if not target:
+                    raise WorkspaceError('无法核对采用分支当前版本。')
+                if not adoption:
+                    key = hashlib.sha256(f'{args.item}:{run["id"]}:{target}'.encode()).hexdigest()
+                    adoption = await call('adopt_requirement_revision', **review_base, run_id=run['id'],
+                                          target_sha=target, idempotency_key=key)
+                for _ in range(30):
+                    state = await call('get_requirement_review', **review_base, source_sha=source)
+                    current = next((a for a in state.get('adoptions', []) if a['id'] == adoption['id']), adoption)
+                    if current['status'] == 'completed':
+                        if state.get('target_sha') != source or state['config'].get('adopted_sha') != source:
+                            raise WorkspaceError('采用分支已变化，需重新核对固定输入。')
+                        files = []
+                        for path in args.review_path:
+                            file = await call('read_bound_project_repository', workspace=binding['workspace'],
+                                project_ref=binding['project_id'], role='documentation', operation='file', ref=source, path=path)
+                            if file.get('commit_sha') != source:
+                                raise WorkspaceError('采用后读回版本不一致。')
+                            local = subprocess.check_output(['git', '-C', str(args.repo), 'show', f'{source}:{path}'])
+                            if local.decode('utf-8') != file['content']:
+                                raise WorkspaceError('采用后读回内容与本地固定版本不一致。')
+                            files.append({'path': path, 'sha256': hashlib.sha256(file['content'].encode()).hexdigest()})
+                        return {'status': 'prototype_input_ready', 'source_sha': source, 'adoption': current, 'files': files}
+                    if current['status'] == 'failed':
+                        return {'status': 'adoption_failed', 'adoption': current}
+                    await asyncio.sleep(2)
+                return {'status': 'adoption_pending', 'source_sha': source, 'adoption': adoption}
 
             async def read_file(role, sha, path):
                 current = await call('resolve_project_repository', workspace=binding['workspace'], project_ref=binding['project_id'], role=role)
                 if current['repository_id'] != ident['repository_id']:
                     raise WorkspaceError('提交期间平台仓库绑定已变化，保留已推送版本并重新核对。')
                 return await call('read_bound_project_repository', workspace=binding['workspace'], project_ref=binding['project_id'], role=role, operation='file', ref=sha, path=path)
-            return await submit(args.repo, ident, args.path, args.message, read_file, args.review_path)
+            if args.role == 'documentation' and not review_state.get('config'):
+                roots = args.document_path or list(dict.fromkeys(
+                    Path(p).parent.as_posix() if str(Path(p).parent) != '.' else p for p in args.review_path))
+                await call('configure_requirement_review', **review_base, draft_branch=ident['branch'],
+                    adopted_branch=f'{binding["project_identifier"]}-{item["sequence_id"]}', paths=roots, expected_revision=0)
+            receipt = await submit(args.repo, ident, args.path, args.message, read_file, args.review_path)
+            if args.role == 'documentation':
+                state = await call('get_requirement_review', **review_base, source_sha=receipt['commit_sha'])
+                receipt.update(status='pushed_review_pending', ai_review_started=bool(state.get('results')),
+                               review=state.get('results', []), prototype_input_ready=False)
+            return receipt
 
 
 def failure_message(error):
@@ -284,17 +362,20 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    for command in ('prepare', 'submit'):
+    for command in ('prepare', 'submit', 'adopt'):
         p = commands.add_parser(command)
         p.add_argument('--repo', required=True)
         p.add_argument('--item', required=True, help='Plane work item UUID')
         p.add_argument('--role', choices=('documentation', 'prototype'), required=True)
         if command == 'prepare':
             p.add_argument('--destination', required=True)
-        else:
+        elif command == 'submit':
             p.add_argument('--path', action='append', required=True)
             p.add_argument('--review-path', action='append', required=True, help='平台按固定 SHA 读回的 UTF-8 PRD 或原型入口文件，可重复')
             p.add_argument('--message', required=True)
+            p.add_argument('--document-path', action='append', help='完整需求文档目录或文件；用于首次登记验收范围')
+        else:
+            p.add_argument('--review-path', action='append', required=True)
     try:
         print(json.dumps(asyncio.run(run(parser.parse_args())), ensure_ascii=False, indent=2))
     except Exception as error:

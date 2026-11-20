@@ -13,6 +13,14 @@ import requirement_workspace as rw
 
 
 class Workspaces(unittest.TestCase):
+    def test_completed_override_is_reusable_only_for_current_adopted_sha(self):
+        record = {'source_sha': 'a' * 40, 'status': 'completed', 'kind': 'override'}
+        state = {'target_sha': 'a' * 40, 'config': {'adopted_sha': 'a' * 40}, 'adoptions': [record]}
+        self.assertEqual(rw.completed_adoption(state, 'a' * 40), record)
+        self.assertIsNone(rw.completed_adoption(state, 'b' * 40))
+        self.assertIsNone(rw.completed_adoption({**state, 'target_sha': 'b' * 40}, 'a' * 40))
+        self.assertIsNone(rw.completed_adoption({**state, 'adoptions': [{**record, 'status': 'pending'}]}, 'a' * 40))
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

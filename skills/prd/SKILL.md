@@ -55,7 +55,7 @@ PRD 和原型阶段不依赖业务系统代码仓库，不要求产品经理取�
 
 ## 生成与验证
 
-各 Plane 项目自身的 Storybook 统一使用 `Design System`（组件）、`Views`（单页）、`Flows`（跨页面或业务联动流程）。分类、需求编号追溯、旧 Story ID 保留及 Story／生成脚本／组件契约同步要求，以 [项目维度分类与稳定引用](references/storybook-workflow.md#项目维度分类与稳定引用) 为准，并执行其中的分类调整验证。
+各 Plane 项目自身的 Storybook 统一使用 `Design System`（组件）、`Views`（单页）、`Flows`（跨页面或业务联动流程）。需求关联的流程名称使用 `{需求ID} {简单描述}`，例如 `Flows/KIOSK-1 设备授权联动`。分类、需求编号追溯、旧 Story ID 保留及 Story／生成脚本／组件契约同步要求，以 [项目维度分类与稳定引用](references/storybook-workflow.md#项目维度分类与稳定引用) 为准，并执行其中的分类调整验证。
 
 先识别项目协议，再读取平台当前模板、Schema 与需求包契约，按 workflow 生成设计资源、业务页面和 Storybook。新项目按当前平台初始化器创建；已有 `prototype.yaml` 项目保留原协议，不自动迁移。沿用项目锁文件与框架，保持 Target/App、route、语义元素和 Story ID 的稳定映射；播放器模式下跨应用状态由播放器持有，Story 局部状态不承担跨应用数据真相。不要求重写为 React。
 

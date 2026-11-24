@@ -1,5 +1,7 @@
 # Storybook 输出与项目契约
 
+Storybook 页面／场景显示名使用中文业务名称，显式配置 `name` 或项目支持的 `storyName`，不让英文导出名成为侧栏名称。生成脚本及已有契约名称映射同步维护；保留 Story ID、导出名和旧引用，按 [生成与验证规则](storybook-workflow.md) 核对重新生成后的索引与实际显示。
+
 先按 [需求分级与按需交付](requirement-levels.md) 确定产物。下述双仓库和需求包契约适用于实际需要的文档与原型，不要求 L1 创建文档或 L2 创建原型。L2 轻量说明复用既有 prd.md 路径；正式原型不因等级免除文档、固定 SHA 或需求包要求。
 
 本地检出目录统一按 [项目绑定中的目录约定](project-binding.md#双仓库本地目录约定) 使用 `requirements/` 与 `prototype/`；下文文件路径均相对于各自仓库根目录。

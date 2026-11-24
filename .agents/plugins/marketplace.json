@@ -8,7 +8,7 @@
       "name": "singularity-requirements",
       "source": {
         "source": "local",
-        "path": "./.dist/0.4.11/requirements"
+        "path": "./.dist/0.4.12/requirements"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,7 +20,7 @@
       "name": "singularity-development",
       "source": {
         "source": "local",
-        "path": "./.dist/0.4.11/development"
+        "path": "./.dist/0.4.12/development"
       },
       "policy": {
         "installation": "AVAILABLE",

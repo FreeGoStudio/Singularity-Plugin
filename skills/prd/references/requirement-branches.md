@@ -42,6 +42,8 @@ uv run --script <插件绝对路径>/skills/prd/scripts/requirement_workspace.py
 
 ## 提交审查输入
 
+仅需本地收尾时，按 [本地提交收尾](../../../references/commit-closeout.md) 使用本地 Git 提交并遵守 hooks。下方 `submit` 包含 push，不用于仅获本地提交授权的收尾；原型制作所需的文档前置推送授权仍按上节执行。
+
 用户明确要求提交审查，或制作/迭代原型需要完成上述 PRD 前置推送时，执行本流程；后者仅推送资料仓库的本需求文档。其他普通编辑、保存和本地提交不触发推送。先检查 diff、项目 AGENTS 与适用验证，列出本需求文件，不能无差别 `git add .`。已有暂存改动须先核对，脚本不会将其混入提交或自动撤销。
 
 ```powershell

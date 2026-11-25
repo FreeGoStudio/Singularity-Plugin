@@ -27,6 +27,8 @@ class PluginSplitTests(unittest.TestCase):
             self.assertEqual(manifest['name'], 'singularity-'+key)
             self.assertNotIn('mcpServers', manifest)
             self.assertFalse((package / '.mcp.json').exists())
+            self.assertEqual((package / 'references/commit-closeout.md').read_bytes(),
+                             (ROOT / 'references/commit-closeout.md').read_bytes())
             self.assertEqual({p.name for p in (package / 'skills').iterdir()}, skills)
             for p in (package / 'skills').rglob('*.md'):
                 for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', p.read_text(encoding='utf-8')):

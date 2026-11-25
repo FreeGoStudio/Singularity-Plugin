@@ -20,6 +20,9 @@ def build(root=ROOT):
         package = output / key
         (package / ".codex-plugin").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / f"plugins/{key}/.codex-plugin/plugin.json", package / ".codex-plugin/plugin.json")
+        # One canonical closeout rule is distributed with each independent plugin.
+        (package / "references").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / "references/commit-closeout.md", package / "references/commit-closeout.md")
         for skill in skills:
             shutil.copytree(root / "skills" / skill, package / "skills" / skill,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"), dirs_exist_ok=True)

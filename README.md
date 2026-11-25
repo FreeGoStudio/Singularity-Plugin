@@ -7,7 +7,9 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.15**。
+当前两个插件及共享运行时版本为 **0.4.16**。
+
+0.4.16 修正文档审查授权、离线包校验与发布资料前置，统一需求恢复记录定位，并补齐已有文档验收范围更新流程。[核验记录](docs/skill-conflict-verification.md)。
 
 0.4.15 补齐需求与开发技能的[本地提交收尾](references/commit-closeout.md)：按有效需求核对历史差异、阻塞解除后补提交，并核对验证与拟提交状态。规则单一源码随两个插件分发，不改变推送和发布授权。
 

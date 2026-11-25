@@ -7,7 +7,9 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.17**。
+当前两个插件及共享运行时版本为 **0.4.18**。
+
+0.4.18 允许指定本地资料在远端未核实时进行只读分析，仅推荐下一任务不再默认建立状态记录；保留项目写入、实施检查、平台审批与交付约束。[验证说明](docs/readonly-recommendation-verification.md)。
 
 0.4.17 将 PRD 入口改为按操作加载阶段规则，保留既有业务约束，修正默认提示词和安装约定中的 manifest 路径。
 

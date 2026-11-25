@@ -7,7 +7,9 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.16**。
+当前两个插件及共享运行时版本为 **0.4.17**。
+
+0.4.17 将 PRD 入口改为按操作加载阶段规则，保留既有业务约束，修正默认提示词和安装约定中的 manifest 路径。
 
 0.4.16 修正文档审查授权、离线包校验与发布资料前置，统一需求恢复记录定位，并补齐已有文档验收范围更新流程。[核验记录](docs/skill-conflict-verification.md)。
 

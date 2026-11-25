@@ -7,7 +7,9 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.13**。
+当前两个插件及共享运行时版本为 **0.4.14**。
+
+0.4.14 增加原型标注共享运行模块、三种阅读模式接线与固定索引读取工具 `prototype_documentation`。沿用 YAML 需求包，模块按原型工作台固定提交分发，旧项目不自动迁移。使用与边界见 [原型标注](skills/prd/references/prototype-annotations.md)，实施和验证见 [记录](docs/annotation-implementation.md)。
 
 ## 安装
 

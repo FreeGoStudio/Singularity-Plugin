@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Released runtime modules use byte digests in source.json; preserve their exact bytes.
+skills/prd/assets/prototype-annotations/*.mjs -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

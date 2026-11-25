@@ -17,3 +17,9 @@
 平台 `platform/scripts/verify-todolist.mjs <本目录/prototype>` 使用真实受控 Docker Storybook 构建及 Chrome。新增、完成、删除和筛选、空白输入、跨应用设置、跨 Story 重挂载、草稿、内外层刷新、标注与越界、新窗口、场景重置、Manager/直接画布及桌面/390px 检查通过。固定指针测试使用同源码的两个不同 build_id，不宣称模拟了不同业务版本。
 
 本地证据在平台忽略目录 `platform/.local/todolist-validation/verification.json`，完整静态包在该目录 artifacts。样例 manifest 的 UNBOUND_LOCAL_EXAMPLE 明确表示本地样例不绑定正式验收；导入隔离 GitLab 项目时已替换为资料仓库的真实 PRD 提交。真实 Plane 人工评审与授权交付仍须本人完成。
+
+## 原型标注验证补充（0.4.14）
+
+`prototype` 中执行 `npm run build` 会先从插件固定分发包校验并安装共享标注模块，再生成需求索引和两个 Target 的 Storybook。复制的运行模块与 `.manifests` 均为忽略的生成内容，不手工维护。使用 `npm run storybook` 浏览待办端；设置端沿用自己的 `.storybook` 配置。
+
+三种阅读模式由原型、工具栏标注和自动 Docs 提供。技术样例保留 `UNBOUND_LOCAL_EXAMPLE` 的 PRD 标识及 dirty 标记，不是正式业务交付。浏览器验证：`node verify-annotations.mjs <playwright/index.mjs绝对路径>`；既有交互继续使用 verify-smoke.mjs。

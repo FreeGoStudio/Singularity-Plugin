@@ -34,5 +34,5 @@ function renderStory(initialRoute){
  },{initialRoute,initialState:{tasks:[],draft:'',filter:'all',showCompleted:true}});
  return root;
 }
-export const Interactive={render:()=>renderStory('/tasks')};
-export const Summary={render:()=>renderStory('/summary')};
+export const Interactive={name:'待办列表',render:()=>renderStory('/tasks')};
+export const Summary={name:'待办统计',render:()=>renderStory('/summary')};

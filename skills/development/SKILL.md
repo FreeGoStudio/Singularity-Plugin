@@ -29,6 +29,8 @@ L1 使用工作项内的修改位置、目标结果、确认依据和验收条�
 
 ## 平台与原型读取
 
+若已交付原型文档索引，可用共享 `prototype_documentation(project, source_commit, requirement_id, page_id)` 读取明确登记的固定版本。保留 dirty、未验证引用和诊断；无 requirement_id 时只返回持续说明。索引缺失或摘要变化不回退到最新原型，不把标注、自动文档或浏览器快照升级为新业务要求。
+
 安装器配置一次共享 `singularity_plane`、`singularity_plane_acceptance`、`singularity_prototype`，需求与开发插件均可用。实际工具列表及参数是调用依据；技能分工不是服务端权限隔离。
 
 项目身份来自已有 `.singularity/project.json` 和平台核实，不能根据目录名猜测。需求包给出的 project/workspace 与代码目标应一致；没有绑定时只查找并确认项目，不把另一项目的凭据或原型作为替代。

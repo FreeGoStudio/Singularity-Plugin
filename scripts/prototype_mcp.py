@@ -6,6 +6,7 @@
 import argparse
 import asyncio
 import json
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -48,12 +49,55 @@ def register(project, storybook, inspection):
     if not re.fullmatch(r"[\w.-]{1,100}", project):
         raise ValueError("Use a stable project key without spaces or paths")
     projects = load_projects()
-    projects[project] = {"storybook": validate_url(storybook), "inspection": validate_url(inspection)}
+    projects[project] = {**projects.get(project, {}), "storybook": validate_url(storybook), "inspection": validate_url(inspection)}
     path = config_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps({"version": 1, "projects": projects}, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     temporary.replace(path)
+
+
+def register_documentation(project, index_path):
+    projects = load_projects()
+    if project not in projects:
+        raise ValueError('Register and verify the project before its documentation index')
+    path = Path(index_path).resolve(strict=True)
+    content = path.read_bytes()
+    value = json.loads(content)
+    if value.get('schemaVersion') != 1 or not re.fullmatch(r'[0-9a-f]{40,64}', value.get('version', {}).get('sourceCommit', '')):
+        raise ValueError('Index must declare a full source commit and supported schema')
+    if not value['version'].get('projectId'):
+        raise ValueError('Index project identity is required')
+    projects[project]['documentation'] = {'path': str(path), 'sha256': hashlib.sha256(content).hexdigest(), 'projectId': value['version']['projectId']}
+    config = config_path()
+    temporary = config.with_suffix('.tmp')
+    temporary.write_text(json.dumps({'version': 1, 'projects': projects}, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    temporary.replace(config)
+
+
+def read_documentation(project, source_commit, requirement_id=None, page_id=None):
+    entry = load_projects().get(project, {}).get('documentation')
+    if not entry:
+        raise ValueError('No explicit documentation index registered for this project')
+    content = Path(entry['path']).read_bytes()
+    if hashlib.sha256(content).hexdigest() != entry['sha256']:
+        raise ValueError('Registered index changed; explicitly register the intended build again')
+    value = json.loads(content)
+    if value['version']['sourceCommit'] != source_commit or value['version']['projectId'] != entry['projectId']:
+        raise ValueError('Requested version or project does not match the registered index')
+    if requirement_id is not None and not any(r['id'] == requirement_id for r in value['requirements']):
+        raise ValueError('Requirement not present in this fixed index')
+    pages = [p for p in value['pages'] if page_id is None or p['id'] == page_id]
+    if page_id is not None and not pages:
+        raise ValueError('Page not present in this fixed index')
+    page_ids = {p['id'] for p in pages}
+    value['pages'] = pages
+    value['annotations'] = [n for n in value['annotations'] if n['pageId'] in page_ids and n['status'] != 'retired' and
+                            ((n['requirementId'] == requirement_id or requirement_id in n.get('related_requirements', [])) if requirement_id is not None else n['lifetime'] == 'persistent')]
+    relevant = {n['requirementId'] for n in value['annotations']} | ({requirement_id} if requirement_id else set())
+    value['requirements'] = [r for r in value['requirements'] if r['id'] in relevant]
+    value['diagnostics'] = [d for d in value.get('diagnostics', []) if requirement_id is None or d.get('requirementId') == requirement_id]
+    return value
 
 
 async def upstream(project, service, operation, **kwargs):
@@ -89,6 +133,11 @@ def create_server():
     from mcp.types import CallToolResult, ToolAnnotations
     server = FastMCP("singularity-prototype", log_level="CRITICAL", instructions="First call prototype_list_projects and select the intended registered project. Every call requires that project; never infer it from another chat. Use storybook_list_tools for actual upstream schemas. prototype_inspect without session_id is INITIAL state only. For current browser state, list sessions and identify the intended window, then inspect its explicit session_id; inspect freshness and never substitute another session. These are read-only tools, not UI automation or final business acceptance.")
     readonly = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
+
+    @server.tool(annotations=readonly)
+    def prototype_documentation(project: str, source_commit: str, requirement_id: str | None = None, page_id: str | None = None) -> dict:
+        """Read explicitly registered, digest-checked documentation without a browser. Requires exact source commit. No requirement means persistent notes only. Draft metadata is preserved; never indicates approval."""
+        return read_documentation(project, source_commit, requirement_id, page_id)
 
     @server.tool(annotations=readonly)
     def prototype_list_projects() -> dict:
@@ -141,10 +190,16 @@ def main():
     registration.add_argument("--project", required=True)
     registration.add_argument("--storybook-url", required=True)
     registration.add_argument("--inspection-url", required=True)
+    documentation = sub.add_parser('register-documentation')
+    documentation.add_argument('--project', required=True)
+    documentation.add_argument('--index', required=True)
     args = parser.parse_args()
     if args.action == "register":
         register(args.project, args.storybook_url, args.inspection_url)
         print(f"Registered prototype project: {args.project}")
+    elif args.action == 'register-documentation':
+        register_documentation(args.project, args.index)
+        print(f'Registered documentation for: {args.project}')
     else:
         create_server().run(transport="stdio")
 

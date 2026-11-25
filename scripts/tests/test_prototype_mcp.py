@@ -13,6 +13,25 @@ spec.loader.exec_module(module)
 
 
 class PrototypeMcpTests(unittest.TestCase):
+    def test_documentation_exact_version_digest_and_requirement_isolation(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SINGULARITY_PROTOTYPE_CONFIG": str(Path(tmp) / 'projects.json')}):
+            module.register('alpha','http://localhost:6006/mcp','http://localhost:6007/mcp')
+            index = {'schemaVersion': 1, 'version': {'projectId':'uuid-a','sourceCommit':'a'*40,'dirty':True}, 'pages':[{'id':'home'}],
+                     'requirements':[{'id':'A'},{'id':'B'}], 'annotations':[
+                         {'key':'A/1','requirementId':'A','pageId':'home','status':'active','lifetime':'requirement'},
+                         {'key':'B/1','requirementId':'B','pageId':'home','status':'active','lifetime':'persistent'}]}
+            path = Path(tmp)/'index.json'; path.write_text(json.dumps(index),encoding='utf-8')
+            module.register_documentation('alpha',path)
+            self.assertEqual([n['key'] for n in module.read_documentation('alpha','a'*40,'A')['annotations']],['A/1'])
+            self.assertEqual([n['key'] for n in module.read_documentation('alpha','a'*40)['annotations']],['B/1'])
+            self.assertTrue(module.read_documentation('alpha','a'*40)['version']['dirty'])
+            for commit, req, page in [('b'*40,'A',None),('a'*40,'C',None),('a'*40,'A','missing')]:
+                with self.assertRaises(ValueError): module.read_documentation('alpha',commit,req,page)
+            module.register('alpha','http://localhost:6008/mcp','http://localhost:6009/mcp')
+            module.read_documentation('alpha','a'*40,'A')
+            path.write_text(json.dumps({**index,'pages':[]}),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'changed'): module.read_documentation('alpha','a'*40,'A')
+
     def test_explicit_projects_preserved_and_reload_without_restart(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SINGULARITY_PROTOTYPE_CONFIG": str(Path(tmp) / "projects.json")}):
             self.assertEqual(module.load_projects(), {})

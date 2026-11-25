@@ -19,7 +19,8 @@ async def check(args):
         async with ClientSession(read, write) as session:
             await session.initialize()
             tools = (await session.list_tools()).tools
-            assert len(tools) == 6
+            assert len(tools) == 7
+            assert any(tool.name == 'prototype_documentation' for tool in tools)
             async def call(name, **kwargs):
                 result = await session.call_tool(name, kwargs)
                 assert not result.isError, result

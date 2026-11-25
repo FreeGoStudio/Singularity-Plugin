@@ -20,6 +20,8 @@
 
 ## AI 使用顺序
 
+固定版本标注与文档索引可通过 `prototype_documentation` 离线读取，需先显式登记索引并传入精确 source_commit；文件摘要变化会拒绝读取，不自动跟随最新版本。操作与三种模式接线见 [原型标注](prototype-annotations.md)。实时会话检查仍按下列顺序。
+
 - `prototype_list_projects`：确认本轮项目键；不要跨项目自动选择。
 - `storybook_list_tools(project)`：获取真实可调用工具的参数 Schema。再用 `storybook_call(project, tool, arguments)` 调用 `get-storybook-story-instructions`，查询已知组件文件关联的 Story，并获得预览链接。组件路径和 Story ID 取实际项目证据。
 - `prototype_list_pages(project)`：发现页面 ID。`prototype_inspect(project, page_id)` 返回结构、组件契约、场景/交互声明及初始状态。

@@ -30,11 +30,11 @@
       "source": "README.md",
       "source_sha256_lf": "06e84d6680f6725361ad82cb7b5bc0897210b81eb0490927ce3eb9accaf71ba7",
       "status": "adapted",
-      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。 2026-11-19 双插件包装与共享运行时接入。 2026-11-19 WBS/全面核验归平台 AI，客户端限任务执行。",
+      "reason": "改为本插件入口、忽略规则和新模式安装使用说明。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。 2026-11-19 双插件包装与共享运行时接入。 2026-11-19 WBS/全面核验归平台 AI，客户端限任务执行。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "README.md",
-          "sha256_lf": "8446c889ecb3065dc23c7198d1773e5cf3496c42d1440607b2cbd02ee306e3d1"
+          "sha256_lf": "91283fb8dffa5d9908129e1a932c1431184645a52a72c25c7c86c4d4c28f5cfa"
         }
       ]
     },
@@ -46,31 +46,31 @@
       "targets": [
         {
           "path": "examples/storybook-todolist/README.md",
-          "sha256_lf": "3a2f59cb765cdb4a6e6829824f1bccb0750b236620fd34d24fb9328bb367ac1b"
+          "sha256_lf": "56cb3d249d7c12857992090042ea59dbd38d26414fb378b21bf21a207ae75a71"
         }
       ]
     },
     {
       "source": "examples/storybook-todolist/prototype/.gitignore",
       "source_sha256_lf": "7546b191c188b843092e6dde76efb9671f8d66223b0f201311f462db3743c0d4",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/.gitignore",
-          "sha256_lf": "7546b191c188b843092e6dde76efb9671f8d66223b0f201311f462db3743c0d4"
+          "sha256_lf": "8297339111cc8065ca2bb31d409c93871c3f3f867eea55933d23925228b74040"
         }
       ]
     },
     {
       "source": "examples/storybook-todolist/prototype/apps/settings/.storybook/main.js",
       "source_sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/apps/settings/.storybook/main.js",
-          "sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3"
+          "sha256_lf": "17f041821a13ad0ec428e66963460a483e291528cd70e5b46d01b7889038dfc0"
         }
       ]
     },
@@ -89,24 +89,24 @@
     {
       "source": "examples/storybook-todolist/prototype/apps/settings/src/Application.stories.js",
       "source_sha256_lf": "7220c87eca26fd5aa003fe067b79a7fcb9d675d0fe1f18ace9451074f6f0d0ae",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/apps/settings/src/Application.stories.js",
-          "sha256_lf": "7220c87eca26fd5aa003fe067b79a7fcb9d675d0fe1f18ace9451074f6f0d0ae"
+          "sha256_lf": "8b317e4f2edea56acd182bcd533288b585b935b0fe12ac63075ebd4cddcea52e"
         }
       ]
     },
     {
       "source": "examples/storybook-todolist/prototype/apps/todo/.storybook/main.js",
       "source_sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/apps/todo/.storybook/main.js",
-          "sha256_lf": "1249e3d25414dc53e82e7730fdb7afda7be6cfb558aee54b14380dc9c1e925a3"
+          "sha256_lf": "17f041821a13ad0ec428e66963460a483e291528cd70e5b46d01b7889038dfc0"
         }
       ]
     },
@@ -125,12 +125,12 @@
     {
       "source": "examples/storybook-todolist/prototype/apps/todo/src/Application.stories.js",
       "source_sha256_lf": "46fd818dfe58ac0c967d0310e381e56e92030f68b23eeb2ed024e984798e40fe",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/apps/todo/src/Application.stories.js",
-          "sha256_lf": "46fd818dfe58ac0c967d0310e381e56e92030f68b23eeb2ed024e984798e40fe"
+          "sha256_lf": "c5a81c670498b5b4c07f865330c4caff6ab30dbfe4f01a2fca178fbfb16f3c69"
         }
       ]
     },
@@ -149,24 +149,24 @@
     {
       "source": "examples/storybook-todolist/prototype/package-lock.json",
       "source_sha256_lf": "2e64380b9a5a4a472bfab525e6ea11f6ffffc00c84aa3e71336b8e504b6e2b17",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/package-lock.json",
-          "sha256_lf": "2e64380b9a5a4a472bfab525e6ea11f6ffffc00c84aa3e71336b8e504b6e2b17"
+          "sha256_lf": "b98559f70458d83efe019ec8a75579ddf15664aef5f7445eccfd18be6ae1e43d"
         }
       ]
     },
     {
       "source": "examples/storybook-todolist/prototype/package.json",
       "source_sha256_lf": "a44772068b88986f1ecefc4c2c726a2858e6b86899b3a27add95bc9bcba77034",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/package.json",
-          "sha256_lf": "a44772068b88986f1ecefc4c2c726a2858e6b86899b3a27add95bc9bcba77034"
+          "sha256_lf": "b060a2a3580a834a6e133a7a129b5f74cec5278d034bfff446e4b6ad86c013ec"
         }
       ]
     },
@@ -293,12 +293,12 @@
     {
       "source": "examples/storybook-todolist/prototype/scripts/build.mjs",
       "source_sha256_lf": "760221c9420b0e0238f76b2a9cb92ff06fa4dddf9c44b0b0e993814c564c3e2c",
-      "status": "copied",
-      "reason": "直接迁入，保留原行为与内容。",
+      "status": "adapted",
+      "reason": "直接迁入，保留原行为与内容。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "examples/storybook-todolist/prototype/scripts/build.mjs",
-          "sha256_lf": "760221c9420b0e0238f76b2a9cb92ff06fa4dddf9c44b0b0e993814c564c3e2c"
+          "sha256_lf": "053b1340d97c968d78fd4ae6811a75bb795bedb094210b588624aec47b67d098"
         }
       ]
     },
@@ -391,11 +391,11 @@
       "source": "skills/prd/SKILL.md",
       "source_sha256_lf": "599b7d4f226bbbf2a32277a8da8e095a6331908794c0d050c4f1c88685680014",
       "status": "adapted",
-      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。 2026-11-19 双插件包装与共享运行时接入。 2026-11-19 WBS/全面核验归平台 AI，客户端限任务执行。",
+      "reason": "复用业务方法，移除 HTML 阶段冲突并适配当前项目协议和资料格式。；SING-18 补充需求分支、隔离工作目录与固定审查输入流程。 2026-11-19 接入插件原型 MCP 与项目侧结构/状态模板，保留已有迁移能力。 2026-11-19 双插件包装与共享运行时接入。 2026-11-19 WBS/全面核验归平台 AI，客户端限任务执行。；2026-11-25 接入共享原型标注、自动文档与固定索引。",
       "targets": [
         {
           "path": "skills/prd/SKILL.md",
-          "sha256_lf": "0965acfc045abf97ba8231dbd5612c55140173007863c9694a0bb859cfa21c6f"
+          "sha256_lf": "2442fbd70a05a993a8f5bb8bfddcfa053e0775e68657cf602ceb674303eb86a1"
         }
       ]
     },

@@ -42,7 +42,7 @@ def check():
             assert not config['mcp_servers'][old].get('enabled',True)
     registry = Path(os.environ.get('SINGULARITY_PROTOTYPE_CONFIG',home/'singularity-prototypes.json'))
     if registry.exists():
-        urls = {value for project in json.loads(registry.read_text(encoding='utf-8'))['projects'].values() for value in project.values()}
+        urls = {value for project in json.loads(registry.read_text(encoding='utf-8'))['projects'].values() for value in project.values() if isinstance(value, str) and value.startswith(('http://', 'https://'))}
         assert not any(entry.get('enabled',True) and entry.get('url') in urls for name,entry in config['mcp_servers'].items() if name not in definitions)
     print(json.dumps({'passed':True,'version':version,'enabledPlugins':['singularity-requirements','singularity-development'],'sharedMcpServers':list(definitions),'duplicateRegistrations':0}))
 

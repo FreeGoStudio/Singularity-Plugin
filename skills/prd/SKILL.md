@@ -34,13 +34,15 @@ PRD 和原型阶段不依赖业务系统代码仓库，不要求产品经理取�
 | 编写、更新或替换需求文档 | 读取 [文档编写](references/stage-writing.md) 与 [输出与项目契约](references/output-artifacts.md)；按等级仅加载对应模板，不因写文档加载原型生成流程。 |
 | 制作或迭代原型 | 读取 [原型制作、验证与交付](references/stage-prototype.md)，先满足既有 PRD 推送、审查采用与固定 SHA 前置，再按实际协议生成及验证。 |
 | 查询原型结构或当前画面 | 读取 [原型 MCP](references/prototype-mcp.md)；涉及界面标注和自动文档时再读 [原型标注](references/prototype-annotations.md)。 |
-| 提交 PRD／原型审查 | 读取 [需求分支与固定审查输入](references/requirement-branches.md)，遵守下方审查与推送边界。 |
+| 提交 PRD／原型审查或查询已有 PRD 审查 | 读取 [需求分支与固定审查输入](references/requirement-branches.md)，遵守下方审查与推送边界；PRD 结果通过现有 MCP 在对话中展示，仅查询不触发写入。 |
 | 独立交付已有固定包 | 使用 [prototype-publish](../prototype-publish/SKILL.md)，复用固定包及其交付约束。 |
 | 交给 WBS／开发或处理其反馈 | 读取 [交接与反馈](references/stage-handoff.md)；WBS 和全面代码差距核验归平台 AI，业务实现归 Singularity开发。 |
 
 业务项目复用其需求分支与独立工作目录，说明精确路径。技能目录不作为业务源码仓库；技术验收示例可按用户授权保存在技能仓库 examples 中，明确是隔离演示而非已交付业务项目。
 
 ## 审查、平台与结果边界
+
+PRD 文档审查默认通过现有 `get_requirement_review` 按项目、需求和固定 SHA 获取结果，取得运行后按 `run_id` 精确跟进，并直接在对话中展示版本、结论与问题详情。提交并检查时持续跟进至终态或实际阻塞，适时报告进度；仅查询不自动推送、重审、改文档或采用合并。具体状态、异常及采用核对按 [PRD 审查查询与对话展示](references/requirement-branches.md#prd-审查查询与对话展示) 执行。链接只供追溯，不要求用户去 Plane 查看结果；只有账号授权、人工豁免等确需人工操作时才引导进入 Plane，不代签人工批准。本规则不扩展到 WBS 或原型人工评审。
 
 用户明确提交 PRD／原型审查时，先按 [需求分支与固定审查输入](references/requirement-branches.md) 提交该需求文件、推送需求分支并由平台读回固定 SHA；无需先合并 main。普通保存或本地提交不自动推送；用户要求制作或迭代原型时，先执行上述 PRD 推送前置流程。草稿推送后查询 AI 验收运行，不把输入就绪视为通过；按引用流程采用固定版本后才能作为正式原型依据。
 

@@ -34,7 +34,7 @@
 
 模拟时间、网络、设备选择、场景切换和调试日志放入 Storybook Manager 的独立评审面板。面板通过当前 Story 的消息通道驱动原有模拟行为，切换 Story 或窗口时绑定正确实例。Canvas iframe 与独立业务预览直接渲染业务页面，禁止在它们的 DOM 中挂载评审控件，即使默认折叠或 CSS 隐藏。产品自身的提示、弹窗及正常操作仍随状态变化显示。
 
-默认 AI 读取入口指向业务预览。给采集器传入业务根节点；对初始结构、当前会话 snapshot、组件、动作、状态和文档索引按业务契约选取字段，避免序列化整个模拟器状态。DOM 读取及截图定位业务根节点或纯业务 iframe，排除 Manager、评审面板及标注工具。评审操作只有明确要求时才通过单独入口访问。
+默认 AI 读取入口指向业务预览。插件的 stories-preview 默认返回业务 iframe；显式查看评审面板时为 storybook_call 传 review_panel=true。给采集器传入业务根节点；对初始结构、当前会话 snapshot、组件、动作、状态和文档索引按业务契约选取字段，避免序列化整个模拟器状态。DOM 读取及截图定位业务根节点或纯业务 iframe，排除 Manager、评审面板及标注工具。评审操作只有明确要求时才通过单独入口访问。
 
 验收时在面板执行一个可观察的模拟操作（如断网），核对当前业务画面出现预期反馈。在面板打开时分别检查初始与当前会话 MCP、直接读取的 DOM 及实际截图，确认其中只呈现业务内容。再单独打开业务预览，核对初始画面与正常业务交互。模拟操作仍可用、业务反馈可读、评审控件及测试参数均未进入默认采集，三项分别取证。
 
@@ -46,8 +46,8 @@
 
 1. 将缺少的模块放入对应的项目目录，项目侧按已锁版本添加 `@modelcontextprotocol/sdk` 与 `zod` 依赖。
 2. 预览启动时调用 `createPreviewJson(projectRoot)` 与 `createPreviewMcp(projectRoot, port)`；HTTP 路由先分别委派给它们，返回 true 就停止，不进入静态文件逻辑。监听本机回环地址。
-3. 业务入口 HTML 注入 `link[data-prototype-json]`、`#prototype-ai-json` 和 `#prototype-ai-status`，链接为该页面 `/api/prototype.json?page=...`，页 ID 应正确 URL/HTML 转义。JSON 链接保留为人工检查和降级入口。
-4. 浏览器 runtime 建立后调用 `createInspection(root, () => runtime.snapshot())`；首屏、每次 render/state 更新及场景切换后调用 `publish()`，不只依赖点击事件。保持每窗口独立会话，密码等敏感数据不得进入状态快照；模板只自动遮蔽密码控件值，项目状态中的敏感字段需在快照源剔除。
+3. 业务入口 HTML 注入 `link[data-prototype-json]`、`#prototype-ai-json` 和 `#prototype-ai-status`，链接为该页面 `/api/prototype.json?page=...`，页 ID 应正确 URL/HTML 转义。默认仅注入不可见的 link 元数据；显式阅读模式再呈现可见链接和状态。适配模板采集器，使其能通过 link 启动并在没有可见状态元素时同步。
+4. 初始页面、各场景和会话写入/读取均按项目业务契约投影，模板中的原始 page 和 snapshot 须按实际模型适配。浏览器 runtime 建立后调用 `createInspection(businessRoot, () => businessSnapshot())`；首屏、每次 render/state 更新及场景切换后调用 `publish()`，不只依赖点击事件。保持每窗口独立会话，密码等敏感数据不得进入状态快照；模板只自动遮蔽密码控件值，项目状态中的敏感字段需在快照源剔除。
 5. 构建并验证：MCP 初始化与工具发现、结构/组件/动作、两个窗口的独立状态、场景切换与弹窗、密码遮蔽、无效/过期会话，以及服务不可达时的明确错误。只记录实际执行结果。
 
 默认会话 30 分钟未同步过期、最多 100 个，重启服务清空；快照来自本地原型，不调用真实激活或支付。模板不是平台部署服务，静态包发布不会自动获得 MCP 后端。

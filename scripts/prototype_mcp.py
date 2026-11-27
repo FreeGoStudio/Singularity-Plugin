@@ -11,12 +11,43 @@ import os
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 STORYBOOK_READ_TOOLS = {
     "get-storybook-story-instructions", "stories-find-by-component",
     "stories-preview", "stories-changed", "docs-list", "docs-show", "docs-show-story",
 }
+
+
+def canvas_url(manager_url):
+    parts = urlsplit(manager_url)
+    query = parse_qsl(parts.query, keep_blank_values=True)
+    route = dict(query).get("path", "")
+    if parts.scheme not in {"http", "https"} or not route.startswith("/story/"):
+        return manager_url
+    story = route.removeprefix("/story/")
+    if not story or "/" in story:
+        return manager_url
+    canvas = urlsplit(urljoin(manager_url, "iframe.html"))
+    params = [("id", story), ("viewMode", "story")]
+    params.extend((k, v) for k, v in query if k in {"args", "globals"})
+    return urlunsplit(canvas._replace(query=urlencode(params), fragment=""))
+
+
+def use_canvas_previews(result):
+    if result.isError or not isinstance(result.structuredContent, dict):
+        return result
+    replacements = {}
+    for story in result.structuredContent.get("stories", []):
+        url = story.get("previewUrl")
+        if isinstance(url, str):
+            replacements[url] = canvas_url(url)
+            story["previewUrl"] = replacements[url]
+    for item in result.content:
+        if item.type == "text":
+            for source in sorted(replacements, key=len, reverse=True):
+                item.text = item.text.replace(source, replacements[source])
+    return result
 
 
 def config_path():
@@ -171,14 +202,15 @@ def create_server():
         return {"tools": [t.model_dump(mode="json", exclude_none=True) for t in tools if t.name in STORYBOOK_READ_TOOLS], "otherTools": [t.name for t in tools if t.name not in STORYBOOK_READ_TOOLS]}
 
     @server.tool(annotations=readonly)
-    async def storybook_call(project: str, tool: str, arguments: dict) -> CallToolResult:
-        """Call an actual Storybook read tool using its discovered schema (instructions, component lookup, preview links, changed stories or docs). Preserves structured content and error flags. Does not forward mutation or test tools."""
+    async def storybook_call(project: str, tool: str, arguments: dict, review_panel: bool = False) -> CallToolResult:
+        """Call an actual Storybook read tool using its discovered schema (instructions, component lookup, preview links, changed stories or docs). Story previews open the canvas by default; set review_panel for the original Storybook Manager link. Does not forward mutation or test tools."""
         if tool not in STORYBOOK_READ_TOOLS:
             raise ValueError("Not a supported Storybook read tool; call storybook_list_tools")
         tools = await upstream(project, "storybook", "list_tools")
         if tool not in {t.name for t in tools}:
             raise ValueError("Tool unavailable on this Storybook server")
-        return await upstream(project, "storybook", "call_tool", name=tool, arguments=arguments)
+        result = await upstream(project, "storybook", "call_tool", name=tool, arguments=arguments)
+        return use_canvas_previews(result) if tool == "stories-preview" and not review_panel else result
 
     return server
 

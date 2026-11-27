@@ -30,6 +30,14 @@
 
 官方 docs 工具与框架有关；HTML 项目可能没有组件 manifest，不能宣称 `docs-show` 可用。插件只转发已列出的查询、预览与文档工具，不转发测试执行或变更工具；`otherTools` 仅列出未转发名称。官方 MCP 的资源型交互面板未通过本入口代理，返回预览链接可在浏览器打开。实际交互验证仍使用浏览器，不用结构快照代替 UI 操作或人工验收。
 
+## 评审面板与业务画面
+
+模拟时间、网络、设备选择、场景切换和调试日志放入 Storybook Manager 的独立评审面板。面板通过当前 Story 的消息通道驱动原有模拟行为，切换 Story 或窗口时绑定正确实例。Canvas iframe 与独立业务预览直接渲染业务页面，禁止在它们的 DOM 中挂载评审控件，即使默认折叠或 CSS 隐藏。产品自身的提示、弹窗及正常操作仍随状态变化显示。
+
+默认 AI 读取入口指向业务预览。给采集器传入业务根节点；对初始结构、当前会话 snapshot、组件、动作、状态和文档索引按业务契约选取字段，避免序列化整个模拟器状态。DOM 读取及截图定位业务根节点或纯业务 iframe，排除 Manager、评审面板及标注工具。评审操作只有明确要求时才通过单独入口访问。
+
+验收时在面板执行一个可观察的模拟操作（如断网），核对当前业务画面出现预期反馈。在面板打开时分别检查初始与当前会话 MCP、直接读取的 DOM 及实际截图，确认其中只呈现业务内容。再单独打开业务预览，核对初始画面与正常业务交互。模拟操作仍可用、业务反馈可读、评审控件及测试参数均未进入默认采集，三项分别取证。
+
 ## 项目侧模板
 
 随插件分发的 [MCP 适配器](../assets/prototype-inspection/scripts/preview-mcp.mjs)、[JSON 与会话存储](../assets/prototype-inspection/scripts/preview-json.mjs)、[浏览器采集器](../assets/prototype-inspection/packages/protocol/inspection.mjs) 来自已验证的结构化协议原型。它们依赖项目现有 `packages/protocol/model.mjs` 的 `loadModel`、`schema.mjs` 的 `validateValue`、页面 stateSchema/defaultState/nodes、组件契约，以及运行时 `snapshot()`。先核对接口，不覆盖已有文件；旧 prototype.yaml 或其他运行时不能直接套用。

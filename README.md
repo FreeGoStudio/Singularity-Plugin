@@ -7,7 +7,9 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.19**。
+当前两个插件及共享运行时版本为 **0.4.20**。
+
+0.4.20 约定 Storybook 独立评审面板承载模拟操作，开发默认采集业务画面、结构与反馈。
 
 0.4.19 明确 PRD 审查通过现有 MCP 按固定 SHA 与运行查询，在对话中展示结果；保留仅查询、异常重试与采用授权边界。[验证说明](docs/prd-review-display-verification.md)。
 

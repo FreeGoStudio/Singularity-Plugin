@@ -14,7 +14,8 @@ function Panel() {
   const emit = useChannel({[DATA]: value => {if(value.storyId === storyId) setData(previous=>({...previous,...value}));}},[storyId]);
   useEffect(()=>{setData(null);emit('singularity/annotations/query',{storyId,options:{target:'storybook-preview-iframe'}});},[storyId]);
   if (!data?.active) return h('p', null, '在工具栏开启界面标注');
-  return h('div', { style: { padding: 12 } }, data.doc.annotations.map((note, i) => h('div', { key: note.key },
+  return h('div', { role: 'region', 'aria-label': '界面标注列表', tabIndex: 0,
+    style: { height: '100%', boxSizing: 'border-box', overflowY: 'auto', padding: 12 } }, data.doc.annotations.map((note, i) => h('div', { key: note.key },
     h('button', { 'aria-pressed': data.selected === note.key, onClick: () => emit(SELECT, { options:{target:'storybook-preview-iframe'}, storyId, key: note.key }) }, `${i+1}. ${note.title || note.id}`),
     h('p', null, note.description), h('small', null, data.diagnostics?.find(d => d.key === note.key)?.status || ''))));
 }

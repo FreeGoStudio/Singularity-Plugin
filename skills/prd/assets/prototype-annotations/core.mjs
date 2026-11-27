@@ -1,5 +1,20 @@
 // Pure, serializable projection of the existing requirement package. No business state.
 export const annotationVersion = 1;
+// Only explicit scene/Story associations are navigable; IDs are never guessed.
+export function withStoryScenes(doc, stories = [], scenarioStories = {}) {
+  const matches = stories.filter(s => {
+    const spec = s.parameters?.prototypeDocumentation;
+    const pageId = spec?.index?.pages.find(p => p.target === spec.target && p.storyId === s.id)?.id || spec?.pageId;
+    return spec?.target === doc.target && pageId === doc.id;
+  });
+  const states = doc.states.length ? doc.states.map(scene => {
+    const candidates = matches.filter(s => s.parameters.prototypeDocumentation.scenarioId === scene.id);
+    const storyId = scenarioStories[scene.id] || (candidates.length === 1 ? candidates[0].id : undefined);
+    return { ...scene, ...(storyId ? { storyId } : {}) };
+  }) : matches.length ? matches.map(s => ({ id: s.id, title: s.name, storyId: s.id }))
+    : doc.storyId ? [{ id: doc.storyId, title: doc.title || doc.storyId, storyId: doc.storyId }] : [];
+  return { ...doc, states };
+}
 const fail = message => { throw new Error(message); };
 export function validateAnnotations(bundle) {
   const { manifest, annotations } = bundle;

@@ -49,13 +49,27 @@ export function mountAnnotations({ root, documentation, panel, onSelect = () => 
     destroy() { disposed = true; cancelAnimationFrame(scheduled); observer.disconnect(); resize.disconnect(); window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); host.remove(); if (panel) panel.replaceChildren(); } };
 }
 
-export function renderDocumentation(container, doc, { storyHref } = {}) {
+export function renderDocumentation(container, doc, { storyHref, onOpenScene, onOpenStory } = {}) {
   container.replaceChildren(); container.append(element('h1', doc.title), element('p', `${doc.target} · ${doc.route}`), element('p', `${doc.version.dirty || doc.version.sourceCommit === 'UNBOUND_LOCAL' ? '本地草稿，未固定交付 · ' : ''}源码版本 ${doc.version.sourceCommit}`));
   const section = (title, values, render = value => element('pre', JSON.stringify(value, null, 2))) => {
     container.append(element('h2', title)); if (!values.length) container.append(element('p', '未声明')); else values.forEach(value => container.append(render(value)));
   };
-  if (doc.storyId && storyHref) { const a = element('a', '打开对应原型'); a.href = storyHref(doc.storyId); container.append(a); }
-  section('状态目录', doc.states, value => element('p', value.title || value.id));
+  const storyLink = (label, id) => {
+    const link = element('a', label); link.href = storyHref(id);
+    if (onOpenStory) link.onclick = event => { if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onOpenStory(id); } };
+    return link;
+  };
+  if (doc.storyId && storyHref) container.append(storyLink('打开对应原型', doc.storyId));
+  section('原型场景', doc.states, scene => {
+    const row = element('p'), label = scene.title || scene.id;
+    if (scene.storyId && storyHref) {
+      row.append(storyLink(label, scene.storyId));
+    } else if (onOpenScene) {
+      const button = element('button', label); button.type = 'button';
+      button.onclick = () => onOpenScene(scene, doc); row.append(button);
+    } else row.append(element('span', label), element('small', ' · 尚未配置场景入口'));
+    return row;
+  });
   section('设计参数', Object.entries(doc.parameters || {}));
   section('界面标注', doc.annotations, note => { const e = element('article'); e.append(element('h3', note.title || note.id), element('p', note.description || ''), element('small', `${note.key} · ${note.target?.element_id || '页面说明'}`)); return e; });
   section('已声明交互', Object.entries(doc.interactions || {}));
@@ -68,7 +82,7 @@ export function renderDocumentation(container, doc, { storyHref } = {}) {
   section('诊断', doc.diagnostics || []);
 }
 
-export function mountReadingModes(root, documentation, { container = document.body } = {}) {
+export function mountReadingModes(root, documentation, { container = document.body, onOpenScene } = {}) {
   const host = element('div'); host.dataset.annotationReader = ''; const shadow = host.attachShadow({ mode: 'open' });
   const style = element('style'); style.textContent = ':host{font:14px/1.5 system-ui}nav{position:fixed;right:16px;top:12px;z-index:2147483001;display:flex;gap:6px}button{font:inherit;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:#173e72;color:white}aside{position:fixed;right:16px;top:56px;max-height:65vh;overflow:auto;width:290px;background:white;border:1px solid #bac7d5;padding:12px;z-index:2147483001}aside button{display:block;margin:5px 0}article{border-bottom:1px solid #ddd;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.docs{position:fixed;inset:54px 16px 16px;background:white;color:#172033;padding:24px;overflow:auto;z-index:2147483001}';
   const nav = element('nav'), panel = element('aside'), docs = element('section'); docs.className = 'docs'; docs.hidden = true; panel.hidden = true;
@@ -77,6 +91,7 @@ export function mountReadingModes(root, documentation, { container = document.bo
   const buttons = new Map();
   function setMode(value) { mode = value; overlay.setEnabled(mode === 'annotation'); docs.hidden = mode !== 'documentation'; for (const [key, button] of buttons) button.setAttribute('aria-pressed', String(key === mode)); }
   for (const [key, label] of [['preview', '纯原型'], ['annotation', '界面标注'], ['documentation', '文档']]) { const b = element('button', label); b.onclick = () => setMode(key); nav.append(b); buttons.set(key, b); }
-  renderDocumentation(docs, documentation); setMode('preview');
-  return { setMode, update(doc, state) { overlay.update(doc, state); renderDocumentation(docs, doc); }, destroy() { overlay.destroy(); host.remove(); } };
+  const options = { onOpenScene: onOpenScene && (async (scene, doc) => { await onOpenScene(scene, doc); setMode('preview'); }) };
+  renderDocumentation(docs, documentation, options); setMode('preview');
+  return { setMode, update(doc, state) { overlay.update(doc, state); renderDocumentation(docs, doc, options); }, destroy() { overlay.destroy(); host.remove(); } };
 }

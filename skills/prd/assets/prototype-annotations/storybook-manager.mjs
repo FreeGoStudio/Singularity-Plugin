@@ -20,7 +20,7 @@ function DocumentationPanel() {
   const data = useAnnotationData();
   const container = useRef(null);
   useEffect(() => {
-    if (data?.doc) renderDocumentation(container.current, data.doc);
+    if (data?.doc) renderDocumentation(container.current, data.doc, { storyHref: id => `?path=/story/${encodeURIComponent(id)}` });
   }, [data?.doc]);
   if (!data?.doc) return h('p', null, '当前 Story 暂无文档');
   return h('section', { ref: container, role: 'region', 'aria-label': '当前原型文档', tabIndex: 0,

@@ -1,13 +1,13 @@
 {
   "sourceRepository": "ai-native-workbench",
   "sourcePath": "platform/templates/prototype/packages/prototype-annotations",
-  "commit": "af67b4a006a937fdb4c98650f2982eeedf9271d2",
+  "commit": "a2473b6bcc78949cb29a257696f69929d00a3697",
   "sha256": {
-    "core.mjs": "9b2f871e06d2e1eac53b779639a9e4eb58ee249fbff4943a30797a44241d64de",
-    "browser.mjs": "578c0eb51aa6f9f1ba53048d8eea8575500a3510ecb3c243169bc8643e5cc5b0",
+    "core.mjs": "52e385795f294c12873ded7aed5d07dfabfd6a5cbabca3987a12253a006e25e6",
+    "browser.mjs": "d94ed043c2080aafaae4323f6c7c9c2cd950ee44ad65cda5acdb73a8ba5ef7b8",
     "load.mjs": "21f1b56cbe3d49f9b35ea1d83fddbef8a36c0419169b74cf480c6ee02cec6e4b",
-    "storybook-preview.mjs": "0206e16ec671ecb0252d734d9ae60e74878aea548799059b926c5886f3820df0",
-    "storybook-manager.mjs": "0fc07e00cbef07b98af9746a52b53999f06651e1b71f97ec8d3ff5b0a0adb701",
-    "storybook-docs.mjs": "19402c61b9aa9654ede8fdf5d3ab1af5aa82e81fe1893de68511b3d034fc2ace"
+    "storybook-preview.mjs": "9cbbf027886ce7f886a67bd747357bdf2089f9459bf436c8bf0ff5269f1bbbdf",
+    "storybook-manager.mjs": "6db2fdd217791e9b92ff72e67070d8a40dc8bd5bbd2826d69d9a227e8c17f025",
+    "storybook-docs.mjs": "afd06de8abcbf091a55b23249751a7bd62187ac190fe750c221ea85b88147073"
   }
 }

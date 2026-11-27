@@ -27,7 +27,13 @@
 2. `.storybook/manager.js` 导入项目的 `packages/prototype-annotations/storybook-manager.mjs`。
 3. preview 注册 `withAnnotations` decorator，启用 `autodocs` 并设置 `docs.page: PrototypeDocs`。两个导出分别来自 storybook-preview.mjs 与 storybook-docs.mjs；Docs 插件沿用项目已锁配置。
 4. 页面 Story 的 `parameters.prototypeDocumentation` 提供 `{index, pageId, target, requirementId}`。所有值来自实际索引和需求；保持原 Story ID。展示状态复用已有 Story/场景，连续流程不拆散。设计参数仅显式 `argTypes.<字段>.designParameter: true` 的字段进入文档。
-5. 独立入口复用 `mountReadingModes(root, documentation)`，页面/状态变化调用 update，销毁时 destroy。新版结构化模板已经接好；旧项目按已有运行时接线，不覆盖整套 SDK。
+5. 独立入口复用 `mountReadingModes(root, documentation, { onOpenScene })`。回调接收 `(scene, doc)`，使用已有运行时加载 `doc.id` 页面及 `scene.id` 场景；成功后自动返回纯原型。页面/状态变化调用 update，销毁时 destroy。新版结构化模板已经接好；旧项目按已有运行时接线，不覆盖整套 SDK。
+
+### 原型场景入口
+
+文档中的“原型场景”复用实际场景，不能把所有条目连到默认 Story。Storybook 每个场景 Story 设置 `parameters.prototypeDocumentation.scenarioId`，同页面共用 `scenarioStories: {场景ID: 实际StoryID}` 映射，让 Docs 与侧边文档面板均可打开对应 Story。实际 ID 从项目 Storybook 索引核对，不从名称猜测。没有模型场景时，Docs 列出当前页面已关联的 Stories；跨页面与跨 Target 不混用映射。
+
+Docs 使用 Storybook 场景选择事件切换，避免在预览 iframe 中嵌套打开管理页面。独立入口必须接入上面的 `onOpenScene`，点击加载完整场景而非只改状态字段；连续流程使用已有可复现场景或流程入口，不为目录拆散流程。生成交付前逐项点击核验页面与状态；缺少入口时显示“尚未配置场景入口”，不得用默认页充当成功跳转。插件重装不自动改写历史项目或已发布固定包，既有原型需核对后更新模块与接线并重新构建。
 
 纯原型默认无标注。Canvas 内开关通过 channel，不重置业务状态；Docs 自动聚合源数据，Docs 中的 Story 不挂标注层。无可解析交互声明显示“未声明”，不从截图或文字猜测完整状态机。
 

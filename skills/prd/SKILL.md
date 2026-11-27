@@ -38,7 +38,7 @@ PRD 和原型阶段不依赖业务系统代码仓库，不要求产品经理取�
 | 独立交付已有固定包 | 使用 [prototype-publish](../prototype-publish/SKILL.md)，复用固定包及其交付约束。 |
 | 交给 WBS／开发或处理其反馈 | 读取 [交接与反馈](references/stage-handoff.md)；WBS 和全面代码差距核验归平台 AI，业务实现归 Singularity开发。 |
 
-制作带模拟操作的原型时，使用 Storybook Manager 的独立 REVIEW CONSOLE 面板。按[原型 MCP 的评审面板与业务画面规则](references/prototype-mcp.md#评审面板与业务画面)验证模拟联动、默认 MCP、DOM 和截图。
+制作带模拟操作的原型时，使用 Storybook Manager 的独立 评审控制台（Review Console） 面板。按[原型 MCP 的评审面板与业务画面规则](references/prototype-mcp.md#评审面板与业务画面)验证模拟联动、默认 MCP、DOM 和截图。
 
 业务项目复用其需求分支与独立工作目录，说明精确路径。技能目录不作为业务源码仓库；技术验收示例可按用户授权保存在技能仓库 examples 中，明确是隔离演示而非已交付业务项目。
 

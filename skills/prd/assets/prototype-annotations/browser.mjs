@@ -9,7 +9,6 @@ export function locateTarget(root, note, state, declaredElements) {
   if (!matches[0].getClientRects().length || getComputedStyle(matches[0]).visibility === 'hidden') return { status: 'hidden', elements: [] };
   return { status: 'located', elements: matches };
 }
-const labels = { page: '页面说明', located: '已定位', 'inactive-state': '当前状态不适用', duplicate: '目标重复', 'not-mounted': '已声明，尚未挂载', invalid: '引用不存在', unknown: '目标未出现，无法判定是否失效', hidden: '当前隐藏' };
 export function mountAnnotations({ root, documentation, panel, onSelect = () => {}, onDiagnostics = () => {} }) {
   let enabled = false, selected = null, disposed = false, scheduled = 0, state;
   const host = element('div'); host.dataset.annotationOverlay = '';
@@ -32,7 +31,7 @@ export function mountAnnotations({ root, documentation, panel, onSelect = () => 
       const match = locateTarget(root, note, state, documentation.declaredElements);
       diagnostics.push({ key: note.key, status: match.status });
       if (panel) {
-        const row = element('button', `${i + 1}. ${note.title || note.id} · ${labels[match.status]}`);
+        const row = element('button', `${i + 1}. ${note.title || note.id}`);
         row.type = 'button'; row.setAttribute('aria-pressed', String(selected === note.key)); row.onclick = () => select(note.key); panel.append(row);
         if (note.description) panel.append(element('p', note.description));
       }

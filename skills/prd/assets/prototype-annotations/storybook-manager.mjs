@@ -34,7 +34,7 @@ function Panel() {
   return h('div', { role: 'region', 'aria-label': '界面标注列表', tabIndex: 0,
     style: { height: '100%', boxSizing: 'border-box', overflowY: 'auto', padding: 12 } }, data.doc.annotations.map((note, i) => h('div', { key: note.key },
     h('button', { 'aria-pressed': data.selected === note.key, onClick: () => emit(SELECT, { options:{target:'storybook-preview-iframe'}, storyId, key: note.key }) }, `${i+1}. ${note.title || note.id}`),
-    h('p', null, note.description), h('small', null, data.diagnostics?.find(d => d.key === note.key)?.status || ''))));
+    h('p', null, note.description))));
 }
 addons.register('singularity/annotations', () => {
   addons.add('singularity/annotations/tool', { type: types.TOOL, title: '界面标注', render: () => h(Controls) });

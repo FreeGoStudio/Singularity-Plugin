@@ -8,6 +8,7 @@ export function withStoryScenes(doc, stories = [], scenarioStories = {}) {
     return spec?.target === doc.target && pageId === doc.id;
   });
   const states = doc.states.length ? doc.states.map(scene => {
+    if (scene.storyId && scene.storyArgs?.scenario) return { ...scene };
     const candidates = matches.filter(s => s.parameters.prototypeDocumentation.scenarioId === scene.id);
     const storyId = scenarioStories[scene.id] || (candidates.length === 1 ? candidates[0].id : undefined);
     return { ...scene, ...(storyId ? { storyId } : {}) };

@@ -86,7 +86,14 @@ export function renderDocumentation(container, doc, { storyHref, onOpenScene, on
   section('原型场景', doc.states, scene => {
     const row = element('p'), label = scene.title || scene.id;
     if (scene.storyId && storyHref) {
-      row.append(storyLink(label, scene.storyId));
+      if (scene.storyArgs?.scenario) {
+        const link = element('a', label);
+        const url = new URL(storyHref(scene.storyId), document.baseURI);
+        url.searchParams.set('args', 'scenario:' + scene.storyArgs.scenario);
+        link.href = url.href;
+        link.target = '_top';
+        row.append(link);
+      } else row.append(storyLink(label, scene.storyId));
     } else if (onOpenScene) {
       const button = element('button', label); button.type = 'button';
       button.onclick = () => onOpenScene(scene, doc); row.append(button);

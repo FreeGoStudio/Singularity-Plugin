@@ -1,10 +1,10 @@
 {
   "sourceRepository": "ai-native-workbench",
   "sourcePath": "platform/templates/prototype/packages/prototype-annotations",
-  "commit": "4d19ceb96bf93b700a4207f33b3d457b4457e78b",
+  "commit": "c0e5fc8f9cfadafc98490b09c4b7967b0dd17a8c",
   "sha256": {
-    "core.mjs": "52e385795f294c12873ded7aed5d07dfabfd6a5cbabca3987a12253a006e25e6",
-    "browser.mjs": "ee2a4bcd657ce5eceb4aba21ac862c60a72c345f59897d646c207b8d53630881",
+    "core.mjs": "bc6e1079df7c468977dc1a83e225cdc53f5de601c74963f4c24a31eb946f2ded",
+    "browser.mjs": "62809c0e93fa04714596d614741a0a26f9ba46d27eb43cc547a63f3f8bb493bd",
     "load.mjs": "21f1b56cbe3d49f9b35ea1d83fddbef8a36c0419169b74cf480c6ee02cec6e4b",
     "storybook-preview.mjs": "9cbbf027886ce7f886a67bd747357bdf2089f9459bf436c8bf0ff5269f1bbbdf",
     "storybook-manager.mjs": "6db2fdd217791e9b92ff72e67070d8a40dc8bd5bbd2826d69d9a227e8c17f025",

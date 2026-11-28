@@ -46,3 +46,5 @@ Docs 使用 Storybook 场景选择事件切换，避免在预览 iframe 中嵌�
 可将已核实的索引显式登记到共享 MCP：先登记连接项目，再运行 `prototype_mcp.py register-documentation --project <项目键> --index <索引绝对路径>`。`prototype_documentation(project, source_commit, requirement_id?, page_id?)` 要求精确源码版本，检查文件摘要和身份；文件重建后必须明确登记新版本，不能默默跟随最新文件。无需浏览器，也不替代实时交互验证。
 
 验证同一数据在标注、Docs、AI 中一致；切换不丢草稿或流程状态；页面和需求切换不残留；滚动/缩放后正确定位；重复、隐藏、未挂载与无法判断可区分；历史固定包不重建。结构校验与跨记录唯一性由解析器检查，浏览器负责真实定位与交互，业务一致性仍需确认。
+
+为序号标注填写 description，点击序号即在原型内显示标题和正文。有关联需求的已核实 Plane 地址时，可在标注的 plane_url 字段提供完整链接。

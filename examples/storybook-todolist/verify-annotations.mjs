@@ -22,6 +22,7 @@ try {
     await page.getByRole('button',{name:'界面标注',exact:true}).click();
     await frame.locator('[data-annotation-overlay] button').first().waitFor(); console.log(app,'overlay');
     await frame.locator('[data-annotation-overlay] button').first().click();
+    await frame.locator('[data-annotation-overlay] .detail').getByText(app === 'todo' ? '在输入框填写新待办的内容。' : '在此查看待办应用的显示设置。', {exact:true}).waitFor();
     if(app==='todo') {
       await frame.getByRole('button',{name:'统计',exact:true}).click();
       await frame.locator('[data-annotation-overlay] button').first().waitFor({state:'detached'});

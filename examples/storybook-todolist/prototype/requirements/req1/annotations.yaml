@@ -6,6 +6,7 @@
       "type": "element",
       "scope_id": "tasks",
       "title": "新增与管理待办",
+      "description": "在输入框填写新待办的内容。",
       "target": {
         "app": "todo",
         "route": "/tasks",
@@ -17,6 +18,7 @@
       "type": "element",
       "scope_id": "settings",
       "title": "跨应用显示设置",
+      "description": "在此查看待办应用的显示设置。",
       "target": {
         "app": "settings",
         "route": "/settings",

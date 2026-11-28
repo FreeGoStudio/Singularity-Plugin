@@ -16,6 +16,11 @@ export function mountAnnotations({ root, documentation, panel, onSelect = () => 
   host.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483000';
   const shadow = host.attachShadow({ mode: 'open' }); document.body.append(host);
   const style = element('style'); style.textContent = 'button{pointer-events:auto;position:absolute;background:#173e72;color:white;border:2px solid white;border-radius:50%;width:26px;height:26px;cursor:pointer}button[aria-pressed=true]{background:#9f3214}.outline{position:absolute;border:2px solid #173e72;box-sizing:border-box;pointer-events:none}'; shadow.append(style);
+  style.textContent += '.detail{position:absolute;z-index:1;pointer-events:auto;box-sizing:border-box;width:min(320px,calc(100vw - 16px));max-height:45vh;overflow:auto;padding:12px;border:1px solid #bac7d5;border-radius:6px;background:white;color:#172033;font:14px/1.5 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 3px 12px #0003}.detail p{margin:4px 0 0}';
+  function outside(event) { if (selected !== null && !event.composedPath().includes(host)) select(null); }
+  function escape(event) { if (selected !== null && event.key === 'Escape') select(null); }
+  document.addEventListener('click', outside, true);
+  document.addEventListener('keydown', escape);
   function select(key) { selected = key; const note = documentation.annotations.find(n => n.key === key); const match = note && locateTarget(root, note, state, documentation.declaredElements); match?.elements[0]?.scrollIntoView({ block: 'nearest' }); onSelect(key); refresh(); }
   function refresh() {
     scheduled = 0; if (disposed) return;
@@ -35,8 +40,26 @@ export function mountAnnotations({ root, documentation, panel, onSelect = () => 
       const rect = target.getBoundingClientRect(), outline = element('div'), badge = element('button', String(i + 1));
       outline.className = 'outline'; outline.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
       badge.style.cssText = `left:${Math.max(0, rect.left - 12)}px;top:${Math.max(0, rect.top - 12)}px`;
-      badge.setAttribute('aria-label', note.title || note.id); badge.setAttribute('aria-pressed', String(selected === note.key)); badge.onclick = () => select(note.key);
+      badge.setAttribute('aria-label', note.title || note.id); badge.setAttribute('aria-pressed', String(selected === note.key)); badge.setAttribute('aria-expanded', String(selected === note.key));
+      badge.onclick = () => select(selected === note.key ? null : note.key);
       shadow.append(outline, badge);
+      if (selected === note.key) {
+        const detail = element('section');
+        detail.className = 'detail';
+        detail.append(element('strong', note.title || note.id), element('p', note.description || '此标注未提供详细说明。'));
+        if (typeof note.plane_url === 'string' && /^https?:\/\//i.test(note.plane_url)) {
+          const link = element('a', '查看关联需求');
+          link.href = note.plane_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          detail.append(link);
+        }
+        shadow.append(detail);
+        const anchor = badge.getBoundingClientRect();
+        detail.style.left = Math.max(8, Math.min(anchor.left, innerWidth - detail.offsetWidth - 8)) + 'px';
+        const below = anchor.bottom + 4;
+        detail.style.top = Math.max(8, below + detail.offsetHeight <= innerHeight ? below : anchor.top - detail.offsetHeight - 4) + 'px';
+      }
     });
     onDiagnostics(diagnostics);
   }
@@ -46,7 +69,7 @@ export function mountAnnotations({ root, documentation, panel, onSelect = () => 
   window.addEventListener('scroll', schedule, true); window.addEventListener('resize', schedule);
   return { setEnabled(value) { enabled = !!value; if (!enabled) selected = null; refresh(); },
     update(value, currentState) { documentation = value; state = currentState; selected = null; refresh(); }, select,
-    destroy() { disposed = true; cancelAnimationFrame(scheduled); observer.disconnect(); resize.disconnect(); window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); host.remove(); if (panel) panel.replaceChildren(); } };
+    destroy() { disposed = true; document.removeEventListener('click', outside, true); document.removeEventListener('keydown', escape); cancelAnimationFrame(scheduled); observer.disconnect(); resize.disconnect(); window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); host.remove(); if (panel) panel.replaceChildren(); } };
 }
 
 export function renderDocumentation(container, doc, { storyHref, onOpenScene, onOpenStory } = {}) {

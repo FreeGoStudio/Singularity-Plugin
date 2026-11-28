@@ -7,7 +7,7 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.32**。
+当前两个插件及共享运行时版本为 **0.4.33**。
 
 0.4.22 约定 Storybook 独立评审面板承载模拟操作，开发默认采集业务画面、结构与反馈。
 

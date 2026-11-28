@@ -32,7 +32,7 @@ PRD 和原型阶段不依赖业务系统代码仓库，不要求产品经理取�
 | 指定本地资料的只读分析 | 按 [本地只读例外](references/project-binding.md#指定本地资料的只读分析) 阅读指定资料和必要引用；无需先完成远端绑定，不自动准备仓库，不证明平台归属或批准。 |
 | 本地 PRD／原型文件修改及仓库准备 | 先读 [工作目录与仓库准备](references/stage-workspace.md)，完成单一项目绑定与远端核实后再读取仓库、检出、生成文件或开展项目级验收；准备实际所需仓库和独立工作目录。 |
 | 编写、更新或替换需求文档 | 读取 [文档编写](references/stage-writing.md) 与 [输出与项目契约](references/output-artifacts.md)；按等级仅加载对应模板，不因写文档加载原型生成流程。 |
-| 制作或迭代原型 | 读取 [原型制作、验证与交付](references/stage-prototype.md)，先满足既有 PRD 推送、审查采用与固定 SHA 前置，再按实际协议生成及验证。按[本次需求的评审首页](references/stage-prototype.md#本次需求的评审首页)选择单个 Story 或按业务流程分段平铺代表画面的总览。 |
+| 制作或迭代原型 | 读取 [原型制作、验证与交付](references/stage-prototype.md)，先满足既有 PRD 推送、审查采用与固定 SHA 前置，再按实际协议生成及验证。按[本次需求的评审首页](references/stage-prototype.md#本次需求的评审首页)选择单个 Story 或按业务流程分段平铺代表画面的总览，确保每张卡片的预览与跳转共用同一份初始场景数据。 |
 | 更新业务原型标注或验核序号说明 | 按[原型标注](references/prototype-annotations.md)更新项目组件、重建，并逐场景点击可见序号核对标题与正文。 |
 | 查询原型结构或当前画面 | 读取 [原型 MCP](references/prototype-mcp.md)；涉及界面标注和自动文档时再读 [原型标注](references/prototype-annotations.md)。 |
 | 提交 PRD／原型审查或查询已有 PRD 审查 | 读取 [需求分支与固定审查输入](references/requirement-branches.md)，遵守下方审查与推送边界；PRD 结果通过现有 MCP 在对话中展示，仅查询不触发写入。 |

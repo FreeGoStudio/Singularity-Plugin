@@ -1,6 +1,6 @@
 {
   "name": "singularity-development",
-  "version": "0.4.31",
+  "version": "0.4.32",
   "description": "执行平台确认任务、局部代码检查、实施、调试、审查与验收证据",
   "skills": "./skills/",
   "interface": {

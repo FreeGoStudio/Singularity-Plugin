@@ -6,7 +6,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"requirements": ["prd", "prototype-publish"], "development": ["development", "task-list-development"]}
-RUNTIME_FILES = [".mcp.json", "scripts/plane_mcp.py", "scripts/prototype_mcp.py", "scripts/check-plane-mcp.py", "scripts/check-prototype-mcp.py"]
+RUNTIME_FILES = [".mcp.json", "scripts/account_gateway.py", "scripts/plane_mcp.py", "scripts/prototype_mcp.py", "scripts/check-plane-mcp.py", "scripts/check-prototype-mcp.py"]
 
 
 def build(root=ROOT):
@@ -28,7 +28,10 @@ def build(root=ROOT):
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"), dirs_exist_ok=True)
         # These scripts are available for project connection setup/verification, but
         # packages contain no MCP configuration and do not launch extra processes.
-        for relative in ("scripts/prototype_mcp.py", "scripts/check-prototype-mcp.py"):
+        helpers = ["scripts/prototype_mcp.py", "scripts/check-prototype-mcp.py"]
+        if key == "requirements":
+            helpers.append("scripts/account_gateway.py")
+        for relative in helpers:
             target = package / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / relative, target)

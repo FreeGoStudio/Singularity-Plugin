@@ -35,6 +35,13 @@ class ProjectBindingTests(unittest.TestCase):
         self.assertIn('项目名称搜索', result['prompt'])
         self.assertFalse((self.repo / binding.CONFIG).exists())
 
+    def test_initialization_discovers_account_projects_then_reuses_binding(self):
+        result = binding.read(self.child, initializing=True)
+        self.assertEqual(result['next'], 'list_account_projects')
+        self.assertNotIn('prompt', result)
+        binding.save(self.repo, self.selection)
+        self.assertEqual(binding.read(self.child, initializing=True)['binding'], self.selection)
+
     def test_selection_saves_uuid_and_subdirectory_reuses_it(self):
         binding.save(self.child, self.selection)
         result = binding.read(self.child)

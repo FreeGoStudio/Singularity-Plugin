@@ -7,9 +7,9 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.42**。
+当前两个插件及共享运行时版本为 **0.4.43**。
 
-在 Singularity需求 中输入 `初始化`，即可准备当前项目的 Storybook 原型工程并安装本地开发依赖。
+在 Singularity需求 中输入 `初始化`，会复用个人账号并核实文件夹绑定；未绑定时自动选择唯一可访问项目，多个项目只需选择一次，然后准备 Storybook 工程和依赖。新电脑可由管理员预设用户环境变量 `SINGULARITY_GATEWAY_URL`（组织的 HTTPS MCP 地址）；未预设时首次提供该地址。首次个人授权使用系统浏览器，登录凭据留在系统凭据库。[初始化与项目选择](skills/prd/references/project-binding.md#初始化时的账号与文件夹绑定)。
 
 0.4.22 约定 Storybook 独立评审面板承载模拟操作，开发默认采集业务画面、结构与反馈。
 
@@ -70,6 +70,7 @@
 
 ```powershell
 uv run --with tomlkit==0.13.3 python -m unittest discover -s scripts/tests
+uv run --with "authlib>=1.6,<2" --with "httpx>=0.28,<0.29" --with truststore==0.10.4 --with "keyring>=25,<26" --with "filelock>=3.16,<4" python scripts/tests/account_gateway_checks.py
 python skills/task-list-development/scripts/test_state.py
 python scripts/check-plugin-install.py
 uv run --script scripts/check-plane-mcp.py --plugin-root <共享运行时目录>

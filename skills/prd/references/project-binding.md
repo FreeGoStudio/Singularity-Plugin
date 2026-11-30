@@ -23,10 +23,18 @@
 脚本从当前目录向上查找 `.singularity/project.json`，止于当前 Git 仓库/工作树根目录；非 Git 目录只检查自身。最近的绑定优先，新绑定默认保存到仓库根目录，非 Git 项目保存到当前目录。不得根据文件夹名、Git remote 名或聊天标题静默绑定项目。
 
 - `bound`：用绑定的连接、工作空间 slug、项目 UUID 查询项目详情；确认实例和项目身份一致后显示“当前项目：工作空间 / 最新项目名称（简称）”。不重新要求选择。项目改名时可自动保存最新展示名称，保持 UUID。
-- `unbound`：提示“当前目录尚未绑定 Singularity 项目，请输入项目名称搜索，或粘贴项目链接。”等待输入；已有明确的名称/链接直接进入查询，不重复索要。
+- `unbound`：原型初始化执行下节账号选择，忽略 read 返回的通用搜索提示。其他任务提示“当前目录尚未绑定 Singularity 项目，请输入项目名称搜索，或粘贴项目链接。”等待输入；已有明确的名称/链接直接进入查询，不重复索要。
 - `error`：配置损坏、无法读取或格式不支持，明确报错并保留文件，不能当作未绑定覆盖。
 
 连接身份包含 `mcp_server`（宿主连接名称）和 `instance_url`（该 MCP 连接已核实的无凭据 HTTP(S) endpoint）。从宿主连接配置获取时只提取这些字段，绝不输出完整配置、header、token。多连接时先选择目标实例；连接别名不等于实例身份。Singularity 0.3.1 插件入口 `singularity_plane`、`singularity_plane_acceptance` 分别复用宿主配置的 `plane`、`plane_acceptance`；旧绑定可在核实相同实例后使用对应插件入口，不因入口改名更换项目 UUID。HTTP endpoint 变更须核实迁移，不能直接拿另一实例查询同一 UUID。stdio 连接须先从该连接已配置的上游实例地址获得无凭据的实例身份，不能编造 URL。
+
+## 初始化时的账号与文件夹绑定
+
+1. 先执行 `project_binding.py read --initializing --cwd <业务目录>`。用当前用户已经授权的个人 Gateway 连接读取项目。现成的个人 MCP 可以直接复用；共享机器人、服务账号或无法确认归属的凭据不能代替本人。个人连接缺失、未登录或过期时，直接运行需求插件根目录的 `uv run --script <插件根>/scripts/account_gateway.py projects`；已有绑定先比较可信 Gateway 与原绑定实例，匹配后将子命令换为 `project --workspace <slug> --project <UUID>`。脚本复用个人授权，需要登录时打开平台浏览器页面，由用户本人登录和授权，回调后同一命令继续。无需复制旧 Plane 配置、令牌或粘贴项目链接。
+2. 助手只从可信部署配置、已核实的个人 Gateway 连接或用户指定的安装信息获取 HTTPS MCP 地址。脚本依次使用显式 `--gateway <URL>`（放在子命令前）、`SINGULARITY_GATEWAY_URL`、上次成功连接保存的地址。新机均未提供时只询问一次组织的 Gateway 地址。已有绑定中的实例必须与实际连接匹配；不要根据仓库文件自动向陌生地址登录。
+3. 已绑定时先核实实例，然后用该账号的 `get_project` 或脚本的 `project` 按原工作空间及 UUID 查详情，成功即继续。保留损坏、冲突或失去访问权的绑定并说明原因。未绑定时无搜索词、无工作空间过滤调用 `list_accessible_projects`，按 `next_offset` 读完所有页，以工作空间和 UUID 去重；脚本的 `projects` 已执行此步骤。查询失败单独报错。查询成功为零时提示当前账号没有可用项目。
+4. 全部可访问项目仅一个时自动选定。多个时显示业务目录绝对路径、工作空间、项目名称和简称，请用户只选一次；同名时用 UUID 区分。取消即结束。选定后再次按工作空间和 UUID 核实详情，沿用下文白名单及 `save` 保存；实例取实际 Gateway URL，脚本对应连接为 `singularity_plane_acceptance`。目录本身若已是 Git 仓库，先解析原型仓库并核对 remote，冲突先让用户选择合适位置，不污染现有仓库。
+5. 同一账号继续解析仓库，MCP 未加载时直接运行同一脚本的 `repository --workspace <slug> --project <UUID> --role prototype`（需要资料仓库时使用 documentation），使用平台返回的 web_url，继续[仓库准备](#绑定后自动准备所需仓库)第 2–6 步及 Storybook 初始化。仓库权限、网络或安装失败时报告受阻步骤；重试复用已核实的绑定与工程。登录、项目绑定和 Storybook 就绪分别报告。
 
 ## 搜索或解析链接
 

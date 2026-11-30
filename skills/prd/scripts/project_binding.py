@@ -63,12 +63,17 @@ def locate(cwd):
         cursor = cursor.parent
 
 
-def read(cwd):
+def read(cwd, initializing=False):
     config, root = locate(cwd)
     if not config.exists():
         if config.is_symlink():
             raise ValueError('项目绑定文件链接失效。')
-        return {'status': 'unbound', 'config_path': str(config), 'root': str(root), 'prompt': PROMPT}
+        result = {'status': 'unbound', 'config_path': str(config), 'root': str(root)}
+        if initializing:
+            result['next'] = 'list_account_projects'
+        else:
+            result['prompt'] = PROMPT
+        return result
     binding = validate(json.loads(config.read_text(encoding='utf-8-sig')))
     return {'status': 'bound', 'config_path': str(config), 'root': str(root), 'binding': binding, 'verification': 'required'}
 
@@ -118,6 +123,7 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     lookup = commands.add_parser('read')
     lookup.add_argument('--cwd', required=True)
+    lookup.add_argument('--initializing', action='store_true', help='首次初始化时按账号查询项目')
     write = commands.add_parser('save')
     write.add_argument('--cwd', required=True)
     write.add_argument('--selection', type=Path, required=True, help='MCP 核实且用户选中的项目身份 JSON；不含凭据')
@@ -127,7 +133,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'read':
-            result = read(args.cwd)
+            result = read(args.cwd, args.initializing)
         elif args.command == 'save':
             result = save(args.cwd, json.loads(args.selection.read_text(encoding='utf-8-sig')), args.replace)
         else:

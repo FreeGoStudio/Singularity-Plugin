@@ -37,6 +37,7 @@
       "env_vars": [
         "CODEX_HOME",
         "SINGULARITY_MCP_CONFIG",
+        "SINGULARITY_GATEWAY_URL",
         "SSL_CERT_FILE",
         "SSL_CERT_DIR"
       ],

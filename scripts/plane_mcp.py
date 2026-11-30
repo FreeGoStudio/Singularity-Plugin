@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["mcp-proxy==0.15.0", "truststore==0.10.4"]
+# dependencies = ["mcp-proxy==0.15.0", "truststore==0.10.4", "authlib>=1.6,<2", "keyring>=25,<26", "filelock>=3.16,<4"]
 # ///
 """Expose existing local Plane connections as plugin-owned MCP servers.
 
@@ -18,6 +18,10 @@ import sys
 import tomllib
 
 
+class MissingConnection(ValueError):
+    pass
+
+
 def load_connection(name):
     override = os.environ.get("SINGULARITY_MCP_CONFIG")
     home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
@@ -26,7 +30,7 @@ def load_connection(name):
         config = tomllib.load(stream)
     connection = config.get("mcp_servers", {}).get(name)
     if not isinstance(connection, dict):
-        raise ValueError(f"Missing mcp_servers.{name} in local connection configuration")
+        raise MissingConnection(f"Missing mcp_servers.{name} in local connection configuration")
     return connection
 
 
@@ -56,7 +60,16 @@ def connection_headers(config):
 
 
 def run(name):
-    config = load_connection(name)
+    auth = None
+    try:
+        config = load_connection(name)
+    except (MissingConnection, FileNotFoundError):
+        if name != "plane_acceptance":
+            raise
+        from account_gateway import PersonalAuth, gateway_url
+        url = gateway_url()
+        config = {"url": url}
+        auth = PersonalAuth(url)
     # enabled governs the old host registration, not this plugin registration.
     if name == "plane":
         command = config.get("command")
@@ -78,7 +91,7 @@ def run(name):
     # Include the OS trust store for the existing private CA; retain TLS checks.
     truststore.inject_into_ssl()
     logging.basicConfig(level=logging.CRITICAL)
-    asyncio.run(run_streamablehttp_client(url, headers=headers))
+    asyncio.run(run_streamablehttp_client(url, headers=headers, auth=auth))
     return 0
 
 

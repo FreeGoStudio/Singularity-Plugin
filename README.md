@@ -7,7 +7,7 @@
 | Singularity需求 | `singularity-requirements@singularity-local` | 需求登记与澄清、PRD/BDD、Storybook 原型、评审和固定包交付 |
 | Singularity开发 | `singularity-development@singularity-local` | 平台任务执行、局部代码检查、调试、审查、测试与验收证据 |
 
-当前两个插件及共享运行时版本为 **0.4.43**。
+当前两个插件及共享运行时版本为 **0.4.44**。Storybook 初始化使用个人 Plane 授权克隆公司项目绑定的文档和原型仓库。GitLab 读取凭据由服务端按需签发和保管。
 
 在 Singularity需求 中输入 `初始化`，会复用个人账号并核实文件夹绑定；未绑定时自动选择唯一可访问项目，多个项目只需选择一次，然后准备 Storybook 工程和依赖。新电脑可由管理员预设用户环境变量 `SINGULARITY_GATEWAY_URL`（组织的 HTTPS MCP 地址）；未预设时首次提供该地址。首次个人授权使用系统浏览器，登录凭据留在系统凭据库。[初始化与项目选择](skills/prd/references/project-binding.md#初始化时的账号与文件夹绑定)。
 

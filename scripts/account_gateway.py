@@ -10,6 +10,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
+from uuid import UUID
 import secrets
 import ssl
 import sys
@@ -177,6 +180,58 @@ async def query(url, args):
                                   "project_ref": args.project, "role": args.role})
 
 
+def checkout(url, args, repository):
+    """Use a process-local URL rewrite and auth header. Origin stays canonical."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", args.workspace):
+        raise AccountError("invalid_workspace")
+    if repository.get("managed_git_read") is not True:
+        raise AccountError("managed_git_read_unavailable")
+    repo_id = UUID(repository["repository_id"])
+    project_id = UUID(args.project)
+    canonical = repository["web_url"].rstrip("/") + ".git"
+    remote = urlsplit(canonical)
+    if (remote.scheme != "https" or not remote.hostname or remote.username is not None
+            or remote.password is not None or remote.query or remote.fragment):
+        raise AccountError("invalid_repository_url")
+    proxy = f"{url}/git/{args.workspace}/{project_id}/{args.role}/{repo_id}.git"
+    destination = Path(args.directory).resolve()
+    command = ["git", "-c", "credential.helper=", "-c", "http.followRedirects=false",
+               "-c", "protocol.allow=never", "-c", "protocol.https.allow=always",
+               "-c", f"url.{proxy}.insteadOf={canonical}",
+               f"--config-env=http.{proxy}.extraHeader=SINGULARITY_GIT_AUTH"]
+    if args.command == "clone":
+        if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
+            raise AccountError("clone_directory_not_empty")
+        command += ["clone", "--", canonical, str(destination)]
+    else:
+        root = subprocess.run(["git", "-C", str(destination), "rev-parse", "--show-toplevel"],
+                              capture_output=True, text=True)
+        if root.returncode or Path(root.stdout.strip()).resolve() != destination:
+            raise AccountError("repository_root_mismatch")
+        origin = subprocess.run(["git", "-C", str(destination), "config", "--get-all", "remote.origin.url"],
+                                capture_output=True, text=True)
+        if origin.returncode or origin.stdout.splitlines() not in ([canonical], [canonical[:-4]]):
+            raise AccountError("repository_origin_mismatch")
+        command += ["-c", f"url.{proxy}.insteadOf={origin.stdout.strip()}",
+                    "-C", str(destination), "fetch", "--no-recurse-submodules", "origin"]
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_TRACE")}
+    env.update(SINGULARITY_GIT_AUTH="Authorization: Bearer " + access_token(url),
+               GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never", GIT_ALLOW_PROTOCOL="https")
+    for attempt in range(3):
+        completed = subprocess.run(command, env=env, capture_output=True)
+        if completed.returncode == 0 or b"error: 503" not in completed.stderr or attempt == 2:
+            break
+        # A first request may still be waiting for the isolated provisioning worker.
+        if args.command == "clone" and destination.exists() and any(destination.iterdir()):
+            break
+        time.sleep(2)
+    if completed.returncode:
+        # Git diagnostics can include private paths and trace output.
+        status = re.search(rb"error: (401|403|404|409|429|502|503)", completed.stderr)
+        raise AccountError("git_read_http_" + status[1].decode() if status else "git_read_failed")
+    return {"directory": str(destination), "repository_id": str(repo_id), "operation": args.command}
+
+
 def describe(error):
     if isinstance(error, BaseExceptionGroup):
         return describe(error.exceptions[0])
@@ -192,12 +247,14 @@ def main():
     parser.add_argument("--gateway", help="Trusted deployment HTTPS MCP URL")
     actions = parser.add_subparsers(dest="command", required=True)
     actions.add_parser("projects")
-    for name in ("project", "repository"):
+    for name in ("project", "repository", "clone", "fetch"):
         action = actions.add_parser(name)
         action.add_argument("--workspace", required=True)
         action.add_argument("--project", required=True)
-        if name == "repository":
+        if name != "project":
             action.add_argument("--role", choices=("documentation", "prototype"), required=True)
+        if name in ("clone", "fetch"):
+            action.add_argument("--directory", required=True)
     args = parser.parse_args()
     try:
         url = gateway_url(args.gateway)
@@ -209,6 +266,8 @@ def main():
                 raise
             access_token(url, interactive=True, rejected=current)
             result = asyncio.run(query(url, args))
+        if args.command in ("clone", "fetch"):
+            result = checkout(url, args, result)
         PROFILE.write_text(url, encoding="utf-8")
         print(json.dumps({"instance_url": url, "result": result}, ensure_ascii=True))
         return 0

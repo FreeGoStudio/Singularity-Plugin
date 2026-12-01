@@ -1,5 +1,7 @@
 """Exercise the personal OAuth flow without touching a real account or OS credential."""
 import json
+import subprocess
+from types import SimpleNamespace
 from pathlib import Path
 import sys
 import tempfile
@@ -12,11 +14,37 @@ from urllib.request import urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import account_gateway as gateway
 
+subprocess_run = subprocess.run
+
 ORIGIN = "https://plane.test"
 URL = ORIGIN + "/mcp"
 
 
 class AccountFlow(unittest.TestCase):
+    def test_clone_keeps_origin_and_passes_only_plane_authorization_to_git(self):
+        project = "11111111-1111-4111-8111-111111111111"
+        repository = {"repository_id": project, "web_url": "https://gitlab.test/team/docs", "managed_git_read": True}
+        with tempfile.TemporaryDirectory() as root:
+            args = SimpleNamespace(command="clone", role="documentation", workspace="team", project=project,
+                                   directory=str(Path(root) / "docs"))
+            with patch.object(gateway, "access_token", return_value="test-delegation"), patch.object(
+                    gateway.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as git:
+                gateway.checkout(URL, args, repository)
+                command = git.call_args.args[0]
+                self.assertNotIn("test-delegation", str(command))
+                self.assertIn("credential.helper=", command)
+                self.assertIn("http.followRedirects=false", command)
+                self.assertEqual(command[-2], repository["web_url"] + ".git")
+                self.assertEqual(git.call_args.kwargs["env"]["SINGULARITY_GIT_AUTH"], "Authorization: Bearer test-delegation")
+                # Ask real Git which URL these same transient config flags resolve.
+                resolved = subprocess_run(command[:command.index("clone")] + ["ls-remote", "--get-url", command[-2]],
+                                          env=git.call_args.kwargs["env"], check=True, capture_output=True, text=True)
+                self.assertEqual(resolved.stdout.strip(), f"{URL}/git/team/{project}/documentation/{project}.git")
+            Path(args.directory).mkdir()
+            (Path(args.directory) / "existing").touch()
+            with self.assertRaisesRegex(gateway.AccountError, "clone_directory_not_empty"):
+                gateway.checkout(URL, args, repository)
+
     def test_browser_login_session_reuse_and_refresh(self):
         oauth_client = gateway.OAuth2Client
         vault = {}

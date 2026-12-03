@@ -1,3 +1,5 @@
+> 2026-12-03 归属更正：本文提交、来源路径及测试结果仅为历史证据，不再据此将开发任务指派到旧独立服务。后续平台能力从 `D:/workspace/ai-native-platform` 进入，按实际服务归属实施。
+
 # prototype-design-deepening 适配评估与迁入记录
 
 日期：2026-11-17（Asia/Shanghai）。需求来源：用户要求分析 Requirement-AI-Toolkit 中的 prototype-design-deepening 是否满足本插件需求原型工具部分，满足则拷贝逻辑。
@@ -18,7 +20,7 @@
 - 实际来源 worktree：`D:/workspace/Requirement-AI-Toolkit-codex/prototype-design-deepening`；审查时 HEAD 为 `9fb8929b89eeae470793029c48dd9e2f1237d58b`，工作区干净。
 - `prototype-design-deepening` 是工作目录/分支相关名称，实际技能是 `skills/prd`，不是同名独立 Skill。
 - 平台核对源码：`D:/workspace/ai-native-workbench`，HEAD `3d934790487557fba1eee9542c803db92c28f2bd`，工作区干净。读取 AGENTS.md、README.md、IMPORT.md、`docs/design-system-integration.md`、模板构建脚本和协议 Schema。
-- 当前平台源码独立维护；源仓库 AGENTS.md 指向 `ai-native-platform/services/prototype-platform` 的路径已滞后，以新仓库说明为准。
+- 当时平台源码采用独立维护；该历史定位现已失效，后续以 AI 原生平台最新 AGENTS.md 为准，运行部署副本仍不是开发目录。
 
 ## 能力对照
 

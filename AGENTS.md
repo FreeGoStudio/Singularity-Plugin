@@ -38,6 +38,8 @@
 
 ## 平台资料与源码入口
 
+2026-12-03 用户确认：当前不使用独立工作台，不再将后续功能、测试或方案指派到旧独立仓库。此前原型服务独立维护的记录仅为历史；具体原型流程以用户最新确认的多项目方案为准。此项文档调整不代表任何服务已迁移或部署。
+
 本仓库已迁入需求原型技能：`skills/prd/SKILL.md`。来源、适配原因及验证边界见 `docs/prototype-skill-assessment.md`；其范围是需求澄清、Markdown PRD/BDD、Storybook 原型与既有平台交付流程，不代表 Gateway 或插件宿主接入已实现。制作业务原型时读取该技能及目标项目协议，勿使用来源仓库遗留的 HTML 分支规则。
 
 2026-11-17 完成工具链迁移后，用户明确说明 `prd-setup` 原为 Figma 配置而设，并要求删除。当前保留 `prd`、`prototype-publish` 两个入口及通用安装脚本、截图参考工具和 TodoList Storybook 兼容样例；构建、浏览器及平台条件检查保留在 prd 工作流，不再单设环境准备技能。范围与验证见 `docs/migration-completion.md`，逐文件来源见 `docs/migration-manifest.json`。来源仓库及用户实际技能目录未改动，发布能力仍复用原型平台。
@@ -48,13 +50,13 @@
 
 | 位置 | 用途与注意事项 |
 |---|---|
-| `D:/workspace/ai-native-platform/AGENTS.md` | 平台维护约束、源码分仓说明与访问限制 |
+| `D:/workspace/ai-native-platform/AGENTS.md` | 平台维护约束、当前实现归属与访问限制 |
 | `D:/workspace/ai-native-platform/docs/architecture.md` | 总体架构、事实归属、能力调用可靠性、人工评审及执行边界；当前文档日期为 2026-11-12，部分接入状态已被后续记录更新 |
 | `D:/workspace/ai-native-platform/docs/architecture-phases.md` | 分阶段业务范围与验收要求；区分已确认阶段和建议阶段 |
 | `D:/workspace/ai-native-platform/deploy/hatchet/README.md` | Hatchet 部署和业务接入记录；顶部包含 2026-11-17 WBS 接入更新 |
 | `D:/workspace/ai-native-platform/services/plane-sync/README.md` | GitLab 技术证据核对与 Plane 同步边界；其中 Temporal 描述为历史表述，现行目标引擎以更新的总体架构为准 |
 | `D:/workspace/ai-native-platform/deploy/local-validation/README.md` | TodoList 试点与验收证据，不能推定整个平台已经验收 |
-| `D:/workspace/ai-native-workbench` | 原型服务独立源码仓库；进入后先读取其本地指令 |
+| `D:/workspace/ai-native-platform/docs/prototype-platform.md` | 原型能力当前入口；旧独立服务不再承接后续实现 |
 | `D:/plane-source` | 2026-11-17 部署记录指向的 Plane 业务源码位置，实施前核实 |
 | `D:/plane-ops/scripts/wbs-README.md`、`D:/plane-ops/state/wbs` | 部署记录指向的 WBS 脚本说明与验证材料，使用前核实 |
 
@@ -72,7 +74,7 @@
 - 原型服务已有固定提交构建、设计索引、质量验证、人工确认、GitLab 合并、同包发布、历史恢复及 Plane inbox/outbox 等能力。新增接入前先审查已有实现，不重复建设。
 - 截至上述部署记录，原型任务与其他流程尚未迁移至 Hatchet；不能因 WBS 已接入就推定所有研发流程已接入。
 - `plane-sync` 已承担技术证据核对及专用链接同步，不自动合并、不自动确认业务验收、不覆盖 Plane 人工字段。
-- 平台仓库的 `services/prototype-platform` 是暂存的运行部署副本，不能在那里继续开发，也不能因分仓而删除。原型源码修改应在独立仓库完成。
+- 平台仓库的 `services/prototype-platform` 是暂存的运行部署副本，不能在那里继续开发，也不能因分仓而删除。后续原型修改从 AI 原生平台进入并按实际服务归属实施，不在旧独立仓库开发。
 - 既有总体架构范围不包含正式软件生产发布、上线监控和缺陷回流；原型静态包发布属于已有原型能力。新增范围须有用户明确依据。
 
 ## 架构分析建议：尚未作为实施方案确认

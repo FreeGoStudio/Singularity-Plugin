@@ -1,6 +1,6 @@
 # Storybook TodoList 技术验收样例
 
-来源：Requirement-AI-Toolkit 的 prototype-design-deepening 工作目录，提交 `9fb8929b89eeae470793029c48dd9e2f1237d58b`。requirements 保存样例 Markdown PRD，prototype 保存应用、Stories 与包内运行代码；不是平台服务副本。平台构建、评审、发布由独立 ai-native-workbench 原型服务提供。
+来源：Requirement-AI-Toolkit 的 prototype-design-deepening 工作目录，提交 `9fb8929b89eeae470793029c48dd9e2f1237d58b`。requirements 保存样例 Markdown PRD，prototype 保存应用、Stories 与包内运行代码；不是平台服务副本。后续平台构建、评审和发布从 AI 原生平台进入，按当前确认方案核对实际接入，不依赖旧独立服务。
 
 本样例保留 `prototype.yaml` 协议，用于迁移后的兼容验证；不是新 `project.config.json` 工程的初始化模板。需求包的资料提交仍为 `UNBOUND_LOCAL_EXAMPLE`，不作为正式候选交付。
 

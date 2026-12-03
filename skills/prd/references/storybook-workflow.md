@@ -2,7 +2,7 @@
 
 ## 项目维度分类与稳定引用
 
-新建 Storybook 按交付对象选用[四套固定导航模板](storybook-navigation-templates.md)。已有 Storybook 以实际索引为准；下表是既有项目常见的分类。项目身份沿用已有 Plane 项目绑定，不要求新增项目名称顶层分组；多个 Target/App 沿用现有组织与构建方式。
+新建 Storybook 按交付对象选用[三套导航模板（模块级、产品级、独立组件库）](storybook-navigation-templates.md)。已有 Storybook 以实际索引为准；下表是既有项目常见的分类。项目身份沿用已有 Plane 项目绑定，不要求新增项目名称顶层分组；多个 Target/App 沿用现有组织与构建方式。
 
 | 内容 | 顶层分类 |
 |---|---|

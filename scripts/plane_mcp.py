@@ -11,8 +11,10 @@ import asyncio
 import json
 import logging
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -34,6 +36,24 @@ def load_connection(name):
     return connection
 
 
+def helper_command(helper):
+    """Resolve PowerShell at launch while preserving Windows argument quoting."""
+    if os.name != "nt":
+        return shlex.split(helper)
+    match = re.match(r'^\s*(?:"([^"]+)"|([^\s"]+))(.*)$', helper, re.DOTALL)
+    if not match:
+        return helper
+    executable = match.group(1) or match.group(2)
+    if PureWindowsPath(executable).name.lower() not in {"pwsh", "pwsh.exe"}:
+        return helper
+    current = shutil.which("pwsh")
+    if current:
+        return subprocess.list2cmdline([current]) + match.group(3)
+    if os.path.isfile(executable):
+        return helper
+    raise ValueError("PowerShell 7 is unavailable; add pwsh to PATH or configure an installed executable")
+
+
 def connection_headers(config):
     headers = dict(config.get("http_headers", {}))
     for key, variable in config.get("env_http_headers", {}).items():
@@ -43,7 +63,7 @@ def connection_headers(config):
     if helper := config.get("http_headers_helper"):
         # Codex stores a trusted local command string; on Windows CreateProcess
         # parses its quoting directly. Never route credentials through a shell.
-        command = helper if os.name == "nt" else shlex.split(helper)
+        command = helper_command(helper)
         result = subprocess.run(command, capture_output=True, timeout=30, check=False)
         if result.returncode:
             raise ValueError("Plane authentication helper failed")

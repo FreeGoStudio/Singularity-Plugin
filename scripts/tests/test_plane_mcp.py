@@ -14,6 +14,40 @@ spec.loader.exec_module(launcher)
 
 
 class PlaneMcpTests(unittest.TestCase):
+    def test_windows_powershell_is_resolved_on_each_launch(self):
+        suffix = ' -NoProfile -File "D:/scripts with spaces/headers.ps1" -Value "a\\b $x; c"'
+        for executable in ['pwsh', 'pwsh.exe', '"C:/old Codex/runtime/pwsh.EXE"']:
+            with self.subTest(executable=executable), patch.object(launcher.os, "name", "nt"), \
+                 patch.object(launcher.shutil, "which", side_effect=['C:/runtime one/pwsh.exe', 'C:/runtime two/pwsh.exe']):
+                self.assertEqual(launcher.helper_command(executable + suffix), '"C:/runtime one/pwsh.exe"' + suffix)
+                self.assertEqual(launcher.helper_command(executable + suffix), '"C:/runtime two/pwsh.exe"' + suffix)
+
+    def test_windows_existing_explicit_path_works_without_path_entry(self):
+        helper = '"C:/PowerShell 7/pwsh.exe" -File "D:/headers.ps1"'
+        with patch.object(launcher.os, "name", "nt"), \
+             patch.object(launcher.shutil, "which", return_value=None), \
+             patch.object(launcher.os.path, "isfile", return_value=True):
+            self.assertEqual(launcher.helper_command(helper), helper)
+
+    def test_missing_powershell_fails_without_exposing_helper_arguments(self):
+        with patch.object(launcher.os, "name", "nt"), \
+             patch.object(launcher.shutil, "which", return_value=None), \
+             patch.object(launcher.os.path, "isfile", return_value=False), \
+             patch.object(launcher.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "PowerShell 7 is unavailable") as error:
+                launcher.connection_headers({"http_headers_helper": '"C:/removed/pwsh.exe" -Value private-value'})
+            self.assertNotIn("private-value", str(error.exception))
+            run.assert_not_called()
+
+    def test_other_helpers_and_posix_quoting_are_preserved(self):
+        helper = '"C:/custom helper/tool.exe" --value "a b"'
+        with patch.object(launcher.os, "name", "nt"), patch.object(launcher.shutil, "which") as which:
+            self.assertEqual(launcher.helper_command(helper), helper)
+            which.assert_not_called()
+        with patch.object(launcher.os, "name", "posix"):
+            self.assertEqual(launcher.helper_command('/usr/bin/pwsh -File "a b.ps1"'),
+                             ['/usr/bin/pwsh', '-File', 'a b.ps1'])
+
     def test_disabled_host_config_still_launches_plugin_with_private_environment(self):
         config = {"command": "uvx", "args": ["plane-mcp-server", "stdio"],
                   "enabled": False, "env": {"PLANE_API_KEY": "test-secret"}}
